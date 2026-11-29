@@ -1,4 +1,4 @@
-﻿# NEXORA講座：インストーラー画面の自動撮影を、このWindowsに1回だけセットアップする。
+# NEXORA講座：インストーラー画面の自動撮影を、このWindowsに1回だけセットアップする。
 # PowerShell に次の1行を貼って Enter：
 #   irm https://raw.githubusercontent.com/akoolsnsproject-beep/nexora-kouza/main/tools/win/setup.ps1 | iex
 $ErrorActionPreference = 'Stop'
