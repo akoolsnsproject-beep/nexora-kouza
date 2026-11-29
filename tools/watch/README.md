@@ -31,3 +31,13 @@
   版が大きく上がったとき（Python の 3.15→3.16 など）や、ページに「新しいインストーラー」などの知らせが出たときは、オーナーに「撮り直しが必要かも」と知らせる。
 - インスタ・Facebook の画面（ログインが必要）。
 - Python は「standalone installer は 3.15 で終わり」と出ている。Windows のページから standalone installer の文字が消えたら、講座のPythonの手順を「インストールマネージャー」に書きかえる必要がある。これは必ずオーナーに知らせる（勝手に手順を作りかえない）。
+
+## インストーラーの画面（Windowsが自動で撮る）
+- Windows のタスクスケジューラ「NEXORA-kouza-installer-shots」が、毎日12:47とログオン時に `tools/win/run.ps1` を動かす。
+- Python・VS Code・VOICEVOX の新しい版が出たときだけ、インストーラーを開いて画面を撮り、赤枠・モザイクを付けて `docs/img/shots/` に上書きし、GitHub に push する。インストールはしない（キャンセルで閉じる）。版が同じなら数秒で何もせず終わる。画面がロック中のときも撮らない。
+- 結果は `tools/watch/last_windows_run.json`（changed・alerts）。
+- 定期タスクは毎回、**シートの画像とGitHubの画像を見比べて（sha256）、違うものをシートにも上げる**。だから Windows が撮った新しい画像も、次の定期タスクでシートに入る。
+- alerts（新しい画面が出た・撮れなかった・standalone installer が無くなった）があれば、オーナーに知らせる。`W_VS_NEW*.jpg` は新しく出た画面。講座の説明に足すかはオーナーに聞く。
+- Git のインストーラーは管理者の確認が要るので、自動では撮らない。
+- セットアップ（1回だけ）：Windows の PowerShell に
+  `irm https://raw.githubusercontent.com/akoolsnsproject-beep/nexora-kouza/main/tools/win/setup.ps1 | iex`
