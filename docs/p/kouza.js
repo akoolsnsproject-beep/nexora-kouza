@@ -233,7 +233,8 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
 
   /* 前のSTEPをクリアしていないと開かない（応用編はSTEP4のあと好きな順） */
   (function () {
-    if (!ID || ID === 's1') return;
+    var NOLOCK = true; /* 鍵を一時的に外している（戻すときは false に） */
+    if (NOLOCK || !ID || ID === 's1') return;
     var pv = (ID[0] === 's' && n <= 4) ? 's' + (n - 1) : 's4';
     function cl(k) { var a = []; try { a = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) {} return a.length > 0 && a.every(function (x) { return x; }); }
     var ok = cl('nx_' + pv + 'win') || cl('nx_' + pv + 'mac');

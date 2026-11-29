@@ -104,7 +104,7 @@ nxCount(null,done,function(v,e){document.getElementById("cnt").textContent=v+"/"
 document.getElementById("pt").textContent=done===IT.length?"コンプリート！🎉":(done===0?"さあ、はじめよう！":"あと"+(IT.length-done)+"個でコンプリート！");
 var nx=IT.filter(function(x){return x[0]===nextK})[0];
 document.getElementById("ps").textContent=nx?(done===0?"まずは STEP1 からスタート":"この調子！次は "+nx[1]+" です"):"ぜんぶクリアしました";
-function row(x){var k=x[0],s=S[k],lock=k!=="s1"&&k[0]==="s"&&+k.slice(1)<=4?S["s"+(+k.slice(1)-1)]!==2&&s===0:(!basicDone&&+(k.slice(1))>=1&&(k[0]==="a"||+k.slice(1)>=5)&&s===0);
+function row(x){var k=x[0],s=S[k],lock=false&&/*鍵を一時的に外している*/(k!=="s1"&&k[0]==="s"&&+k.slice(1)<=4?S["s"+(+k.slice(1)-1)]!==2&&s===0:(!basicDone&&+(k.slice(1))>=1&&(k[0]==="a"||+k.slice(1)>=5)&&s===0));
 var cls=s===2?"done":(k===nextK?"now nx-glow":(lock?"lock":""));var mark=s===2?'<span class="st or">✓ クリア</span>':(k===nextK?'<span class="st nb">'+(s===1?"▶ つづきから":"▶ 次はここ")+'</span>':(s===1?'<span class="st or">進行中</span>':(lock?'<span class="st">🔒</span>':'<span class="st or">›</span>')));
 return '<a class="it '+cls+'" href="'+href(k)+'"><img src="'+img(k)+'" alt=""><div class="t"><small>'+x[1]+'</small>'+x[2]+'<em class="yr" data-k="'+k+'"></em></div>'+mark+'</a>'}
 document.getElementById("basic").innerHTML=IT.slice(0,4).map(row).join("");
