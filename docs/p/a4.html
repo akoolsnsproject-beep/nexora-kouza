@@ -157,33 +157,57 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>応用8</span><span id="pc">0 / 8</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/x5.jpg" alt=""></div>
 <div class="ht"><div class="s">応用8 ｜ Pro</div><h1>AI社員で<br>「自分会社」を作る</h1><div class="sub">サブエージェントで、一言で動く会社に</div>
 <div class="chips"><span class="chip">⏱ 60分</span><span class="chip">🎯 一言で動画が1本できたらOK</span><span class="chip">📋 8ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>「AI社員」のしくみ</div><a href="../img/shots/a4_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a4_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claude Codeには<b>サブエージェント</b>という機能があります。役割ごとに「指示書」を1枚ずつ作ると、それぞれが専門の社員として動きます。<br>あなたは社長、Claude Codeは社長の右腕。右腕が社員に仕事をふって、バトンをつないでくれます。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>会社の設計図を作る</div><div class="tx">Claude Codeに、会社のルールと目標を書いた設計図を作ってもらいます。ここに書いたことは、社員みんなが守ります。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>このフォルダに company フォルダを作って、その中に「会社のルール.md」を作ってください。
+<div class="sec" data-n="1"><div class="st"><b>1</b>「AI社員」のしくみ</div><a href="../img/shots/a4_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a4_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>役割ごとの「<b>指示書</b>」＝ 社員1人</li><li>あなたは<b>社長</b>、Claude Codeは<b>右腕</b></li></ul><div class="note">右腕が社員に仕事をふって、バトンをつないでくれる</div></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>会社の設計図を作る</div><div class="tx"><ul class="do"><li>会社の<b>ルールと目標</b>を書いた設計図を作る</li><li>社員みんなが守ってくれる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>このフォルダに company フォルダを作って、その中に「会社のルール.md」を作ってください。
 ・会社の目的：□AIの使い方を短い動画で発信して、フォロワーを増やす□
 ・発信する人：□自分の名前□
 ・ルール：#PRを守る、うそや言いすぎは書かない、やさしい日本語
 ・作ったものは company/output に日付ごとのフォルダで保存する
 そして、このフォルダの CLAUDE.md に「AI社員は仕事の前に company/会社のルール.md を読むこと」と書き足してください。</span></div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>動画部の社員5人を雇う</div><a href="../img/shots/a4_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a4_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">下の文を送ると、Claude Codeが5人分の指示書（サブエージェント）を作ってくれます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>動画部の社員5人を Claude Code のサブエージェントとして作ってください（このフォルダの .claude/agents に1人1ファイル）。
+<div class="sec" data-n="3"><div class="st"><b>3</b>動画部の社員5人を雇う</div><a href="../img/shots/a4_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a4_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>下の文を送る</li><li><b>5人分の指示書</b>ができる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>動画部の社員5人を Claude Code のサブエージェントとして作ってください（このフォルダの .claude/agents に1人1ファイル）。
 ・ネタ係：はやっている話題から動画のネタを3つ出す
 ・台本係：ネタから30秒の台本を書く
 ・編集係：応用3の edit.py を使って字幕つき動画を作る
 ・サムネ係：応用7の make_images.py で表紙の画像を作る
 ・チェック係：#PR・言いすぎ・まちがいがないか確認して、直す所を伝える
-それぞれ、やること・やらないこと・出すものの形を書いてください。</span></div><div class="tip">💡 作り終わったら、Claude Codeの左上から「新しいセッション」を開き直すと、社員が呼べるようになります</div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>一言で動画を1本作る</div><a href="../img/shots/a4_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a4_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">社長のあなたは、テーマを一言伝えるだけ。右腕のClaude Codeが、ネタ係 → 台本係 → 編集係 → サムネ係 → チェック係 と順番にバトンをつないでくれます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>動画部で、テーマ「□朝の時短□」の動画を1本作ってください。社員に順番に仕事をふって、最後にチェック係の確認まで終わらせてください。素材の動画は input.mp4 を使ってください。</span></div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>社長の仕事：チェックして育てる</div><div class="tx">できたものを見て、気になったところを伝えます。「指示書に書き足して」と言えば、次からその社員がずっと守ってくれます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>台本がちょっと長かったです。台本係の指示書に「30秒以内、1文は短く」と書き足してください。</span></div></div>
-<div class="sec" data-n="6"><div class="st"><b>6</b>部署をふやす</div><div class="tx">同じやり方で、SNS部（応用1・2・5の投稿づくり）や画像部（応用7）も作れます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>SNS部を作ってください。投稿ネタ係・投稿文係・チェック係の3人をサブエージェントで作り、できた投稿は threads-bot の posts.csv に足すようにしてください。</span></div></div>
-<div class="sec" data-n="7"><div class="st"><b>7</b>毎日の流れにする</div><div class="tx">「今日の仕事をして」と言えば、動画部とSNS部がまとめて動くようにしておくと、毎日の発信がぐっと楽になります。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>company/会社のルール.md に「今日の仕事」の流れを書いてください。私が「今日の仕事をして」と言ったら、動画部で1本、SNS部で投稿3つを作って、チェック係の確認まで終わらせる。</span></div></div>
-<div class="sec" data-n="8"><div class="st"><b>8</b>収益につなげる</div><div class="tx">発信がたまってきたら、応用5の楽天アフィリエイトや、自分の商品の紹介にもつなげられます。<b>どの投稿の反応がよかったか</b>をClaude Codeに伝えて、会社のやり方を少しずつ育てていこう。</div><div class="tip">💡 社員がふえても社長は1人。最後に出すかどうかは、必ず自分の目で決めよう</div></div>
+それぞれ、やること・やらないこと・出すものの形を書いてください。</span></div><div class="tip">💡 作り終わったら「新しいセッション」を開くと社員が呼べる</div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>一言で動画を1本作る</div><a href="../img/shots/a4_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a4_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>テーマを<b>一言</b>伝えるだけ</li><li>ネタ → 台本 → 編集 → サムネ → チェック と自動でつながる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>動画部で、テーマ「□朝の時短□」の動画を1本作ってください。社員に順番に仕事をふって、最後にチェック係の確認まで終わらせてください。素材の動画は input.mp4 を使ってください。</span></div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>社長の仕事：チェックして育てる</div><div class="tx"><ul class="do"><li>できたものを見て、気になる所を伝える</li><li>「<b>指示書に書き足して</b>」で次から守ってくれる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>台本がちょっと長かったです。台本係の指示書に「30秒以内、1文は短く」と書き足してください。</span></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>部署をふやす</div><div class="tx"><ul class="do"><li>同じやり方で <b>SNS部・画像部</b> も作れる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>SNS部を作ってください。投稿ネタ係・投稿文係・チェック係の3人をサブエージェントで作り、できた投稿は threads-bot の posts.csv に足すようにしてください。</span></div></div>
+<div class="sec" data-n="7"><div class="st"><b>7</b>毎日の流れにする</div><div class="tx"><ul class="do"><li>「<b>今日の仕事をして</b>」で全部署が動くようにする</li><li>毎日の発信がぐっと楽になる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>company/会社のルール.md に「今日の仕事」の流れを書いてください。私が「今日の仕事をして」と言ったら、動画部で1本、SNS部で投稿3つを作って、チェック係の確認まで終わらせる。</span></div></div>
+<div class="sec" data-n="8"><div class="st"><b>8</b>収益につなげる</div><div class="tx"><ul class="do"><li>反応がよかった投稿をClaude Codeに伝える</li><li>楽天や自分の商品の紹介につなげる</li></ul></div><div class="tip">💡 最後に出すかは、<b>必ず自分の目</b>で決めよう</div></div>
 
 <div class="goal"><div class="b">🎉 応用8クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>Claude Codeに「エラーが出た。原因を一言で教えて、直して」と送ればOK。画面がちがうときはスクショを貼って「次どこを押す？」と聞いてね。<br>トークンやパスワードは、Claudeにもスクショにも写さないでね。<br>それでもダメなら、右下の［🆘 困った］から相談してね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

@@ -157,13 +157,37 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>STEP4 ｜ Windows</span><span id="pc">0 / 5</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s4.jpg" alt=""></div>
 <div class="ht"><div class="s">STEP4 ｜ Windows ｜ Pro</div><h1>自分用メモを作る</h1><div class="sub">CLAUDE.mdで毎回伝えなくてよくなる</div>
 <div class="chips"><span class="chip">⏱ 10分</span><span class="chip">🎯 CLAUDE.mdを読んで答えてくれたらOK</span><span class="chip">📋 5ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>CLAUDE.md ってなに？</div><a href="../img/shots/step4-win_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">ai-kouza に <span class="k">CLAUDE.md</span> というメモを置くと、Claude Codeは<b>毎回自動で</b>読んでくれます。<br>「私は初心者」「無料のものだけ」などを、毎回書かなくてよくなります。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>メモを作ってもらう</div><a href="../img/shots/step4-win_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">下の文をClaude Codeに送ります。【いつものルール】は自分に合わせて書きかえてOK。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>このフォルダに CLAUDE.md を作って、次の内容を書いてください。
+<div class="sec" data-n="1"><div class="st"><b>1</b>CLAUDE.md ってなに？</div><a href="../img/shots/step4-win_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>ai-kouza に <span class="k">CLAUDE.md</span> を置くと<b>毎回自動で</b>読まれる</li><li>「初心者」「無料だけ」を毎回書かなくてよくなる</li></ul></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>メモを作ってもらう</div><a href="../img/shots/step4-win_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>下の文を送る</li></ul><div class="note">【いつものルール】は自分に合わせて書きかえてOK</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>このフォルダに CLAUDE.md を作って、次の内容を書いてください。
 
 【私について】
 初心者です。Windows、Python、Claude Code を使っています。
@@ -174,12 +198,12 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 ・ファイルを作ったら、名前と場所を教える
 ・動かし方（コマンド）も教える
 ・説明はやさしい日本語で</span></div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>できたか確かめる</div><a href="../img/shots/step4-win_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">ai-kouza に <span class="k">CLAUDE.md</span> ができていればOK。</div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>効いているか試す</div><a href="../img/shots/step4-win_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claude Codeで新しい会話を始めて、下の文を送ります。CLAUDE.mdに書いたことを答えてくれたら成功です。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>あなたが私について知っていることと、いつものルールを教えてください。</span></div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>あとから書き足す</div><a href="../img/shots/step4-win_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">うまくいったやり方や、いつも頼むことが出てきたら、Claudeに「今のやり方を CLAUDE.md に書き足して」と頼むだけでOK。</div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>できたか確かめる</div><a href="../img/shots/step4-win_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>ai-kouza に <span class="k">CLAUDE.md</span> ができたらOK</li></ul></div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>効いているか試す</div><a href="../img/shots/step4-win_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><b>新しい会話</b>で下の文を送る</li><li>メモの中身を答えたら成功</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>あなたが私について知っていることと、いつものルールを教えてください。</span></div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>あとから書き足す</div><a href="../img/shots/step4-win_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step4-win_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「<b>今のやり方を CLAUDE.md に書き足して</b>」と頼むだけ</li></ul></div></div>
 
 <div class="goal"><div class="b">🎉 STEP4クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>Claude Codeに「エラーが出た。原因を一言で教えて、直して」と送ればOK。画面がちがうときはスクショを貼って「次どこを押す？」と聞いてね。<br>それでもダメなら、右下の［🆘 困った］から相談してね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

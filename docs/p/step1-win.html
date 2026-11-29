@@ -157,25 +157,49 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
+
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
 </style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>STEP1 ｜ Windows</span><span id="pc">0 / 6</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s1.jpg" alt=""></div>
 <div class="ht"><div class="s">STEP1 ｜ Windows ｜ Pro</div><h1>準備</h1><div class="sub">道具を用意しよう</div>
 <div class="chips"><span class="chip">⏱ 30分</span><span class="chip">🎯 Claude CodeがPythonのバージョンを答えたらOK</span><span class="chip">📋 6ステップ</span></div></div>
 <style>.ins{margin:10px 0 0;padding:0;list-style:none;counter-reset:u}.ins>li{counter-increment:u;padding:14px 0;border-bottom:1px dashed #2a2a30}.ins>li:last-child{border:0}.ins .t{font-weight:900;font-size:15px;display:flex;gap:10px;align-items:center}.ins .t:before{content:counter(u);flex:0 0 28px;height:28px;border-radius:50%;background:#ff7a12;color:#fff;display:grid;place-items:center;font-size:13px}.ins .d{font-size:14px;color:#e6e6e6;margin-top:6px;line-height:1.7}.ins .d b{color:#ffcf99}.ins .d small{color:#aaa;font-size:12px}.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}.ins .opn{display:block;margin-top:10px;text-align:center;background:#ff7a12;color:#fff;font-weight:900;border-radius:12px;padding:12px;text-decoration:none}.opt{display:inline-block;flex:none;align-self:center;white-space:nowrap;margin-left:6px;font-size:11px;font-weight:800;color:#111;background:#ffcf99;border-radius:99px;padding:2px 8px;vertical-align:middle}</style>
-<div class="sec" data-n="1"><div class="st"><b>1</b>Claudeのアプリを入れる</div><a href="../img/shots/step1-win_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><span class="k">claude.com/download</span> を開いて「Windows」版をダウンロード → インストール → 開いて、LINEで登録したClaudeのアカウントでログインします。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>Pythonを入れる</div><a href="../img/shots/step1-win_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><span class="k">python.org/downloads</span> →「Download Python 3.〇〇」。開いたら、画面の一番下の <span class="k">☑ Add python.exe to PATH</span> に必ずチェック →「Install Now」→「Close」。</div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>Gitを入れる（Windowsだけ）</div><a href="../img/shots/step1-win_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><span class="k">git-scm.com/downloads/win</span> を開いて、インストーラーをダウンロード → 開いて、全部「Next」でOK。<br>Windowsでは、これがないとClaude Codeが動きません。入れたら Claudeのアプリを一度とじて開き直します。</div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>GitHubに登録</div><div class="tx">作ったプログラムをしまっておく場所、<b>GitHub</b>に無料で登録します（応用1などで使います）。</div><ol class="ins">
-<li><div class="t">GitHubの登録ページを開く</div><div class="d">下のボタンでページを開きます。<b>「Continue with Google」</b>か<b>「Continue with Apple」</b>を押すと、いつものアカウントでかんたんに登録できます。<br><small>※メールで登録するときは、メール・パスワード・ユーザー名を入れて「Create account」。</small></div><a href="../img/gh1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/gh1.jpg" alt="GitHubの登録ページ" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><a href="https://github.com/signup" target="_blank" rel="noopener" class="opn">GitHubの登録ページを開く ↗</a></li>
-<li><div class="t">ユーザー名を決めて「Create account」</div><div class="d"><b>Username</b>（ユーザー名）を英数字で決めます。右に<b>緑のチェック</b>が出ればOK。決めたら<b>「Create account」</b>を押します。<br><small>※ユーザー名はあとで使うので、メモしておこう。</small></div><a href="../img/gh2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/gh2.jpg" alt="ユーザー名を決める" loading="lazy"><span class="zm">🔍 タップで大きく</span></a></li>
-<li><div class="t">確認の画面があれば進める</div><div class="d">「ロボットではない確認」（かんたんなパズル）や、メールに届いた<b>数字のコード</b>を入れる画面が出たら、そのとおりに進めます。質問の画面が出たら、そのまま「Skip」や「Continue」でOKです。</div></li>
-<li><div class="t">この画面が出たら登録完了</div><div class="d">「Welcome to GitHub」と出たら完了です！</div><a href="../img/gh3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/gh3.jpg" alt="GitHubのホーム画面" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="d"><small>※写真はMacの画面です。Windowsも同じです。</small></div></li></ol></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>フォルダを作る</div><a href="../img/shots/step1-win_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">デスクトップの何もないところで右クリック →「新規作成」→「フォルダー」。<br>名前を <span class="k">ai-kouza</span> にします。これから作るものは全部ここに入れます。</div></div>
-<div class="sec" data-n="6"><div class="st"><b>6</b>Claude Codeを開いて確認</div><a href="../img/shots/step1-win_6.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_6.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claudeのアプリの上にある「<span class="k">Code</span>」を押す →「<span class="k">Local</span>」を選ぶ →「<span class="k">Select folder</span>」で ai-kouza を選びます。<br>下の文をコピーして送ります。Claudeが「ファイルを作っていい？」「コマンドを動かしていい？」と聞いてきたら、内容を見て［許可］（Allow / Accept）を押します。よく分からないときは「これは何をするの？」と聞いてからでOK。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Windowsを使っています。Pythonがちゃんと入っているか確かめて、バージョンを教えてください。</span></div><div class="tip">🎯「Python 3.〇〇」と返事が来たらOK</div></div>
+<div class="sec" data-n="1"><div class="st"><b>1</b>Claudeのアプリを入れる</div><a href="../img/shots/step1-win_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">claude.com/download</span> から Windows版を入れる</li><li>LINEで登録したアカウントでログイン</li></ul></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>Pythonを入れる</div><a href="../img/shots/step1-win_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">python.org/downloads</span> からダウンロード</li><li><b>☑ Add python.exe to PATH</b> に必ずチェック</li><li>「Install Now」→「Close」</li></ul></div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>Gitを入れる（Windowsだけ）</div><a href="../img/shots/step1-win_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">git-scm.com/downloads/win</span> から入れる（全部「Next」）</li><li>入れたらClaudeのアプリを開き直す</li></ul><div class="note">Windowsは、これがないとClaude Codeが動きません</div></div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>GitHubに登録</div><div class="tx"><ul class="do"><li><b>GitHub</b>に無料登録する</li></ul><div class="note">応用1などで使います</div></div><ol class="ins">
+<li><div class="t">GitHubの登録ページを開く</div><div class="d">ボタンで開いて「<b>Continue with Google</b>」<br><small>メールで登録してもOK</small></div><a href="../img/gh1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/gh1.jpg" alt="GitHubの登録ページ" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><a href="https://github.com/signup" target="_blank" rel="noopener" class="opn">GitHubの登録ページを開く ↗</a></li>
+<li><div class="t">ユーザー名を決めて「Create account」</div><div class="d"><b>Username</b> を決める → 緑のチェックで「<b>Create account</b>」<br><small>ユーザー名はメモしておこう</small></div><a href="../img/gh2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/gh2.jpg" alt="ユーザー名を決める" loading="lazy"><span class="zm">🔍 タップで大きく</span></a></li>
+<li><div class="t">確認の画面があれば進める</div><div class="d">パズルやメールのコードが出たら、そのとおりに<br><small>質問は「Skip」でOK</small></div></li>
+<li><div class="t">この画面が出たら登録完了</div><div class="d">「<b>Welcome to GitHub</b>」で完了！</div><a href="../img/gh3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/gh3.jpg" alt="GitHubのホーム画面" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="d"><small>※写真はMacの画面です。Windowsも同じです。</small></div></li></ol></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>フォルダを作る</div><a href="../img/shots/step1-win_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>デスクトップで右クリック →「新規作成」→「<b>フォルダー</b>」</li><li>名前は <span class="k">ai-kouza</span></li></ul><div class="note">これから作るものは全部ここへ</div></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>Claude Codeを開いて確認</div><a href="../img/shots/step1-win_6.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step1-win_6.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「<b>Code</b>」→「<b>Local</b>」→ <b>ai-kouza</b> を選ぶ</li><li>下の文をコピーして送る</li><li>聞かれたら<b>［許可］</b></li></ul><div class="note">迷ったら「これは何をするの？」と聞けばOK</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Windowsを使っています。Pythonがちゃんと入っているか確かめて、バージョンを教えてください。</span></div><div class="tip">🎯「Python 3.〇〇」と返事が来たらOK</div></div>
 
 <div class="goal"><div class="b">🎉 STEP1クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>Claude Codeに「エラーが出た。原因を一言で教えて、直して」と送ればOK。画面がちがうときはスクショを貼って「次どこを押す？」と聞いてね。<br>それでもダメなら、右下の［🆘 困った］から相談してね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

@@ -157,33 +157,57 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>STEP3 ｜ Mac</span><span id="pc">0 / 7</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s3.jpg" alt=""></div>
 <div class="ht"><div class="s">STEP 3 ｜ Mac</div><h1>伝わる頼み方</h1><div class="sub">AIに一発で伝わる4つの型</div>
 <div class="chips"><span class="chip">⏱ 20分</span><span class="chip">🎯 renamedに 1.jpg〜3.jpg が並んだらOK</span><span class="chip">📋 7ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>頼み方の「型」を知る</div><div class="tx">AIへのお願いは、この<span class="k">4つ</span>をそろえると一発で伝わります。<div class="four"><div><b>やりたいこと</b>何をしたい？</div><div><b>使うもの</b>パソコン・道具・レベル</div><div><b>条件</b>無料だけ など</div><div><b>完成イメージ</b>どうなればOK？</div></div></div><div class="copy"><button onclick="cp(this)">型をコピー</button><span>【やりたいこと】
+<div class="sec" data-n="1"><div class="st"><b>1</b>頼み方の「型」を知る</div><div class="tx"><ul class="do"><li>この<b>4つ</b>をそろえると一発で伝わる</li><li>①やりたいこと ②使うもの ③条件 ④完成イメージ</li></ul></div><div class="copy"><button onclick="cp(this)">型をコピー</button><span>【やりたいこと】
 【使うもの】Mac / Python（python3）/ 初心者
 【条件】無料のものだけ
 【完成イメージ】</span></div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>練習用の画像を用意</div><a href="../img/shots/F29.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F29.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">ai-kouza の中に <span class="k">photos</span> フォルダを作り、画像を3枚<b>コピー</b>して入れます。</div><div class="tip">元の画像ではなく、コピーを使ってね</div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>型を使ってClaudeに頼む</div><a href="../img/shots/F30.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F30.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><span class="k">claude.ai</span> に、下の文を送ります。4つの型どおりに書いてあるのを見てみてね。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>【やりたいこと】photosフォルダの画像の名前を 1.jpg, 2.jpg… と連番にしたい
+<div class="sec" data-n="2"><div class="st"><b>2</b>練習用の画像を用意</div><a href="../img/shots/F29.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F29.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>ai-kouza に <span class="k">photos</span> フォルダを作る</li><li>画像を<b>3枚</b>コピーして入れる</li></ul></div><div class="tip">元の画像ではなく、コピーを使ってね</div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>型を使ってClaudeに頼む</div><a href="../img/shots/F30.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F30.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">claude.ai</span> に下の文を送る</li></ul><div class="note">4つの型どおりに書いてあるのを見てみてね</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>【やりたいこと】photosフォルダの画像の名前を 1.jpg, 2.jpg… と連番にしたい
 【使うもの】Mac / Python（python3）/ 初心者
 【条件】無料のものだけ。元の画像は消さず、renamedフォルダにコピーを作る
 【完成イメージ】renamedフォルダに 1.jpg, 2.jpg, 3.jpg が並ぶ
 ファイル名は rename.py にしてください。</span></div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>作って動かす</div><a href="../img/shots/F31.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F31.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">STEP2と同じように <span class="k">rename.py</span> を作ってコードを貼り、保存。ターミナルで動かします。</div><div class="cmd"><span>python3 rename.py</span><button onclick="cp(this)">コピー</button></div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>エラーが出たら</div><a href="../img/shots/F32.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F32.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">赤い文字が出ても大丈夫。下の文のあとにエラーを全部貼って、Claudeに送ります。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>このエラーが出ました。原因を一言で教えて、直したコードを全部ください。
+<div class="sec" data-n="4"><div class="st"><b>4</b>作って動かす</div><a href="../img/shots/F31.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F31.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>STEP2と同じように <span class="k">rename.py</span> を作って貼る</li><li>ターミナルで動かす</li></ul></div><div class="cmd"><span>python3 rename.py</span><button onclick="cp(this)">コピー</button></div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>エラーが出たら</div><a href="../img/shots/F32.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F32.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>赤い文字が出ても大丈夫</li><li>下の文のあとに<b>エラーを全部貼って</b>送る</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>このエラーが出ました。原因を一言で教えて、直したコードを全部ください。
 （ここに赤い文字を全部貼る）</span></div><div class="tip">📸 送った文と、renamedフォルダの中のスクショを撮っておこう</div></div>
 
-<div class="sec" data-n="6"><div class="st"><b>6</b>まず「計画」を見せてもらう</div><a href="../img/shots/F33.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F33.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">大きいものを頼むときは、いきなり作らせずに<span class="k">計画</span>を先に見せてもらいます。計画がちがっていたら、その場で直してもらえば失敗しません。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>いきなりコードを書かないでください。
+<div class="sec" data-n="6"><div class="st"><b>6</b>まず「計画」を見せてもらう</div><a href="../img/shots/F33.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F33.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>大きいものは、先に<b>計画</b>を見せてもらう</li><li>ちがっていたら、その場で直してもらう</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>いきなりコードを書かないでください。
 まず「何を・どんな順番で作るか」を3〜5行で教えてください。
 私が「OK」と言ってから作ってください。</span></div><div class="tip">計画に分からない言葉があれば「〇〇って何？」と聞いてOK</div></div>
 
-<div class="sec" data-n="7"><div class="st"><b>7</b>いつでも元に戻せるようにする</div><a href="../img/shots/F34.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F34.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">直してもらう前に、ファイルの<span class="k">予備（コピー）</span>を作っておきます。<br>① Finderで ai-kouza を開き、<span class="k">rename.py</span> を右クリック →「<span class="k">複製</span>」<br>②「rename のコピー.py」ができるので、右クリック →「<span class="k">名前を変更</span>」<br>③ 名前を <span class="k">rename_old.py</span> にして return<br>まちがえて書きかえても、rename_old.py の中身を使えば元どおり。VS Codeで打ちまちがえたときは <span class="k">command + Z</span> で1つ前に戻せます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>直すときは、元のファイルは消さずに、新しい名前（rename_v2.py）で作ってください。</span></div><div class="tip">予備があれば、こわしても大丈夫。何度でもやり直せます</div></div>
+<div class="sec" data-n="7"><div class="st"><b>7</b>いつでも元に戻せるようにする</div><a href="../img/shots/F34.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F34.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">rename.py</span> を右クリック →「<b>複製</b>」</li><li>名前を <span class="k">rename_old.py</span> に</li></ul><div class="note">打ちまちがいは <b>⌘ + Z</b> で1つ戻せます</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>直すときは、元のファイルは消さずに、新しい名前（rename_v2.py）で作ってください。</span></div><div class="tip">予備があれば、こわしても大丈夫。何度でもやり直せます</div></div>
 
 <div class="goal"><div class="b">🎉 STEP3クリア！</div><div class="g2">できたら、LINEにもどって［✅ STEP3 できた！］を押してね</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>赤い文字のエラーや画面のスクショを <span class="k">claude.ai</span> に貼って「初心者にも分かるように直し方を教えて」と送ればOK。<br>それでもダメなら、この画面の右下にある［🆘 困った］を押して問い合わせてね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>エラーやスクショを <span class="k">claude.ai</span> に貼って「<b>直し方を教えて</b>」</li><li>それでもダメ → 右下の［困った］</li></ul></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

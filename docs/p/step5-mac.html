@@ -157,26 +157,50 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>応用1 ｜ Mac</span><span id="pc">0 / 6</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s5.jpg" alt=""></div>
 <div class="ht"><div class="s">応用1 ｜ Mac ｜ Pro</div><h1>Threadsを<br>自動投稿</h1><div class="sub">毎日きまった時間に投稿（PCを閉じててもOK）</div>
 <div class="chips"><span class="chip">⏱ 30分</span><span class="chip">🎯 Threadsに自動で投稿されたらOK</span><span class="chip">📋 6ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>Metaでアプリを作る</div><a href="../img/shots/step5-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><span class="k">developers.facebook.com/apps</span> にログイン →「アプリを作成」→ 使い道で「<span class="k">Threads APIにアクセス</span>」を選びます。<br>ここはMetaのサイトなので、自分でやります。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>トークンをもらう（自分でメモ）</div><a href="../img/shots/step5-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">アプリの「役割」で自分のThreadsアカウントを「Threadsテスター」に追加 → Threadsアプリの「設定」→「アカウント」→「ウェブサイトのアクセス許可」で承認。<br>そのあと「ユーザートークン生成ツール」でトークンを作り、メモ帳にコピーしておきます。</div><div class="tip">⚠️ トークンは合いカギ。Claude・LINE・コードには貼らない！あとで自分で金庫に入れます</div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>Claude Codeにまとめて頼む</div><a href="../img/shots/step5-mac_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">ai-kouza を開いたClaude Codeに、下の文を送ります。<b>プログラム作り・GitHubの置き場所づくり・アップロードまで、Claudeがやってくれます。</b>投稿の時間や文の中身は書きかえてOK。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Threadsに、GitHub Actionsで毎日自動投稿する仕組みを作ってください。
+<div class="sec" data-n="1"><div class="st"><b>1</b>Metaでアプリを作る</div><a href="../img/shots/step5-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">developers.facebook.com/apps</span> にログイン</li><li>「アプリを作成」→「<b>Threads APIにアクセス</b>」</li></ul><div class="note">Metaのサイトなので、ここは自分でやります</div></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>トークンをもらう（自分でメモ）</div><a href="../img/shots/step5-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「役割」で自分を<b>Threadsテスター</b>に追加</li><li>Threadsアプリの「ウェブサイトのアクセス許可」で承認</li><li><b>トークン</b>を作ってメモ帳にコピー</li></ul></div><div class="tip">⚠️ トークンは合いカギ。<b>Claude・LINE・コードに貼らない</b></div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>Claude Codeにまとめて頼む</div><a href="../img/shots/step5-mac_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>下の文を送るだけ</li><li>プログラム・GitHub・アップロードまで<b>Claudeがやる</b></li></ul><div class="note">投稿の時間や文は書きかえてOK</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Threadsに、GitHub Actionsで毎日自動投稿する仕組みを作ってください。
 ・作る場所：このフォルダの中に threads-bot フォルダ
 ・投稿する文：posts.csv の上から順番に1日1つ（見本を3つ入れておいて）
 ・投稿の時間：毎日 朝8時（日本時間）
 ・トークン：GitHubのSecretsの THREADS_TOKEN を使う（コードには書かない）
 ・GitHub CLI（gh）が入っていなければ入れて、GitHubに threads-bot を Private で作ってアップロードまでしてください
 ・GitHubへのログインやトークンの登録など、私が自分でやる操作は、ターミナルに打つ1行をそのまま教えてください</span></div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>GitHubにログイン（はじめての1回だけ）</div><a href="../img/shots/step5-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claudeに「ログインして」と言われたら、自分のターミナルを開きます（<b>⌘ + スペース</b> を押して「<b>ターミナル</b>」と入れて開きます）。<br>下の1行を打ってEnter → 聞かれたら全部Enter → ブラウザが開いたら、ターミナルに出た8けたのコードを入れて「Authorize」。</div><div class="cmd"><span>gh auth login --web --git-protocol https</span><button onclick="cp(this)">コピー</button></div><div class="tip">終わったらClaudeに「ログインできた」と送れば、続きをやってくれます</div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>トークンを金庫に入れる（自分で1行）</div><a href="../img/shots/step5-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claudeが教えてくれた1行を、自分のターミナルに打ちます。「Paste your secret」と出たら、メモしたトークンを貼ってEnter。<b>画面には何も出ませんが、ちゃんと入っています。</b><br>こうすると、トークンをClaudeに見せずに金庫（Secrets）に入れられます。</div><div class="cmd"><span>gh secret set THREADS_TOKEN -R あなたのGitHub名/threads-bot</span><button onclick="cp(this)">コピー</button></div></div>
-<div class="sec" data-n="6"><div class="st"><b>6</b>ためしに動かしてもらう</div><a href="../img/shots/step5-mac_6.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_6.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claude Codeに下の文を送ります。Claudeが動かして結果を見て、❌が出たら<b>自分で原因を調べて直して、もう一度アップロード</b>までしてくれます。Threadsに投稿されたらクリア！</div><div class="copy"><button onclick="cp(this)">コピー</button><span>threads-bot のGitHub Actionsを今すぐ1回動かして、結果を確かめてください。エラーが出たら原因を調べて直して、もう一度アップロードして動かしてください。</span></div><div class="tip">時間を変えたい・投稿をふやしたい・止めたいときも、Claude Codeに一言たのむだけ（例：「投稿の時間を夜9時に変えて」）</div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>GitHubにログイン（はじめての1回だけ）</div><a href="../img/shots/step5-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><b>⌘ + スペース</b> →「ターミナル」で開く</li><li>下の1行を打つ → 全部Enter</li><li>ブラウザに8けたのコード →「<b>Authorize</b>」</li></ul></div><div class="cmd"><span>gh auth login --web --git-protocol https</span><button onclick="cp(this)">コピー</button></div><div class="tip">💡 終わったら「ログインできた」と送れば続きをやってくれる</div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>トークンを金庫に入れる（自分で1行）</div><a href="../img/shots/step5-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>教えてもらった1行をターミナルに打つ</li><li>「Paste your secret」でトークンを貼る → Enter</li></ul><div class="note">画面に何も出なくてもOK。トークンをClaudeに見せずに金庫に入れられます</div></div><div class="cmd"><span>gh secret set THREADS_TOKEN -R あなたのGitHub名/threads-bot</span><button onclick="cp(this)">コピー</button></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>ためしに動かしてもらう</div><a href="../img/shots/step5-mac_6.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_6.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>下の文を送る</li><li>❌が出ても<b>Claudeが直して</b>アップし直す</li><li>Threadsに投稿されたらクリア！</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>threads-bot のGitHub Actionsを今すぐ1回動かして、結果を確かめてください。エラーが出たら原因を調べて直して、もう一度アップロードして動かしてください。</span></div><div class="tip">💡 時間の変更や停止も、一言たのむだけ（例：「夜9時に変えて」）</div></div>
 
 <div class="goal"><div class="b">🎉 応用1クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>Claude Codeに「エラーが出た。原因を一言で教えて、直して」と送ればOK。画面がちがうときはスクショを貼って「次どこを押す？」と聞いてね。<br>トークンやパスワードは、Claudeにもスクショにも写さないでね。<br>それでもダメなら、右下の［🆘 困った］から相談してね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

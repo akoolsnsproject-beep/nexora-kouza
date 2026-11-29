@@ -157,28 +157,52 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>応用3 ｜ Mac</span><span id="pc">0 / 6</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s7.jpg" alt=""></div>
 <div class="ht"><div class="s">応用3 ｜ Mac ｜ Pro</div><h1>動画を<br>自動編集</h1><div class="sub">字幕つきの動画を自動で作る</div>
 <div class="chips"><span class="chip">⏱ 30分</span><span class="chip">🎯 字幕つきの output.mp4 ができたらOK</span><span class="chip">📋 6ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>動画を用意</div><a href="../img/shots/step7-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">ai-kouza に15〜30秒の縦動画を入れて、名前を <span class="k">input.mp4</span> にします。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに作ってもらう</div><a href="../img/shots/step7-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">道具（ffmpeg・文字起こし）を入れるところから、Claudeがやってくれます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Macで、input.mp4 に日本語の字幕を自動でつけて output.mp4 を作る edit.py を作ってください。
+<div class="sec" data-n="1"><div class="st"><b>1</b>動画を用意</div><a href="../img/shots/step7-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>15〜30秒の縦動画を ai-kouza に入れる</li><li>名前は <span class="k">input.mp4</span></li></ul></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに作ってもらう</div><a href="../img/shots/step7-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>下の文を送る</li><li>道具を入れるところから<b>Claudeがやる</b></li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Macで、input.mp4 に日本語の字幕を自動でつけて output.mp4 を作る edit.py を作ってください。
 ・文字起こしは無料の faster-whisper を使う
 ・動画の加工は ffmpeg を使う
 ・必要な道具が入っていなければ、入れてください
 ・作ったら動かして、output.mp4 ができたか確かめてください</span></div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>許可する</div><a href="../img/shots/step7-mac_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claudeが「ファイルを作っていい？」「コマンドを動かしていい？」と聞いてきたら、内容を見て［許可］（Allow / Accept）を押します。よく分からないときは「これは何をするの？」と聞いてからでOK。<br>道具のインストールは少し時間がかかります。</div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>できた動画を見る</div><a href="../img/shots/step7-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">ai-kouza の <span class="k">output.mp4</span> を再生して、字幕が出ていればクリア！</div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>見た目を注文する</div><a href="../img/shots/step7-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">字幕の色・大きさ、最初の2秒に大きなタイトル、無音のところをカット…など、言葉で注文するだけで作り直してくれます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>edit.py を直してください。
+<div class="sec" data-n="3"><div class="st"><b>3</b>許可する</div><a href="../img/shots/step7-mac_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>聞かれたら<b>［許可］</b></li><li>道具のインストールは少し時間がかかる</li></ul><div class="note">迷ったら「これは何をするの？」と聞けばOK</div></div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>できた動画を見る</div><a href="../img/shots/step7-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">output.mp4</span> に字幕が出たらクリア！</li></ul></div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>見た目を注文する</div><a href="../img/shots/step7-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>色・大きさ・タイトル・無音カット…</li><li><b>言葉で注文</b>するだけで作り直してくれる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>edit.py を直してください。
 ・字幕は黄色で大きく、黒いふちどり
 ・最初の2秒に「□今日のテーマ□」を大きく表示
 ・しゃべっていない間（0.5秒以上）はカット
 直したら動かして output.mp4 を作り直してください</span></div></div>
-<div class="sec" data-n="6"><div class="st"><b>6</b>次からは一言で</div><div class="tx">次からは input.mp4 を入れかえて、Claude Codeに「edit.pyで動画を作って」と送るだけ。自分で動かすなら下の1行。</div><div class="cmd"><span>python3 edit.py</span><button onclick="cp(this)">コピー</button></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>次からは一言で</div><div class="tx"><ul class="do"><li>input.mp4 を入れかえる</li><li>「<b>edit.pyで動画を作って</b>」と送るだけ</li></ul><div class="note">自分で動かすなら下の1行</div></div><div class="cmd"><span>python3 edit.py</span><button onclick="cp(this)">コピー</button></div></div>
 
 <div class="goal"><div class="b">🎉 応用3クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>Claude Codeに「エラーが出た。原因を一言で教えて、直して」と送ればOK。画面がちがうときはスクショを貼って「次どこを押す？」と聞いてね。<br>トークンやパスワードは、Claudeにもスクショにも写さないでね。<br>それでもダメなら、右下の［🆘 困った］から相談してね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

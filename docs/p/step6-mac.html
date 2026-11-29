@@ -157,15 +157,39 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>応用2 ｜ Mac</span><span id="pc">0 / 6</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s6.jpg" alt=""></div>
 <div class="ht"><div class="s">応用2 ｜ Mac ｜ Pro</div><h1>インスタを<br>自動投稿</h1><div class="sub">画像とキャプションを毎日自動で</div>
 <div class="chips"><span class="chip">⏱ 40分</span><span class="chip">🎯 インスタに自動で投稿されたらOK</span><span class="chip">📋 6ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>プロアカウントにする</div><a href="../img/shots/step6-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">インスタアプリ →「設定」→「アカウントの種類とツール」→「プロアカウントに切り替える」（クリエイターかビジネス）。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>Facebookページとつなぐ</div><a href="../img/shots/step6-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><span class="k">facebook.com/pages/create</span> でページを作り、インスタの「プロフィールを編集」→「ページ」でつなぎます。</div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>Metaでアプリとトークンを作る（自分でメモ）</div><a href="../img/shots/step6-mac_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><span class="k">developers.facebook.com/apps</span> →「アプリを作成」→ グラフAPIエクスプローラで権限をつけてトークンを作り、メモ帳にコピー。<br>アカウントIDの調べ方は、Claude Codeに「InstagramのアカウントIDの調べ方を教えて」と聞けばOK。</div><div class="tip">⚠️ トークンはClaudeに貼らない。調べ方だけ聞く</div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>Claude Codeにまとめて頼む</div><a href="../img/shots/step6-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">投稿したい画像を ai-kouza の images フォルダに入れてから、下の文を送ります。応用1をやった人は、GitHubのログインはもう済んでいます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Instagramに、GitHub Actionsで毎日自動投稿する仕組みを作ってください。
+<div class="sec" data-n="1"><div class="st"><b>1</b>プロアカウントにする</div><a href="../img/shots/step6-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>インスタ →「設定」→「アカウントの種類とツール」</li><li>「<b>プロアカウントに切り替える</b>」</li></ul></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>Facebookページとつなぐ</div><a href="../img/shots/step6-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">facebook.com/pages/create</span> でページを作る</li><li>インスタの「プロフィールを編集」→「ページ」でつなぐ</li></ul></div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>Metaでアプリとトークンを作る（自分でメモ）</div><a href="../img/shots/step6-mac_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「アプリを作成」→ グラフAPIエクスプローラ</li><li>権限をつけて<b>トークン</b>を作り、メモ帳へ</li></ul><div class="note">アカウントIDはClaudeに「調べ方を教えて」と聞けばOK</div></div><div class="tip">⚠️ トークンはClaudeに貼らない。調べ方だけ聞く</div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>Claude Codeにまとめて頼む</div><a href="../img/shots/step6-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>画像を ai-kouza の <b>images</b> に入れる</li><li>下の文を送る</li></ul><div class="note">応用1をやった人は、GitHubのログイン済み</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Instagramに、GitHub Actionsで毎日自動投稿する仕組みを作ってください。
 ・作る場所：このフォルダの中に insta-bot フォルダ
 ・画像：images フォルダの画像を使い、GitHub上の画像のURLで投稿する
 ・キャプション：schedule.csv に「日付・画像・キャプション」を書いて、その日の分を投稿（見本も入れて）
@@ -173,11 +197,11 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 ・トークンとID：GitHubのSecretsの IG_TOKEN と IG_USER_ID を使う（コードには書かない）
 ・GitHub CLI（gh）で insta-bot を Public で作ってアップロードまでしてください
 ・私が自分でやる操作は、ターミナルに打つ1行をそのまま教えてください</span></div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>トークンとIDを金庫に入れる（自分で2行）</div><a href="../img/shots/step6-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">自分のターミナルを開いて（<b>⌘ + スペース</b> を押して「<b>ターミナル</b>」と入れて開きます）、1行ずつ打ちます。「Paste your secret」と出たら、メモしたトークン（2行目はアカウントID）を貼ってEnter。<br>まだGitHubにログインしていない人は、先に応用1の④と同じ1行（gh auth login …）を打ちます。</div><div class="cmd"><span>gh secret set IG_TOKEN -R あなたのGitHub名/insta-bot</span><button onclick="cp(this)">コピー</button></div></div>
-<div class="sec" data-n="6"><div class="st"><b>6</b>ためしに動かしてもらう</div><a href="../img/shots/step6-mac_6.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_6.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claude Codeに下の文を送ります。エラーが出ても、Claudeが自分で直してアップロードし直してくれます。インスタに投稿されたらクリア！</div><div class="copy"><button onclick="cp(this)">コピー</button><span>insta-bot のGitHub Actionsを今すぐ1回動かして、結果を確かめてください。エラーが出たら原因を調べて直して、もう一度アップロードして動かしてください。</span></div><div class="tip">画像を足すときは images に入れて「新しい画像を schedule.csv に足してアップロードして」と頼むだけ</div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>トークンとIDを金庫に入れる（自分で2行）</div><a href="../img/shots/step6-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><b>⌘ + スペース</b> →「ターミナル」で開く</li><li>1行ずつ打つ → トークン（2行目はID）を貼る</li></ul><div class="note">GitHub未ログインなら、先に応用1の④の1行</div></div><div class="cmd"><span>gh secret set IG_TOKEN -R あなたのGitHub名/insta-bot</span><button onclick="cp(this)">コピー</button></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>ためしに動かしてもらう</div><a href="../img/shots/step6-mac_6.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step6-mac_6.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>下の文を送る</li><li>エラーも<b>Claudeが直す</b></li><li>インスタに投稿されたらクリア！</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>insta-bot のGitHub Actionsを今すぐ1回動かして、結果を確かめてください。エラーが出たら原因を調べて直して、もう一度アップロードして動かしてください。</span></div><div class="tip">💡 画像を足すときは images に入れて「schedule.csv に足して」</div></div>
 
 <div class="goal"><div class="b">🎉 応用2クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>Claude Codeに「エラーが出た。原因を一言で教えて、直して」と送ればOK。画面がちがうときはスクショを貼って「次どこを押す？」と聞いてね。<br>トークンやパスワードは、Claudeにもスクショにも写さないでね。<br>それでもダメなら、右下の［🆘 困った］から相談してね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

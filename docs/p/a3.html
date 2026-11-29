@@ -157,26 +157,50 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>応用7</span><span id="pc">0 / 6</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/x3.jpg" alt=""></div>
 <div class="ht"><div class="s">応用7 ｜ Pro</div><h1>画像を<br>まとめて作る</h1><div class="sub">Claude Codeで投稿画像を量産</div>
 <div class="chips"><span class="chip">⏱ 30分</span><span class="chip">🎯 同じデザインの画像が10枚できたらOK</span><span class="chip">📋 6ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>画像の「型」を決める</div><a href="../img/shots/a3_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">インスタ用の投稿画像を、Claude Codeに<b>同じデザインで何枚でも作れる「型」</b>にしてもらいます。まずは、色・雰囲気・入れたい文字の量を決めます。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに型を作ってもらう</div><a href="../img/shots/a3_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">□の中を書きかえて送ります。日本語のフォント選びも、Claudeがやってくれます。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>インスタ投稿用の画像を、同じデザインでまとめて作れる make_images.py を作ってください。
+<div class="sec" data-n="1"><div class="st"><b>1</b>画像の「型」を決める</div><a href="../img/shots/a3_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>同じデザインで何枚も作れる「<b>型</b>」を作る</li><li>まず <b>色・雰囲気・文字の量</b> を決める</li></ul></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに型を作ってもらう</div><a href="../img/shots/a3_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>□の中を書きかえて送る</li></ul><div class="note">フォント選びもClaudeがやってくれる</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>インスタ投稿用の画像を、同じデザインでまとめて作れる make_images.py を作ってください。
 ・このフォルダに images-maker フォルダを作る
 ・サイズは 1080×1350
 ・□黒い背景にオレンジの文字□、□シンプルで読みやすい□デザイン
 ・texts.csv の「タイトル,ひとこと」1行が画像1枚になる
 ・日本語のフォントはパソコンに入っているものを使う
 ・できたら見本を1枚作って、out フォルダに保存してください</span></div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>10枚まとめて作る</div><a href="../img/shots/a3_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">投稿のネタを10個、Claude Codeに考えてもらって、そのまま画像にします。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>私のテーマ「□AIで時短する方法□」で、インスタ投稿のネタを10個考えて texts.csv に入れ、make_images.py で画像を10枚作ってください。</span></div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>できた画像を見て直す</div><div class="tx">images-maker の out フォルダを開いて確認。気になるところは言葉で注文するだけ。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>文字をもう少し大きくして、右下に小さく「@□自分のID□」を入れて、10枚作り直してください。</span></div><div class="tip">写真の上に文字をのせたいときは「photos フォルダの写真を背景にして」と頼めばOK</div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>応用2の自動投稿につなぐ</div><div class="tx">作った画像を insta-bot に入れて、毎日1枚ずつ自動で投稿されるようにします。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>images-maker/out の画像10枚を insta-bot の images に入れて、明日から1日1枚の schedule.csv を作り、キャプションも考えて、GitHubにアップロードしてください。</span></div></div>
-<div class="sec" data-n="6"><div class="st"><b>6</b>Canvaとの使い分け</div><div class="tx">1枚だけこだわって作りたいときは、<span class="k">canva.com</span> も便利です。<b>同じ型でたくさん</b>はClaude Code、<b>1枚を凝って</b>はCanva、と使い分けよう。</div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>10枚まとめて作る</div><a href="../img/shots/a3_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>ネタを<b>10個</b>考えてもらう</li><li>そのまま画像にしてくれる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>私のテーマ「□AIで時短する方法□」で、インスタ投稿のネタを10個考えて texts.csv に入れ、make_images.py で画像を10枚作ってください。</span></div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>できた画像を見て直す</div><div class="tx"><ul class="do"><li><b>out</b> フォルダを開いて確認</li><li>気になるところは言葉で注文するだけ</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>文字をもう少し大きくして、右下に小さく「@□自分のID□」を入れて、10枚作り直してください。</span></div><div class="tip">💡 写真に文字をのせるなら「photos の写真を背景にして」</div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>応用2の自動投稿につなぐ</div><div class="tx"><ul class="do"><li>画像を <b>insta-bot</b> に入れる</li><li>毎日1枚ずつ自動投稿される</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>images-maker/out の画像10枚を insta-bot の images に入れて、明日から1日1枚の schedule.csv を作り、キャプションも考えて、GitHubにアップロードしてください。</span></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>Canvaとの使い分け</div><div class="tx"><ul class="do"><li><b>同じ型でたくさん</b> → Claude Code</li><li><b>1枚を凝って</b> → <span class="k">canva.com</span></li></ul></div></div>
 
 <div class="goal"><div class="b">🎉 応用7クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>Claude Codeに「エラーが出た。原因を一言で教えて、直して」と送ればOK。画面がちがうときはスクショを貼って「次どこを押す？」と聞いてね。<br>トークンやパスワードは、Claudeにもスクショにも写さないでね。<br>それでもダメなら、右下の［🆘 困った］から相談してね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

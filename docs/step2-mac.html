@@ -157,20 +157,44 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>STEP2 ｜ Mac</span><span id="pc">0 / 5</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="img/s2.jpg" alt=""></div>
 <div class="ht"><div class="s">STEP 2 ｜ Mac</div><h1>AIにプログラムを<br>書いてもらう</h1><div class="sub">はじめての自動化</div>
 <div class="chips"><span class="chip">⏱ 10分</span><span class="chip">🎯 日付が画面に出たらOK</span><span class="chip">📋 5ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>フォルダを作る</div><a href="img/shots/F19.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F19.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">デスクトップの何もないところで<span class="k">右クリック</span>（2本指でクリック）→「新規フォルダ」。<br>名前を <span class="k">ai-kouza</span> にします。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>VS Codeでフォルダを開く</div><a href="img/shots/F20.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F20.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">上の「<span class="k">File</span>」→「<span class="k">Open Folder</span>」→ さっき作った ai-kouza を選びます。<br>「信頼しますか？」と出たら「はい」。</div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>Claudeに頼む</div><a href="img/shots/F21.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F21.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><span class="k">claude.ai</span> を開いて、下の文をコピー → 入力らんに貼って送信します。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Macで、Python（python3）を使って今日の日付と曜日を日本語で表示するプログラムを作ってください。
+<div class="sec" data-n="1"><div class="st"><b>1</b>フォルダを作る</div><a href="img/shots/F19.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F19.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>デスクトップで<b>右クリック</b> →「新規フォルダ」</li><li>名前は <span class="k">ai-kouza</span></li></ul></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>VS Codeでフォルダを開く</div><a href="img/shots/F20.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F20.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「<b>File</b>」→「<b>Open Folder</b>」→ ai-kouza</li><li>「信頼しますか？」→「はい」</li></ul></div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>Claudeに頼む</div><a href="img/shots/F21.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F21.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">claude.ai</span> を開く</li><li>下の文をコピー → 貼って<b>送信</b></li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Macで、Python（python3）を使って今日の日付と曜日を日本語で表示するプログラムを作ってください。
 ファイル名は hello.py にしてください。動かし方も教えてください。</span></div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>ファイルを作ってコードを貼る</div><a href="img/shots/F22.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F22.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">VS Code左の「<span class="k">新しいファイル</span>」アイコン → <span class="k">hello.py</span> と入力。<br>Claudeのコードの右上「Copy」で全部コピー → 貼り付け → <span class="k">⌘ + S</span> で保存。</div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>動かす</div><a href="img/shots/F23.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F23.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">VS Codeの上のメニュー「<span class="k">Terminal</span>」→「<span class="k">New Terminal</span>」で、下にターミナル（文字を打つ画面）を出します。<br>これを打って Enter。</div><div class="cmd"><span>python3 hello.py</span><button onclick="cp(this)">コピー</button></div><div class="tip">📸 成功した画面のスクショを撮っておこう</div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>ファイルを作ってコードを貼る</div><a href="img/shots/F22.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F22.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「<b>新しいファイル</b>」→ <span class="k">hello.py</span></li><li>Claudeの「<b>Copy</b>」→ 貼り付け</li><li><span class="k">⌘ + S</span> で保存</li></ul></div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>動かす</div><a href="img/shots/F23.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F23.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>VS Codeの「<b>Terminal</b>」→「<b>New Terminal</b>」</li><li>これを打って Enter</li></ul></div><div class="cmd"><span>python3 hello.py</span><button onclick="cp(this)">コピー</button></div><div class="tip">📸 成功画面をスクショしておこう</div></div>
 
 <div class="goal"><div class="b">🎉 STEP2クリア！</div><div class="g2">できたら、LINEにもどって［✅ STEP2 できた！］を押してね</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>赤い文字のエラーや画面のスクショを <span class="k">claude.ai</span> に貼って「初心者にも分かるように直し方を教えて」と送ればOK。<br>それでもダメなら、この画面の右下にある［🆘 困った］を押して問い合わせてね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>エラーやスクショを <span class="k">claude.ai</span> に貼って「<b>直し方を教えて</b>」</li><li>それでもダメ → 右下の［困った］</li></ul></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};

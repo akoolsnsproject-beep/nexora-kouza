@@ -157,20 +157,44 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .sm{top:40px;height:160px}
 .perm{top:120px}
 .chips2 span{margin-bottom:3px}
-.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}</style></head><body><div class="wrap">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>STEP2 ｜ Mac</span><span id="pc">0 / 5</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s2.jpg" alt=""></div>
 <div class="ht"><div class="s">STEP2 ｜ Mac ｜ Pro</div><h1>AIにプログラムを<br>書いてもらう</h1><div class="sub">はじめての自動化（Claude Code）</div>
 <div class="chips"><span class="chip">⏱ 10分</span><span class="chip">🎯 日付が出たらOK</span><span class="chip">📋 5ステップ</span></div></div>
-<div class="sec" data-n="1"><div class="st"><b>1</b>Claude Codeを開く</div><a href="../img/shots/step2-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claudeのアプリ →「<span class="k">Code</span>」→ フォルダが <span class="k">ai-kouza</span> になっているのを確かめます（ちがうときは「Select folder」で選び直す）。</div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>Claudeに頼む</div><a href="../img/shots/step2-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">下の文をコピーして送るだけ。無料版とちがって、コピペでファイルを作る必要はありません。</div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Macで、Pythonを使って今日の日付と曜日を日本語で表示するプログラムを作ってください。
+<div class="sec" data-n="1"><div class="st"><b>1</b>Claude Codeを開く</div><a href="../img/shots/step2-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「<b>Code</b>」を押す</li><li>フォルダが <b>ai-kouza</b> かを確かめる</li></ul><div class="note">ちがうときは「Select folder」で選び直す</div></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>Claudeに頼む</div><a href="../img/shots/step2-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>下の文を<b>コピーして送る</b>だけ</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Macで、Pythonを使って今日の日付と曜日を日本語で表示するプログラムを作ってください。
 ファイル名は hello.py にしてください。作ったら、そのまま動かして結果を見せてください。</span></div></div>
-<div class="sec" data-n="3"><div class="st"><b>3</b>許可する</div><a href="../img/shots/step2-mac_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claudeが「ファイルを作っていい？」「コマンドを動かしていい？」と聞いてきたら、内容を見て［許可］（Allow / Accept）を押します。よく分からないときは「これは何をするの？」と聞いてからでOK。<br>Claudeが hello.py を作って、自分で動かしてくれます。</div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>できたものを見る</div><a href="../img/shots/step2-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">返事に「2026年〇月〇日 〇曜日」のような結果が出ていればOK。<br>ai-kouza フォルダを開くと、<span class="k">hello.py</span> ができています。</div><div class="tip">📸 成功した画面のスクショを撮っておこう</div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>自分でも動かしてみる</div><a href="../img/shots/step2-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx">Claudeに「自分で動かす方法を教えて」と送ると、ターミナルでの動かし方を教えてくれます。下の文を打つと、同じ結果が出ます。</div><div class="cmd"><span>python3 hello.py</span><button onclick="cp(this)">コピー</button></div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>許可する</div><a href="../img/shots/step2-mac_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「作っていい？」と聞かれたら<b>［許可］</b></li><li>Claudeが hello.py を作って、動かしてくれる</li></ul><div class="note">迷ったら「これは何をするの？」と聞けばOK</div></div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>できたものを見る</div><a href="../img/shots/step2-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「<b>2026年〇月〇日 〇曜日</b>」と出たらOK</li><li>ai-kouza に <b>hello.py</b> ができている</li></ul></div><div class="tip">📸 成功画面をスクショしておこう</div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>自分でも動かしてみる</div><a href="../img/shots/step2-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step2-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>ターミナルで下の1行を打つ</li><li>同じ日付が出たらOK</li></ul></div><div class="cmd"><span>python3 hello.py</span><button onclick="cp(this)">コピー</button></div></div>
 
 <div class="goal"><div class="b">🎉 STEP2クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3>Claude Codeに「エラーが出た。原因を一言で教えて、直して」と送ればOK。画面がちがうときはスクショを貼って「次どこを押す？」と聞いてね。<br>それでもダメなら、右下の［🆘 困った］から相談してね。</div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul></div>
 <a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};
