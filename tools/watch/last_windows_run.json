@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-29 18:56",
+ "changed": [
+  "python 3.14.10",
+  "vscode 1.148.0",
+  "voicevox 0.26.3"
+ ],
+ "alerts": [],
+ "log": [
+  "python: latest=3.14.10 seen=3.15.2",
+  "  saved W_PY_INST",
+  "vscode: latest=1.148.0 seen=1.148.0",
+  "  saved W_VS1",
+  "  saved W_VS3",
+  "  saved W_VS4",
+  "  saved W_VS5",
+  "voicevox: latest=0.26.3 seen=0.26.3",
+  "  saved W_VV1",
+  "  saved W_VV2"
+ ]
+}

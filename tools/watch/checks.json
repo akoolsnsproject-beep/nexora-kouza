@@ -1,22 +1,148 @@
 {
  "_説明": "講座で写真を使っているダウンロードページ。must の文字が消えたら『画面が変わった』とみなす。数字（版）は {v} で表し、版が上がっただけなら変化にしない。shots は、そのページを撮った画像（docs/img/shots/ の名前）。",
  "pages": [
-  {"id":"python","url":"https://www.python.org/downloads/","must":["Download Python install manager","Or get the standalone installer for Python {v}","Download Python {v}"],
-   "shots":{"win":["W_PY_WEB"],"mac":["R_PY_WEB"]},
-   "注意":"Windows の『standalone installer』が消えたら、講座の手順（Add python.exe to PATH の画面）が使えなくなる。インストールマネージャーの手順に書きかえが必要なので、オーナーに知らせる。"},
-  {"id":"claude","url":"https://claude.com/download","must":["Download for","Microsoft Store"],"shots":{"win":["W_CL_WEB"]}},
-  {"id":"git","url":"https://git-scm.com/install/windows","must":["Git for Windows/x64 Setup"],"shots":{"win":["W_GIT_WEB"]}},
-  {"id":"ollama","url":"https://ollama.com/download/windows","must":["Download manually","macOS","Windows"],"shots":{"win":["W_OL_WEB"],"mac":["F78"]}},
-  {"id":"vscode","url":"https://code.visualstudio.com/download","must":["Windows","User Installer",".dmg"],"shots":{"win":["F17"],"mac":["VSM1"]}},
-  {"id":"voicevox","url":"https://voicevox.hiroshiba.jp/","must":["ダウンロード"],"shots":{"all":["R_VV_WEB"],"win":["W_VV_MODAL"],"mac":["R_VV_MODAL"]}},
-  {"id":"capcut","url":"https://www.capcut.com/ja-jp/tools/desktop-video-editor","must":["無料でダウンロード"],"shots":{"all":["F03"]}}
+  {
+   "id": "python",
+   "url": "https://www.python.org/downloads/",
+   "must": [
+    "Download Python install manager",
+    "Or get the standalone installer for Python {v}",
+    "Download Python {v}"
+   ],
+   "shots": {
+    "win": [
+     "W_PY_WEB"
+    ],
+    "mac": [
+     "R_PY_WEB"
+    ]
+   },
+   "注意": "Windows の『standalone installer』が消えたら、講座の手順（Add python.exe to PATH の画面）が使えなくなる。インストールマネージャーの手順に書きかえが必要なので、オーナーに知らせる。"
+  },
+  {
+   "id": "claude",
+   "url": "https://claude.com/download",
+   "must": [
+    "Download for",
+    "Microsoft Store"
+   ],
+   "shots": {
+    "win": [
+     "W_CL_WEB"
+    ]
+   }
+  },
+  {
+   "id": "git",
+   "url": "https://git-scm.com/install/windows",
+   "must": [
+    "Git for Windows/x64 Setup"
+   ],
+   "shots": {
+    "win": [
+     "W_GIT_WEB"
+    ]
+   }
+  },
+  {
+   "id": "ollama",
+   "url": "https://ollama.com/download/windows",
+   "must": [
+    "Download manually",
+    "macOS",
+    "Windows"
+   ],
+   "shots": {
+    "win": [
+     "W_OL_WEB"
+    ],
+    "mac": [
+     "F78"
+    ]
+   }
+  },
+  {
+   "id": "vscode",
+   "url": "https://code.visualstudio.com/download",
+   "must": [
+    "Windows",
+    "User Installer",
+    ".dmg"
+   ],
+   "shots": {
+    "win": [
+     "F17"
+    ],
+    "mac": [
+     "VSM1"
+    ]
+   }
+  },
+  {
+   "id": "voicevox",
+   "url": "https://voicevox.hiroshiba.jp/",
+   "must": [
+    "ダウンロード"
+   ],
+   "shots": {
+    "all": [
+     "R_VV_WEB"
+    ],
+    "win": [
+     "W_VV_MODAL"
+    ],
+    "mac": [
+     "R_VV_MODAL"
+    ]
+   }
+  },
+  {
+   "id": "capcut",
+   "url": "https://www.capcut.com/ja-jp/tools/desktop-video-editor",
+   "must": [
+    "無料でダウンロード"
+   ],
+   "shots": {
+    "all": [
+     "F03"
+    ]
+   }
+  }
  ],
  "installers": {
-  "_説明":"インストーラーの画面。新しい版が出ると変わることがある。自動では撮れない（許可・管理者の確認が要る）ので、変わった可能性があるときはオーナーに知らせる。",
-  "python_win":{"shots":["W_PY_INST"],"seen":"3.15.2"},
-  "vscode_win":{"shots":["W_VS1","W_VS3","W_VS4","W_VS5"],"seen":"1.148.0","pages":"同意する→インストール先→スタートメニュー→追加タスク→GitHub Copilot CLI→インストール準備完了"},
-  "git_win":{"shots":["W_GIT1"],"seen":"2.56.0.4"},
-  "voicevox_win":{"shots":["W_VV1","W_VV2"],"seen":"0.26.3"}
+  "_説明": "インストーラーの画面。新しい版が出ると変わることがある。自動では撮れない（許可・管理者の確認が要る）ので、変わった可能性があるときはオーナーに知らせる。",
+  "python_win": {
+   "shots": [
+    "W_PY_INST"
+   ],
+   "seen": "3.14.10",
+   "captured": "2026-11-29"
+  },
+  "vscode_win": {
+   "shots": [
+    "W_VS1",
+    "W_VS3",
+    "W_VS4",
+    "W_VS5"
+   ],
+   "seen": "1.148.0",
+   "pages": "同意する→インストール先→スタートメニュー→追加タスク→GitHub Copilot CLI→インストール準備完了",
+   "captured": "2026-11-29"
+  },
+  "git_win": {
+   "shots": [
+    "W_GIT1"
+   ],
+   "seen": "2.56.0.4"
+  },
+  "voicevox_win": {
+   "shots": [
+    "W_VV1",
+    "W_VV2"
+   ],
+   "seen": "0.26.3",
+   "captured": "2026-11-29"
+  }
  },
- "baseline_checked":"2026-11-29"
+ "baseline_checked": "2026-11-29"
 }
