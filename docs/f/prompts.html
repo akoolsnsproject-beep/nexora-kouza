@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>プロンプト集｜コピペで使える</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#0b0b0d;color:#fff;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:#0b0b0dee;backdrop-filter:blur(6px);padding:10px 18px 8px;border-bottom:1px solid #222}
+.top .l{font-size:12px;color:#ff9a3d;font-weight:800;display:flex;justify-content:space-between}
+.bar{height:6px;background:#2a2a2e;border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a1f,#ff5a00);box-shadow:0 0 10px #ff6a00;transition:width .2s}
+.hero{position:relative;background:#000}
+.hero img{width:100%;display:block;aspect-ratio:900/560;object-fit:cover;object-position:center 30%}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,#0b0b0d)}
+.ht{padding:0 20px 8px;margin-top:-56px;position:relative;z-index:1}
+.ht .s{color:#ff9a3d;font-weight:900;font-size:14px}
+.ht h1{font-size:26px;line-height:1.35;font-weight:900;margin:4px 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;background:#1b1b1f;border:1px solid #3a3a3a;border-radius:20px;padding:4px 12px;color:#ddd}
+.sec{padding:26px 20px 6px}
+.st{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;margin-bottom:12px}
+.st b{background:#ff6a00;border-radius:9px;min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 12px #ff6a0088}
+.tx{font-size:15.5px;color:#e4e4e4;margin-top:12px}
+.tx .k{color:#ffad5c;font-weight:800}
+.tip{margin-top:10px;font-size:13.5px;background:#1a1410;border-left:4px solid #ff7a1a;border-radius:6px;padding:8px 12px;color:#ffd9b3}
+/* illustrations */
+.shot{position:relative;width:100%;aspect-ratio:380/210;border-radius:12px;overflow:hidden;border:1px solid #3a3a3a;background:#1e1e1e}
+.stage{position:absolute;left:0;top:0;width:380px;height:210px;transform-origin:0 0;font-family:"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:#1e1e1e;color:#eee}
+.ring{position:absolute;border:3px solid #ff7a1a;border-radius:9px;box-shadow:0 0 14px #ff6a00,inset 0 0 8px #ff6a0055}
+.tag{position:absolute;background:#ff6a00;color:#fff;font-weight:900;font-size:12.5px;padding:3px 9px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 8px #0008}
+.desk{background:linear-gradient(160deg,#1c4a8a,#0a1a36)}
+.menu{position:absolute;background:#2b2b2b;border:1px solid #555;border-radius:8px;padding:5px 0;font-size:12.5px;color:#eee;box-shadow:0 6px 18px #0009}
+.menu div{padding:0 14px;height:26px;line-height:26px;white-space:nowrap}
+.menu .on{background:#3d3d3d}
+.folder{position:absolute;text-align:center;font-size:12px;color:#fff}
+.folder .ic{width:46px;height:36px;background:#f3c043;border-radius:3px 6px 4px 4px;margin:0 auto 4px;position:relative}
+.folder .ic:before{content:"";position:absolute;left:0;top:-6px;width:20px;height:8px;background:#f3c043;border-radius:3px 3px 0 0}
+.vs .tb{height:24px;background:#2d2d2d;display:flex;font-size:12px;color:#ccc;align-items:center;padding-left:6px;gap:12px}
+.vs .ab{position:absolute;left:0;top:24px;bottom:0;width:40px;background:#252526}
+.vs .ex{position:absolute;left:40px;top:24px;bottom:0;width:130px;background:#1f1f22;font-size:11.5px;color:#ccc;padding:6px 8px}
+.dlg{position:absolute;background:#252526;border:1px solid #555;border-radius:8px;padding:12px 14px;font-size:12px;color:#ddd;box-shadow:0 8px 24px #000a}
+.dlg .bt{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:4px;background:#0e639c;color:#fff;font-weight:700}
+.cl{background:#f5f3ee;color:#222}
+.cl .box{position:absolute;left:16px;right:16px;bottom:18px;background:#fff;border:1px solid #ddd;border-radius:14px;padding:12px 50px 12px 14px;font-size:12px;line-height:1.5;color:#333;box-shadow:0 2px 8px #0001}
+.cl .send{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:8px;background:#c96442;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.code{position:absolute;background:#1a1a1a;border-radius:8px;font-family:Consolas,monospace;font-size:11.5px;color:#9cdcfe;padding:26px 12px 10px;line-height:1.5}
+.code .cp{position:absolute;right:8px;top:5px;font-family:sans-serif;font-size:11px;color:#ddd;background:#333;border-radius:5px;padding:1px 8px}
+.term{background:#0c0c0c;font-family:Consolas,monospace;font-size:13px;color:#ccc;padding:30px 14px}
+.term .p{color:#7CFF8A}
+.copy{position:relative;margin-top:14px;background:#141417;border:1.5px solid #ff7a1a;border-radius:12px;padding:14px 14px 14px;font-size:14.5px;color:#eee;line-height:1.65}
+.copy button{position:absolute;right:10px;top:-15px;background:#ff6a00;color:#fff;border:0;border-radius:10px;font-weight:900;font-size:13.5px;padding:6px 14px;box-shadow:0 0 12px #ff6a0099;font-family:inherit}
+.cmd{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:#0c0c0c;border:1px solid #333;border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:16px;color:#7CFF8A}
+.cmd button{background:#333;color:#fff;border:0;border-radius:8px;font-size:12.5px;padding:5px 10px;font-family:"Noto Sans JP",sans-serif}
+.goal{margin:28px 20px 0;border-radius:16px;padding:18px;background:radial-gradient(circle at 85% 0,#ff6a0055,transparent 60%),#16161a;border:1px solid #ff7a1a66;text-align:center}
+.goal .b{font-size:20px;font-weight:900}
+.help{margin:18px 20px 0;background:#16161a;border:1px solid #333;border-radius:14px;padding:16px;font-size:14.5px;color:#ddd}
+.help h3{font-size:16px;margin-bottom:6px}
+.back{display:block;margin:22px 20px 40px;background:#06c755;color:#fff;text-align:center;border-radius:14px;padding:15px 0;font-weight:900;font-size:16.5px;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#ff6a00;color:#fff;font-weight:900;padding:8px 18px;border-radius:20px;opacity:0;transition:.2s;z-index:9}
+.toast.on{opacity:1}
+
+.ht .sub{color:#bbb;font-size:14px;margin:-4px 0 12px}
+.warn{margin-top:10px;font-size:14px;background:#2a1408;border:1px solid #ff6a00;border-radius:8px;padding:8px 12px;color:#ffcf9e;font-weight:700}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.four div{background:#16161a;border:1px solid #ff7a1a66;border-radius:10px;padding:8px 10px;font-size:13px;color:#bbb}
+.four b{display:block;color:#ffad5c;font-size:15px}
+.g2{font-size:14px;color:#ccc;margin-top:4px}
+.copy span{white-space:pre-wrap}
+.desk.mac{background:linear-gradient(160deg,#6b3fa0,#1d1640)}
+.vs{background:#1e1e1e}
+.cl{background:#f5f3ee;color:#222}
+.term{background:#0c0c0c;font-family:Consolas,Menlo,monospace;font-size:12.5px;color:#ccc;padding:30px 14px}
+.tt{position:absolute;left:0;right:0;top:0;height:22px;background:#2d2d2d;font-family:sans-serif;font-size:11px;color:#ccc;padding:3px 10px}
+.fvw{background:#202020}.fvw.mac{background:#ececec;color:#222}
+.fv-top{height:30px;background:#2b2b2b;font-size:12px;color:#ddd;padding:7px 12px}
+.fvw.mac .fv-top{background:#d8d8d8;color:#333}
+.fv{display:flex;gap:4px;padding:14px 14px}
+.fi{width:84px;text-align:center;font-size:12px}
+.fic{font-size:44px;line-height:64px}
+.br{background:#fff;color:#222}
+.url{height:26px;background:#e9e9ec;color:#555;font-size:11.5px;padding:5px 12px;border-bottom:1px solid #ccc}
+.bp{padding:12px 18px;height:184px}
+.bp.dk{background:#0d1117;color:#e6edf3}
+.bh{font-size:19px;font-weight:800;margin-bottom:6px}
+.bbtn{position:absolute;left:26px;top:140px;height:36px;line-height:36px;padding:0 18px;border-radius:8px;background:#ffd23f;color:#222;font-weight:800;font-size:14px;white-space:nowrap}
+.bp.dk ~ .bbtn,.bp.dk .bbtn{background:#2da44e;color:#fff}
+.fld{margin-top:6px;font-size:11.5px;color:#666}
+.fld div{margin-top:3px;border:1px solid #ccc;border-radius:6px;padding:5px 9px;font-size:13px;color:#222;background:#fff}
+.fld.dk{color:#aaa}.fld.dk div{background:#0d1117;border-color:#30363d;color:#e6edf3}
+.sbtn{margin-top:12px;display:inline-block;padding:7px 14px;border-radius:7px;background:#1877f2;color:#fff;font-weight:700;font-size:13px}
+.sbtn.gh{background:#238636}
+.uc{border:1px solid #ccc;border-radius:8px;padding:7px 10px;font-size:13px;margin-top:6px}
+.uc.on{border-color:#1877f2;background:#eef4ff;font-weight:700}
+.chips2{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chips2 span{background:#e7f0ff;color:#1356b8;border-radius:12px;font-size:11.5px;padding:2px 9px}
+.wbg{background:linear-gradient(160deg,#1c4a8a,#0a1a36)}
+.wbg.mac{background:linear-gradient(160deg,#6b3fa0,#1d1640)}
+.wbg.dark{background:#141418}
+.win-dlg{position:absolute;left:14px;top:12px;width:352px;height:186px;background:#f3f3f3;color:#222;border-radius:6px;padding:10px 14px;box-shadow:0 8px 24px #0008}
+.wt{font-size:11.5px;color:#555;border-bottom:1px solid #ddd;padding-bottom:4px}
+.opt{border:1px solid #ccc;background:#fff;border-radius:4px;padding:6px 10px;width:160px;font-size:13px;color:#0a58ca}
+.mac-dlg{position:absolute;left:14px;top:14px;width:250px;height:182px;background:#f2f2f2;border-radius:10px;box-shadow:0 8px 24px #0008}
+.mac-dlg .wt{padding:6px 10px}
+.mb{display:inline-block;border:1px solid #bbb;background:#fff;color:#222;border-radius:6px;font-size:12px;padding:3px 12px}
+.mb.pri{background:#0a63d6;border-color:#0a63d6;color:#fff}
+.vsico{width:64px;height:64px;border-radius:14px;background:#0a73c4;color:#fff;font-weight:900;font-size:22px;line-height:64px;margin:0 auto 4px}
+.phbg{background:linear-gradient(160deg,#1a1a1f,#0b0b0d)}
+.ph{position:absolute;left:60px;top:6px;width:214px;height:240px;background:#000;border:3px solid #444;border-radius:22px;padding:14px 10px;color:#fff}
+.pt{font-size:11px;color:#aaa;text-align:center}
+.ph2{font-size:14px;font-weight:800;margin:6px 0 8px}
+.pr{display:flex;justify-content:space-between;font-size:12px;height:30px;line-height:30px;border-bottom:1px solid #222}
+.pr span{color:#666}
+.ghside{width:136px;background:#0d1117;border-right:1px solid #30363d;padding:8px 6px;font-size:11.5px;color:#aaa;line-height:2}
+.ghside .on{color:#fff;font-weight:700}.ghside .on2{color:#fff;background:#1f2937;border-radius:5px}
+.ghb{border:1px solid #30363d;border-radius:6px;padding:2px 10px;font-size:12px;background:#21262d}
+.np{position:absolute;left:14px;top:10px;width:352px;height:190px;background:#fff;color:#222;border-radius:6px;box-shadow:0 8px 24px #0008;overflow:hidden}
+.npt{background:#eee;font-size:11.5px;padding:4px 10px;color:#444}
+.npm{font-size:11.5px;padding:3px 10px;border-bottom:1px solid #ddd;color:#333}
+.npb{padding:8px 12px;font-size:12px;line-height:1.55}
+.sm{position:absolute;left:60px;top:12px;width:262px;height:186px;background:#202020ee;border-radius:10px;padding:12px;box-shadow:0 8px 24px #0008}
+.sms{background:#2d2d2d;border-radius:16px;padding:5px 12px;font-size:13px}
+.smr{display:flex;gap:10px;align-items:center;margin-top:12px;background:#333;border-radius:8px;padding:8px;font-size:13px}
+.ubub{position:absolute;right:14px;top:36px;max-width:260px;background:#e8e3d8;border-radius:12px;padding:6px 10px;font-size:12px}
+.abub{position:absolute;left:14px;top:108px;width:350px;font-size:12px;line-height:1.55;color:#333}
+.vid{position:absolute;left:30px;top:12px;width:110px;height:186px;background:linear-gradient(160deg,#334,#112);border-radius:10px;overflow:hidden}
+.vsub{position:absolute;left:4px;right:4px;bottom:44px;text-align:center;font-weight:900;font-size:12px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.vbar{position:absolute;left:8px;right:8px;bottom:14px;height:4px;background:#555;border-radius:2px}
+.vbar i{display:block;width:40%;height:100%;background:#ff7a1a}
+.jv{position:absolute;left:0;right:0;top:26px;bottom:0;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.jc{width:76px;height:76px;border-radius:50%;border:4px solid #39b6ff;box-shadow:0 0 22px #39b6ff,inset 0 0 18px #39b6ff}
+.jt{color:#9fdcff;font-size:12px;margin-top:12px}
+.perm{position:absolute;right:10px;top:32px;width:220px;background:#fff;color:#222;border-radius:8px;padding:8px 10px;font-size:11px;box-shadow:0 6px 18px #000a}
+.cmdl{margin-top:16px;display:flex;justify-content:space-between;background:#f6f6f6;border:1px solid #ddd;border-radius:6px;padding:7px 9px;font-family:Menlo,monospace;font-size:10.5px}
+
+.hx{display:inline-block}
+.th{width:64px;height:52px;border-radius:6px;margin:6px auto 4px}
+.fvw.mac .fi{color:#222}
+.appf{width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,#5ac8fa,#007aff);color:#fff;font-size:30px;font-weight:900;line-height:60px;margin:0 auto 4px}
+.bbtn{position:static;display:inline-block}
+.bbtn.g{background:#2da44e;color:#fff}
+.sbtn.rw{background:#21262d;border:1px solid #444;color:#fff}
+.cl .box{padding-right:50px}
+.cl .box .send{right:8px;bottom:8px}
+.ex .hx{padding:0 2px}
+.folder{color:#fff}
+.dlg .bt{display:inline-block}
+.ghside .hx{display:block}
+.fv .hx{display:flex}
+.fi.hx{display:block}
+
+.sms.hx{display:block}.smr.hx{display:flex}
+.abub{top:80px}
+.ubub{top:30px}
+.jv{justify-content:flex-start;align-items:flex-start;padding:30px 0 0 24px}
+.perm{width:170px;top:40px}
+
+.sm{top:40px;height:160px}
+.perm{top:120px}
+.chips2 span{margin-bottom:3px}
+</style><style>.mk .hn{display:block;font-style:normal;font-size:11.5px;color:#9a9a9a;line-height:1.5;margin:-1px 0 5px}.exs{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px}.ex{background:#22190f;color:#ffcf9e;border:1px solid #6b4a26;border-radius:99px;padding:5px 11px;font-size:12.5px;font-family:inherit}.ex.on{background:#ff8a24;color:#111;border-color:#ff8a24;font-weight:800}.grp{margin:16px 0 4px;padding-top:10px;border-top:1px dashed #5a4026;font-weight:900;color:#ff8a24;font-size:14px}.grp:first-of-type{border-top:0;padding-top:0}.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 12px}.stp div{background:#fff;border-radius:10px;aspect-ratio:37/32;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;color:#6b3a12;text-align:center;line-height:1.2;padding:3px;box-sizing:border-box;overflow:hidden}.stp div i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe1b8,#ff9f45);margin-bottom:3px}.stp .more{background:#2a221c;color:#ffb066}.stp p{grid-column:1/-1;margin:0;font-size:11.5px;color:#9a9a9a}</style></head><body><style>
+.pq-top{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.96);backdrop-filter:blur(6px);padding:10px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid #222}
+.pq-s{width:100%;box-sizing:border-box;background:#17171b;border:1.5px solid #333;border-radius:12px;color:#fff;font:inherit;font-size:15px;padding:10px 12px}
+.pq-s:focus{outline:none;border-color:#ff8a24}
+.pq-chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.pq-chips::-webkit-scrollbar{display:none}
+.pq-chips button{flex:none;border:1px solid #3a3a40;background:#17171b;color:#ddd;border-radius:99px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.pq-chips button.on{background:#ff8a24;border-color:#ff8a24;color:#111}
+.pq-g{margin-top:22px;scroll-margin-top:110px}
+.pq-gh{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;margin:0 0 10px}.pq-gh i{font-style:normal;font-size:24px}.pq-gh small{margin-left:auto;white-space:nowrap;font-size:12px;color:#999;font-weight:700}
+.pq-why{background:#1a1410;border:1px solid #5a4026;border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.7;color:#ffe6cc}
+.pq-why b{color:#ffb066;display:inline-block;min-width:5.2em}
+.pq-why div+div{margin-top:6px;padding-top:6px;border-top:1px dashed #5a4026}
+.pq-c{margin-top:10px;background:#141418;border:1px solid #2a2a30;border-radius:14px;padding:12px}
+.pq-ch{display:flex;align-items:center;gap:8px}.pq-ch b{flex:1;font-size:15px;line-height:1.4}
+.pq-st{background:none;border:0;font-size:20px;line-height:1;color:#555;cursor:pointer;padding:2px}.pq-st.on{color:#ffc53a}
+.pq-cp{flex:none;background:#ff6a00;color:#fff;border:0;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 0 10px #ff6a0066}
+.pq-cp.ok{background:#22c55e;box-shadow:none}
+.pq-t{margin-top:9px;white-space:pre-wrap;font-size:13px;line-height:1.7;color:#d8d8dc;background:#0d0d10;border:1px solid #222;border-radius:10px;padding:10px 11px;max-height:9.5em;overflow:hidden;position:relative}
+.pq-c.op .pq-t{max-height:none}
+.pq-t mark{background:#3a2610;color:#ffcf99;border-radius:4px;padding:0 2px}
+.pq-more{display:block;margin-top:6px;background:none;border:0;color:#9cc3ff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:0}
+.pq-tag{font-size:10.5px;font-weight:900;color:#7dffa6;border:1px solid #2e6b45;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.pq-how{margin-top:12px;font-size:13.5px;line-height:1.75;color:#ddd;background:#0f1a2a;border:1px solid #2b4a7a;border-radius:14px;padding:11px 13px}
+.pq-how mark{background:#3a2610;color:#ffcf99;border-radius:4px;padding:0 3px}
+.pq-none{display:none;text-align:center;color:#999;margin:30px 0}
+.pq-back{display:block;margin:26px 0 12px;text-align:center;background:#06c755;color:#fff;font-weight:900;border-radius:14px;padding:14px;text-decoration:none}
+.pq-hide{display:none!important}
+</style><div class="wrap"><div class="hero"><img src="../img/s3.jpg" alt=""></div><div class="ht"><div class="s">NEXORA ｜ プロンプト集</div><h1>コピペで使える<br>プロンプト集</h1><div class="sub">10ジャンル・全53個。気に入ったものは ★ で保存できます</div><div class="chips"><span class="chip">📋 コピーして貼るだけ</span><span class="chip">✏️ 【 】を自分の内容に</span><span class="chip">✅ 無料プランでもOK</span></div></div><div class="pq-how">使い方：<b>①コピー</b> → <b>②Claudeに貼る</b> → <b>③<mark>【 】</mark>のところを自分の内容に書きかえて送る</b>。<br>答えがいまいちなら「もっと短く」「3パターン出して」と続けて頼めばOK。</div><div class="pq-top"><input class="pq-s" type="search" placeholder="🔍 さがす（例：メール、献立、インスタ）"><div class="pq-chips"><button class="on" data-m="all">すべて</button><button data-m="fav">★ お気に入り</button><button data-m="kihon">🧭 頼み方の型</button><button data-m="work">💼 仕事をラクに</button><button data-m="sns">📱 SNS運用</button><button data-m="write">✍️ 副業：ライティング</button><button data-m="coco">🛒 副業：ココナラで売る</button><button data-m="kindle">📚 副業：Kindle出版</button><button data-m="life">🏠 暮らし</button><button data-m="learn">🎓 学び</button><button data-m="visual">🎨 画像</button><button data-m="think">💡 考えを整理する</button></div></div><div class="pq-g" id="g-kihon"><div class="pq-gh"><i>🧭</i>まずはここから・頼み方の型<small>5個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>どのジャンルでも、頼み方の「型」を知っているだけで答えの質が大きく変わります。</div><div><b>📈 伸びどころ</b>「いい感じに書いて」だと伝わりません。役割・目的・条件・出し方の4つを書くのが基本です。</div></div><div class="pq-c" data-g="kihon" data-id="kihon1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>万能の型（これだけ覚えればOK）</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">あなたは<mark>【〇〇のプロ（例：SNSに強い編集者）】</mark>です。
+目的：<mark>【何のために使うか】</mark>
+条件：
+・<mark>【文字数・トーン・入れたい言葉など】</mark>
+・わからないことがあれば、作る前に質問してください
+出し方：<mark>【箇条書き／表／3パターン など】</mark>
+
+内容：<mark>【ここに材料を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="kihon" data-id="kihon2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>先に質問してもらう</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【やりたいこと】</mark>をしたいです。
+いきなり答えを出さずに、より良い答えのために必要なことを、私に3つまで質問してください。答えたあとで作ってください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="kihon" data-id="kihon3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>答えを良くしてもらう</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">いまの答えを、次の3つの点で採点して（10点満点）、点が低いところを直した版を出してください。
+1. わかりやすさ
+2. 具体的さ
+3. <mark>【自分が大事にしたいこと】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="kihon" data-id="kihon4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>自分専用のプロンプトを作ってもらう</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">私は<mark>【よくやる作業】</mark>を毎週やっています。
+この作業を毎回コピペで頼めるように、<mark>【 】</mark>の空欄つきのプロンプトを作ってください。空欄には何を入れればいいかも書いてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="kihon" data-id="kihon5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>むずかしい話をやさしく</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【むずかしい文章・言葉】</mark>を、中学生でもわかる言葉で説明してください。
+・たとえ話を1つ入れる
+・最後に3行でまとめる</div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-work"><div class="pq-gh"><i>💼</i>仕事をラクに（メール・議事録・要約）<small>6個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>会社でAIがいちばん使われているのは議事録とメールの作成です。毎日の小さな時間がまとまって浮きます。</div><div><b>📈 伸びどころ</b>国の調査でも、仕事での使い道は「議事録・メール作成」が約7割で一番多く、効果を感じる人も一番多い分野です。</div></div><div class="pq-c" data-g="work" data-id="work1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>ていねいなメールを作る</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">次の内容で、<mark>【相手：取引先／上司／お客さん】</mark>に送るメールを作ってください。
+・用件：<mark>【何を伝えたいか】</mark>
+・言いにくいこと：<mark>【あれば】</mark>
+・トーン：ていねい、でも長すぎない
+件名も3つ考えてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="work" data-id="work2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>メールに返信する</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下のメールへの返信を作ってください。
+私の答え：<mark>【OK／断る／日程を変えたい など】</mark>
+相手の気持ちを悪くしない言い方にしてください。
+
+---
+<mark>【届いたメールを貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="work" data-id="work3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>議事録にまとめる</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下の会議のメモ（または文字起こし）を議事録にしてください。
+形：
+1. 決まったこと
+2. やること（だれが・いつまでに）
+3. 次回までの宿題
+4. 3行まとめ
+
+---
+<mark>【メモを貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="work" data-id="work4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>長い文章を要約する</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下の文章を、
+・30秒で読める3行まとめ
+・大事なポイント5つ（箇条書き）
+・私が<mark>【自分の立場】</mark>として気をつけること
+の3つに分けてまとめてください。
+
+---
+<mark>【文章を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="work" data-id="work5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>資料の骨組みを作る</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【だれ向け】</mark>に<mark>【テーマ】</mark>を説明する資料を作ります。
+10枚くらいのスライドの「タイトル」と「各ページで言うこと（1〜2行）」を表にしてください。最後のページは「次にやってほしいこと」にしてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="work" data-id="work6"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>Excel・スプレッドシートの式を作る</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【Excel／Googleスプレッドシート】</mark>で、
+<mark>【やりたいこと（例：A列の日付が今月の行だけ、B列を合計したい）】</mark>
+ための式を教えてください。どのセルに入れるか、式の意味もやさしく説明してください。</div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-sns"><div class="pq-gh"><i>📱</i>SNS運用（Threads・インスタ）<small>6個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>ネタ出し・投稿文・ハッシュタグ・投稿の予定表は、AIがいちばん得意なところ。続けられる仕組みが作れます。</div><div><b>📈 伸びどころ</b>AIに投稿文と1か月の予定表の「下書き」をまとめて作らせ、自分の言葉と実際の出来事を足すのが今の伸ばし方です。宣伝のときは #PR を忘れずに。</div></div><div class="pq-c" data-g="sns" data-id="sns1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>1か月の投稿カレンダー</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">私は<mark>【ジャンル（例：30代ママの時短料理）】</mark>のアカウントを<mark>【Threads／インスタ】</mark>でやっています。
+見てほしい人：<mark>【どんな人】</mark>
+1か月分（30日）の投稿ネタを表にしてください。列は「日付・テーマ・1行目（つかみ）・種類（役立つ／共感／体験談／質問）」。同じ種類が3日続かないようにしてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="sns" data-id="sns2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>伸びる1行目を10個</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【投稿のテーマ】</mark>について、スクロールが止まる1行目（つかみ）を10個考えてください。
+・問いかけ、数字、意外な事実、失敗談 などを混ぜる
+・「必ず」「絶対」など言い切りは使わない</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="sns" data-id="sns3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>投稿文を3パターン</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">次のテーマで<mark>【Threads（150文字以内）／インスタ（300文字以内）】</mark>の投稿文を3パターン作ってください。
+テーマ：<mark>【 】</mark>
+私の体験：<mark>【実際にあったこと】</mark>
+口調：<mark>【例：やさしい話し言葉、絵文字1〜2個】</mark>
+宣伝が入るときは #PR を入れてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="sns" data-id="sns4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>ハッシュタグを選ぶ</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下の投稿に合うハッシュタグを、
+・大きいもの（人が多い）3つ
+・中くらい 3つ
+・小さい（専門的）3つ
+に分けて出してください。
+
+---
+<mark>【投稿文を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="sns" data-id="sns5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>コメントへの返信</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下のコメントに、あたたかく短い返信を3パターン作ってください。会話が続くように、最後に軽い質問を入れてください。
+
+---
+<mark>【コメントを貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="sns" data-id="sns6"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>伸びた投稿の分析</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下は私の投稿と、それぞれの<mark>【いいね数・表示回数】</mark>です。
+伸びた投稿と伸びなかった投稿のちがいを3つ見つけて、次に投稿するテーマを5つ提案してください。
+
+---
+<mark>【投稿と数字を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-write"><div class="pq-gh"><i>✍️</i>副業：ライティング・ブログ<small>5個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>AI副業でいちばん案件が多く、未経験でも始めやすいジャンルです。</div><div><b>📈 伸びどころ</b>AIの下書きをそのまま出すと続きません。構成・事実の確認・自分の体験を足すのが、単価を上げるコツです。</div></div><div class="pq-c" data-g="write" data-id="write1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>記事の構成（目次）を作る</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">「<mark>【キーワード】</mark>」で検索する人に向けたブログ記事の構成を作ってください。
+・検索する人が本当に知りたいことを3つ予想する
+・見出し（H2・H3）を表にする
+・それぞれの見出しで書くことを1行で</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="write" data-id="write2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>下書きを書く（体験を入れる）</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下の構成で、見出し「<mark>【見出し】</mark>」の本文を600文字くらいで書いてください。
+私の体験：<mark>【実際にやったこと・感じたこと】</mark>
+体験は「私は〜」の形でそのまま生かしてください。
+わからない数字や事実は書かずに<mark>【要確認】</mark>と入れてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="write" data-id="write3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>事実チェックのリストを作る</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下の文章の中で、事実として確かめるべきところ（数字・日付・名前・制度など）をすべて抜き出して、表にしてください。列は「書いてあること・確かめる方法（どこを見るか）」。
+
+---
+<mark>【文章を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="write" data-id="write4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>読みやすく直す</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下の文章を、読みやすく直してください。
+・1文を短く
+・むずかしい言葉は言いかえる
+・意味は変えない
+直したところがわかるように、最後に「直したところ」を箇条書きで。
+
+---
+<mark>【文章を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="write" data-id="write5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>タイトル案を出す</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下の記事に、クリックしたくなるタイトルを10個考えてください。32文字以内。数字を入れたもの、悩みに答えるもの、意外性があるもの を混ぜてください。
+
+---
+<mark>【記事の内容・要点】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-coco"><div class="pq-gh"><i>🛒</i>副業：ココナラで売る<small>5個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>自分の得意やAIの使い方を「サービス」にして売れます。売れるかどうかは出品ページの作り込みで大きく変わります。</div><div><b>📈 伸びどころ</b>ココナラは2026年にAI関連のカテゴリを新しく作り、AIの出品を応援しています。AIの悩みを相談したい人が増えています。</div></div><div class="pq-c" data-g="coco" data-id="coco1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>売るサービスを決める</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">私ができること・好きなこと：<mark>【例：子育て、料理、Canva、文章】</mark>
+AIを使って、ココナラで売れそうなサービスを5つ考えてください。それぞれ「だれの・どんな悩みを・いくらで・どう解決するか」を表にして、始めやすい順に並べてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="coco" data-id="coco2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>出品ページを作る</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">ココナラに<mark>【サービス名】</mark>を出品します。
+・タイトル（30文字以内）を3案
+・サービス内容（悩み→できること→流れ→納期）
+・よくある質問を5つ
+・購入前に聞いておくこと
+を作ってください。できないことは「できません」とはっきり書いてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="coco" data-id="coco3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>料金プランを考える</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【サービス名】</mark>の料金を、ベーシック・スタンダード・プレミアムの3つに分けて考えてください。それぞれ「内容・納期・修正回数・値段」を表にして、初心者が最初の実績を作りやすい値段にしてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="coco" data-id="coco4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>お客さんへの返信</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">ココナラでお客さんから下のメッセージが来ました。ていねいで、安心してもらえる返信を作ってください。サイトの外（LINEやメール）にさそう言葉は入れないでください。
+
+---
+<mark>【メッセージを貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="coco" data-id="coco5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>レビューのお礼</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">お客さんが下のレビューを書いてくれました。お礼の返信を、短く・心をこめて作ってください。
+
+---
+<mark>【レビューを貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-kindle"><div class="pq-gh"><i>📚</i>副業：Kindle出版・note<small>5個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>Amazon KDP は登録も出版も無料。自分の経験を本や有料記事にして、ずっと売れる形にできます。</div><div><b>📈 伸びどころ</b>量産した本はほぼ読まれなくなりました。下調べ・編集・商品ページに手をかけた本が残ります。AIで作った部分は出版時に申告が必要な場合があります。</div></div><div class="pq-c" data-g="kindle" data-id="kindle1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>売れるテーマを探す</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">私の経験：<mark>【仕事・子育て・趣味・失敗から学んだこと など】</mark>
+この経験から、Kindle本（実用書）にできるテーマを5つ考えてください。それぞれ「読む人・その人の悩み・本で約束できること」を表にしてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="kindle" data-id="kindle2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>目次を作る</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">「<mark>【本のテーマ】</mark>」の本（2万〜3万文字）の目次を作ってください。
+・はじめに／5〜7章／おわりに
+・各章に小見出しを3つ
+・各章で読者ができるようになることを1行で</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="kindle" data-id="kindle3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>1章を下書きする</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">目次の「<mark>【章のタイトル】</mark>」を、3000文字くらいで下書きしてください。
+私の体験：<mark>【その章に入れたい本当の話】</mark>
+読者に話しかけるやさしい口調で。わからない数字は<mark>【要確認】</mark>としてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="kindle" data-id="kindle4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>商品ページ（説明文）</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">Kindle本の商品説明を作ってください。
+・本のタイトル案を5つ（サブタイトルも）
+・説明文（こんな人に／この本でわかること／著者について）
+本の内容：<mark>【目次や要点を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="kindle" data-id="kindle5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>note の有料記事にする</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下の内容を note の有料記事にします。
+・無料で読める部分（ここまで読んで続きが気になる形）
+・有料部分の見出し
+・値段の案（理由も）
+を作ってください。大げさな約束（必ず稼げる 等）は入れないでください。
+
+---
+<mark>【内容を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-life"><div class="pq-gh"><i>🏠</i>暮らし（献立・家計・おでかけ）<small>6個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>毎日の「考えるのが面倒」を減らせます。家族の好みや予定を伝えるほど、自分専用になります。</div><div><b>📈 伸びどころ</b>主婦の調査では、AIの使い道は「健康・美容の相談」「献立・レシピ」「雑談」「旅行やおでかけの計画」が上位です。</div></div><div class="pq-c" data-g="life" data-id="life1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>1週間の献立と買い物リスト</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">家族：<mark>【例：大人2人・小学生1人】</mark>
+予算：1週間<mark>【〇〇円】</mark>くらい
+苦手なもの：<mark>【 】</mark>
+冷蔵庫にあるもの：<mark>【 】</mark>
+平日5日分の夕食の献立を作って、最後に買い物リスト（売り場ごと）をまとめてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="life" data-id="life2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>冷蔵庫のあまりもので</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">冷蔵庫に<mark>【食材を並べる】</mark>があります。
+20分以内で作れる夕食を3つ教えてください。作り方は5ステップ以内で。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="life" data-id="life3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>家計を見直す</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">私の1か月の支出です。
+<mark>【項目と金額を並べる（例：家賃8万、食費6万、スマホ1.2万…）】</mark>
+ムリなく減らせそうなところを3つ、どれくらい減らせそうかもあわせて提案してください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="life" data-id="life4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>おでかけ・旅行の計画</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【日にち】</mark>に<mark>【場所】</mark>へ<mark>【人数・メンバー】</mark>で行きます。
+予算は<mark>【 】</mark>、移動は<mark>【車／電車】</mark>です。
+朝から夕方までの1日の予定を、時間つきで作ってください。雨の日の予定も1つ入れてください。
+※お店の営業時間などは、行く前に公式サイトで確かめてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="life" data-id="life5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>片づけ・家事の段取り</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【場所（例：クローゼット）】</mark>を片づけたいです。
+15分ずつ、4日で終わるように、毎日やることをリストにしてください。捨てるか迷ったときの決め方も教えてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="life" data-id="life6"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>子どもの宿題・自由研究の相談</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【学年】</mark>の子どもが<mark>【教科・テーマ】</mark>でつまずいています。
+答えを教えるのではなく、子どもが自分で考えられるヒントの出し方を3段階で教えてください。</div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-learn"><div class="pq-gh"><i>🎓</i>学び・自分みがき<small>5個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>AIは24時間つきあってくれる先生。自分のレベルに合わせて、何度でも聞けます。</div><div><b>📈 伸びどころ</b>答えをもらうだけでなく、質問してもらって考える使い方（先生役）が人気です。</div></div><div class="pq-c" data-g="learn" data-id="learn1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>先生になってもらう（質問形式）</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">私は<mark>【テーマ】</mark>を学びたいです。いまのレベルは<mark>【初心者／少し知っている】</mark>です。
+答えを先に言わずに、1問ずつ質問して、私が答えたら解説してください。10問やったら、苦手なところをまとめてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="learn" data-id="learn2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>英会話の練習相手</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">あなたは<mark>【カフェの店員／ホテルの受付 など】</mark>です。英語で会話の練習をしたいです。
+私のレベル：<mark>【中学英語くらい】</mark>
+1回ずつ短く話しかけてください。私の英語にまちがいがあれば、会話のあとに日本語でやさしく直してください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="learn" data-id="learn3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>資格の勉強計画</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【資格名】</mark>に<mark>【試験日】</mark>までに合格したいです。勉強できるのは1日<mark>【〇分】</mark>です。
+週ごとの勉強計画を表にしてください。最後の2週間は復習と過去問の時間にしてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="learn" data-id="learn4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>本や動画の内容を覚える</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">下は私が読んだ（見た）ものの要点です。
+覚えたかを確かめる問題を5つ作ってください（3つは選ぶ問題、2つは自分の言葉で答える問題）。
+
+---
+<mark>【要点を貼る】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="learn" data-id="learn5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>新しいことの始め方</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【やってみたいこと（例：Canvaでデザイン）】</mark>を始めたいです。
+最初の1週間で、毎日15分でできることを順番に教えてください。1日目は「とりあえず触ってみる」ところから。</div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-visual"><div class="pq-gh"><i>🎨</i>画像・動画づくり<small>5個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>画像や動画のAIは「指示文（プロンプト）」の質で仕上がりが決まります。Claudeに指示文を作ってもらうのが近道です。</div><div><b>📈 伸びどころ</b>画像や動画を作るAIは、テキストのAIより使っている人がまだ少ない分野。使える人が少ない＝差がつくところです。商用で使うときは各ツールの利用規約を確認しましょう。</div></div><div class="pq-c" data-g="visual" data-id="visual1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>画像AI用の指示文を作る</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【Canva／画像生成AI】</mark>で、次の画像を作りたいです。
+・使う場所：<mark>【インスタの投稿／ブログのアイキャッチ】</mark>
+・内容：<mark>【何を描きたいか】</mark>
+・雰囲気：<mark>【明るい／落ち着いた／かわいい】</mark>
+画像AIにそのまま貼れる指示文を、日本語と英語で作ってください。有名なキャラクターや実在の人に似せないでください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="visual" data-id="visual2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>ショート動画の台本</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【テーマ】</mark>の縦型ショート動画（30秒）の台本を作ってください。
+・最初の2秒のつかみ
+・本題（3つのポイント）
+・最後のひとこと（フォロー・保存をさそう）
+画面に出す文字と、話す言葉を分けて表にしてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="visual" data-id="visual3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>YouTubeの企画</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">私のチャンネルのテーマは<mark>【 】</mark>です。見てほしい人は<mark>【 】</mark>です。
+検索されそうな動画の企画を10個、「タイトル・サムネイルの文字（8文字以内）・動画で話すこと」の表にしてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="visual" data-id="visual4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>サムネ・バナーの文字</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【動画・記事の内容】</mark>に合う、サムネイル（バナー）に入れる短い言葉を10個考えてください。
+・8〜12文字
+・数字や「たった」「〇分で」など、パッと目に入る言葉</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="visual" data-id="visual5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>LINEスタンプのセリフ</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【キャラ（例：まるいクマ）】</mark>のLINEスタンプを<mark>【8／16】</mark>個作ります。使う人は<mark>【家族／友だち】</mark>です。
+セリフ・表情・ポーズを表にしてください。あいさつ・お礼・返事・気持ちをまんべんなく入れてください。</div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-g" id="g-think"><div class="pq-gh"><i>💡</i>考えを整理する・相談<small>5個</small></div><div class="pq-why"><div><b>✅ 必要な理由</b>人に相談しにくいことや、頭の中がぐちゃぐちゃな時の「壁打ち相手」になります。</div><div><b>📈 伸びどころ</b>AIを使う理由の上位は「手間が省ける」の次に「いろいろな見方を教えてくれる」。決める前の整理役として使う人が増えています。</div></div><div class="pq-c" data-g="think" data-id="think1"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>頭の中を整理する</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">今、頭の中にあることを書きます。整理して、
+1. 本当に困っていること
+2. 今すぐできること
+3. 気にしなくていいこと
+に分けてください。
+
+---
+<mark>【思っていることをそのまま書く】</mark></div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="think" data-id="think2"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>2つで迷ったとき</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【A】</mark>と<mark>【B】</mark>で迷っています。
+私が大事にしたいことは<mark>【 】</mark>です。
+それぞれの良いところ・心配なところを表にして、私の大事にしたいことから見たときのおすすめを理由つきで教えてください。最後に決めるのは私です。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="think" data-id="think3"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>アイデアを広げる</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【テーマ】</mark>についてのアイデアを、ふつうのもの5つ、ちょっと変わったもの5つ、すごく大胆なもの5つ出してください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="think" data-id="think4"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>目標を小さく分ける</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t"><mark>【目標（例：3か月で副業で月3万円）】</mark>を達成したいです。
+月ごと→週ごと→今日やること、の順に小さく分けてください。今日やることは15分でできるものにしてください。</div><button class="pq-more" type="button">全部見る ▼</button></div><div class="pq-c" data-g="think" data-id="think5"><div class="pq-ch"><button class="pq-st" type="button" aria-label="お気に入り">★</button><b>ふりかえり（1週間）</b><button class="pq-cp" type="button">コピー</button></div><div class="pq-t">今週やったこと：<mark>【 】</mark>
+うまくいったこと：<mark>【 】</mark>
+うまくいかなかったこと：<mark>【 】</mark>
+これをもとに、来週続けること・やめること・新しく試すことを1つずつ提案してください。</div><button class="pq-more" type="button">全部見る ▼</button></div></div><div class="pq-none">見つかりませんでした。ちがう言葉でさがしてみてね</div><div class="tip">⚠️ AIの答えはまちがうこともあります。数字・お店の情報・制度などは、使う前に公式の情報で確かめましょう。宣伝の投稿には #PR を。</div><a class="pq-back" href="index.html">講座の目次にもどる</a></div><script>
+(function(){
+ var FK='nx_pq_fav',fav={};try{fav=JSON.parse(localStorage.getItem(FK)||'{}')}catch(e){}
+ function save(){try{localStorage.setItem(FK,JSON.stringify(fav))}catch(e){}}
+ var cards=[].slice.call(document.querySelectorAll('.pq-c'));
+ cards.forEach(function(c){var id=c.getAttribute('data-id');if(fav[id])c.querySelector('.pq-st').classList.add('on');
+  var t=c.querySelector('.pq-t');if(t.scrollHeight<=t.clientHeight+4)c.querySelector('.pq-more').style.display='none';});
+ var mode='all',q='';
+ function apply(){var n=0;
+  cards.forEach(function(c){var g=c.getAttribute('data-g'),txt=c.textContent.toLowerCase();
+   var ok=(mode==='all'||(mode==='fav'?!!fav[c.getAttribute('data-id')]:g===mode))&&(!q||txt.indexOf(q)>=0);
+   c.classList.toggle('pq-hide',!ok);if(ok)n++;});
+  [].forEach.call(document.querySelectorAll('.pq-g'),function(s){var any=s.querySelector('.pq-c:not(.pq-hide)');s.classList.toggle('pq-hide',!any);
+   s.querySelector('.pq-why').classList.toggle('pq-hide',mode==='fav'||!!q);});
+  document.querySelector('.pq-none').style.display=n?'none':'block';}
+ document.querySelector('.pq-s').addEventListener('input',function(){q=this.value.trim().toLowerCase();apply();});
+ document.addEventListener('click',function(e){
+  var ch=e.target.closest('.pq-chips button');
+  if(ch){mode=ch.getAttribute('data-m');[].forEach.call(document.querySelectorAll('.pq-chips button'),function(b){b.classList.toggle('on',b===ch)});apply();
+   if(mode!=='all'&&mode!=='fav'){var s=document.getElementById('g-'+mode);if(s)s.scrollIntoView({behavior:'smooth'})}else window.scrollTo({top:document.querySelector('.pq-top').offsetTop,behavior:'smooth'});return}
+  var st=e.target.closest('.pq-st');if(st){var c=st.closest('.pq-c'),id=c.getAttribute('data-id');if(fav[id])delete fav[id];else fav[id]=1;st.classList.toggle('on',!!fav[id]);save();if(mode==='fav')apply();return}
+  var mo=e.target.closest('.pq-more');if(mo){var c2=mo.closest('.pq-c');var o=c2.classList.toggle('op');mo.textContent=o?'たたむ ▲':'全部見る ▼';return}
+  var cp=e.target.closest('.pq-cp');if(cp){var s2=cp.closest('.pq-c').querySelector('.pq-t').textContent;
+   function ok(){cp.textContent='コピーしました';cp.classList.add('ok');setTimeout(function(){cp.textContent='コピー';cp.classList.remove('ok')},1500)}
+   function fb(){var a=document.createElement('textarea');a.value=s2;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove();ok()}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s2).then(ok,fb);else fb();}
+ });
+})();
+</script></body></html>
