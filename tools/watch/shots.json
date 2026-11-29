@@ -1,0 +1,15 @@
+{
+ "_説明":"ページの写真の撮り方。browser=どのパソコンのChromeで撮るか（win=Windows、mac=Mac）。targets の text を含むボタン・リンクの位置を JavaScript の getBoundingClientRect で調べ、その四角に赤枠とラベルを付ける（tools/annot.py）。スクショの画素とページの座標は同じ（拡大なし）なので、そのまま使える。before は撮る前にすること。",
+ "W_PY_WEB":{"browser":"win","url":"https://www.python.org/downloads/","targets":[{"text":"Python 3.","near":"standalone","label":"ここを押す","pos":"l"}]},
+ "R_PY_WEB":{"browser":"mac","url":"https://www.python.org/downloads/","targets":[{"text":"Download Python 3.","label":"ここを押す","pos":"r"}]},
+ "W_CL_WEB":{"browser":"win","url":"https://claude.com/download","wait":3,"targets":[{"text":"Windows","first_button":true,"label":"ここを押す","pos":"b"}]},
+ "W_GIT_WEB":{"browser":"win","url":"https://git-scm.com/downloads/win","targets":[{"text":"x64","link_contains":"Setup","label":"ここを押す","pos":"r"}]},
+ "W_OL_WEB":{"browser":"win","url":"https://ollama.com/download/windows","targets":[{"text":"Windows","tab":true,"label":"① Windows","pos":"t"},{"text":"manually","label":"② ここを押す","pos":"b"}]},
+ "F78":{"browser":"mac","url":"https://ollama.com/download/mac","targets":[{"text":"manually","label":"ここを押す","pos":"l"}]},
+ "F17":{"browser":"win","url":"https://code.visualstudio.com/download","targets":[{"text":"Windows","big_button":true,"label":"Windowsはここ","pos":"b"}]},
+ "VSM1":{"browser":"mac","url":"https://code.visualstudio.com/download","targets":[{"text":"Mac","big_button":true,"label":"Macはここ","pos":"b"}]},
+ "R_VV_WEB":{"browser":"any","url":"https://voicevox.hiroshiba.jp/","targets":[{"text":"ダウンロード","big_button":true,"label":"ここを押す","pos":"t"}]},
+ "W_VV_MODAL":{"browser":"win","url":"https://voicevox.hiroshiba.jp/","before":"緑の「ダウンロード」を押して選ぶ画面を開き、Windows・インストーラー・x64 を選んでおく","targets":[{"text":"Windows","label":"① Windows","pos":"b"},{"text":"インストーラー","label":"② インストーラー","pos":"b"},{"text":"x64","label":"③ x64","pos":"r"},{"text":"ダウンロード","in_dialog_footer":true,"label":"④ ダウンロード","pos":"t"}]},
+ "R_VV_MODAL":{"browser":"mac","url":"https://voicevox.hiroshiba.jp/","before":"緑の「ダウンロード」を押して選ぶ画面を開き、Mac・インストーラーを選んでおく","targets":[{"text":"Mac","label":"① Mac","pos":"r"},{"text":"インストーラー","label":"② インストーラー","pos":"r"},{"text":"CPU の選択肢","label":"③ 自分のCPU","pos":"r"},{"text":"ダウンロード","in_dialog_footer":true,"label":"④ ダウンロード","pos":"t"}]},
+ "F03":{"browser":"any","url":"https://www.capcut.com/ja-jp/tools/desktop-video-editor","targets":[{"text":"無料でダウンロード","label":"ここを押す","pos":"r"}]}
+}
