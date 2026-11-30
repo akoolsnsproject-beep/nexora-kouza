@@ -552,3 +552,13 @@ function nxCount(el, to, step) {
     '.ins .t{font-size:15px!important}.ins .d{font-size:13.5px!important;color:#cfcfcf!important}';
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* 全体デザイン：ネオン・ガラス＋手順カード（A＋C案） */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'body{background:radial-gradient(900px 500px at 90% 10%,#3a1a05 0%,transparent 60%),radial-gradient(700px 600px at 0% 70%,#20102a 0%,transparent 60%),#06060a!important;background-attachment:fixed!important}' +
+    '.ht h1{background:linear-gradient(100deg,#fff 30%,#ffb36b 70%,#ff6a00);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-size:34px!important;filter:drop-shadow(0 0 12px #ff6a0055)}.ht .s{color:#ffb36b!important;letter-spacing:.12em}' +
+    '.sec{border:1.5px solid transparent!important;background:linear-gradient(rgba(18,14,12,.92),rgba(18,14,12,.92)) padding-box,linear-gradient(135deg,#ffb04a,#ff5a00 35%,#2a2a30 65%,#ff7a12) border-box!important;box-shadow:0 0 34px -10px #ff6a0077!important;border-radius:20px!important}' +
+    '.ins>li{background:#18181d;border:0!important;border-radius:14px;padding:12px!important;margin:10px 0}.ins .t:before{background:#0a0a0c!important;border:2px solid #ff8a24!important;color:#ffb36b!important;box-shadow:0 0 12px #ff6a00aa;border-radius:8px!important}ol.ins{border-left-color:#ff8a24aa!important}';
+  (document.head || document.documentElement).appendChild(st);
+})();
