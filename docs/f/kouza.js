@@ -17,7 +17,17 @@ var NXF = {
 };
 var NX_PID = '', nxMeUse = false, nxMeS4 = false;
 var NX_ONLY_OWN = ['s8', 'a1'];
-function nxCom() { return NX_ONLY_OWN.indexOf(NX_PID) >= 0 ? [] : NXC; }
+var NX_PH = { do: ['□朝の時短□', '□今日のテーマ□', '□AIで時短する方法□', '□自分のジャンルや目的□', '□AIの使い方を短い動画で発信して、フォロワーを増やす□'], chara: ['□短く、ていねい□', '□やさしくて前向き□'] };
+/* このSTEPで頼み文に使う共通項目だけ出す（STEP4はCLAUDE.mdに書くので全部） */
+function nxCom() {
+  if (NX_ONLY_OWN.indexOf(NX_PID) >= 0) return [];
+  if (NX_PID === 's4') return NXC;
+  if (nxCom.c) return nxCom.c;
+  var t = [].map.call(document.querySelectorAll('.copy > span'), function (e) { return e.__o || e.textContent; }).join('');
+  if (!t) return NXC;
+  nxCom.c = NXC.filter(function (c) { return (NX_PH[c[0]] || []).some(function (x) { return t.indexOf(x) >= 0; }); });
+  return nxCom.c;
+}
 function nxJ(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 function nxMeShared() { var o = nxJ('nx_me'); return o && o.v ? o.v : {}; }
 function nxMePage() { var o = NX_PID ? nxJ('nx_mp_' + NX_PID) : null; return o && o.v ? o.v : {}; }
@@ -140,6 +150,7 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
         '.copy .mhd{display:block;font-style:normal;color:#7dffa6;font-size:.92em;border-bottom:1px dashed #2e6b45;margin-bottom:6px;padding-bottom:6px;white-space:pre-wrap}';
       document.head.appendChild(st);
       var own = NXF[ID] || [];
+      if (!own.length && !nxCom().length) return;
       function fld(c, sh) {
         return '<label><span>' + c[2] + ' ' + c[1] + '</span><i data-tag="' + c[0] + '"></i></label><input data-nx="' + c[0] + '"' + (sh ? ' data-sh="1"' : '') + ' placeholder="' + esc(typeof c[4] === 'string' ? c[4] : ('例：' + (c[3][0] || ''))) + '">' +
           (c[3].length ? '<div class="cx" data-for="' + c[0] + '"' + (c[4] === 1 || (sh ? 0 : c[4]) ? ' data-multi="1"' : '') + '>' + c[3].map(function (x) { return '<b>' + esc(x) + '</b>'; }).join('') + '</div>' : '');
@@ -148,7 +159,7 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
       box.innerHTML = '<h4>✏️ このSTEPの設定<em>入れると頼み文が変わる</em></h4><div class="ns" id="nxsns"></div>' +
         nxCom().map(function (c) { return fld(c, 1); }).join('') +
         (own.length ? '<div class="own"' + (nxCom().length ? '' : ' style="border:0;margin:0;padding:0"') + '>' + (nxCom().length ? '<div class="tg">このページだけの設定</div>' : '') + own.map(function (c) { return fld(c, 0); }).join('') + '</div>' : '') +
-        (nxCom().length ? '<div class="nw">⚠️ キャラや口調は自由。でも経歴・資格・実績はうそを書かない</div>' : '');
+        (nxCom().some(function (c) { return c[0] === 'chara'; }) ? '<div class="nw">⚠️ キャラや口調は自由。でも経歴・資格・実績はうそを書かない</div>' : '');
       var ht = document.querySelector('.ht'); if (!ht) return; ht.appendChild(box);
       var spans = [].slice.call(document.querySelectorAll('.copy > span:not(.mko)'));
       spans.forEach(function (sp) { sp.__o = sp.innerHTML; });
