@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><script id="nxfresh">(function(){try{var p=location.pathname,k="nxlm"+p;fetch(p,{method:"HEAD",cache:"no-store"}).then(function(r){var lm=r.headers.get("last-modified");if(!lm)return;var srv=Date.parse(lm),mine=Date.parse(document.lastModified);if(srv-mine>2000&&sessionStorage.getItem(k)!==lm){sessionStorage.setItem(k,lm);var s=location.search.replace(/([?&])r=\d+&?/,"$1").replace(/[?&]$/,"");location.replace(p+(s?s+"&":"?")+"r="+Date.now()+location.hash)}}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>応用3｜動画を自動編集（Windows・Pro）</title><style>
+<title>応用3｜動画を作って仕上げる（Windows・Pro）</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#0b0b0d;color:#fff;line-height:1.7;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto}
@@ -182,24 +182,29 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
 .goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
 .cm{font-family:Consolas,Menlo,monospace;background:#000;color:#7CFF8A;padding:1px 7px;border-radius:6px;font-size:.92em;white-space:nowrap}.ins .d a,.do a{color:#ffb066!important}</style></head><body><div class="wrap">
-<div class="top"><div class="l"><span>応用3 ｜ Windows</span><span id="pc">0 / 6</span></div><div class="bar"><i id="pb"></i></div></div>
+<div class="top"><div class="l"><span>応用3 ｜ Windows</span><span id="pc">0 / 7</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s7.jpg" alt=""></div>
-<div class="ht"><div class="s">応用3 ｜ Windows ｜ Pro</div><h1>動画を<br>自動編集</h1><div class="sub">字幕つきの動画を自動で作る</div>
+<div class="ht"><div class="s">応用3 ｜ Windows ｜ Pro</div><h1>動画を<br>作って仕上げる</h1><div class="sub">字幕つきの動画を自動で作る</div>
 <div class="chips"><span class="chip">⏱ 30分</span></div></div>
 <div class="sec" data-n="1"><div class="st"><b>1</b>動画を用意</div><a href="../img/shots/step7-win_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-win_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>15〜30秒の縦動画を ai-kouza に入れる</li><li>名前は <span class="k">input.mp4</span></li></ul></div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに作ってもらう</div><a href="../img/shots/step7-win_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-win_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>オレンジ枠の［<b>コピー</b>］→ <b>Claude Code</b> に貼って送信</li><li>道具を入れるところから<b>Claudeがやる</b></li><li><b>Python</b> もここで初めて使う。入っていなくても <b>Claudeが入れてくれる</b></li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Windowsで、input.mp4 に日本語の字幕を自動でつけて output.mp4 を作る edit.py を作ってください。
-・文字起こしは無料の faster-whisper を使う
-・動画の加工は ffmpeg を使う
+<div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに作ってもらう</div><a href="../img/shots/step7-win_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-win_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>オレンジ枠の［<b>コピー</b>］→ <b>Claude Code</b> に貼って送信</li><li><b>縦型・無音カット・字幕・タイトル案</b>までまとめてやってくれる</li><li>道具を入れるところから<b>Claudeがやる</b></li><li><b>Python</b> もここで初めて使う。入っていなくても <b>Claudeが入れてくれる</b></li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Windowsで、input.mp4 を投稿用に仕上げる edit.py を作ってください。
+・縦型 1080×1920 にする
+・音量をそろえる
+・0.5秒以上しゃべっていない所はカット
+・日本語の字幕を自動でつける（文字起こしは無料の faster-whisper、加工は ffmpeg）
+・できたら output.mp4 に保存
+・音声の内容から「タイトル案3つ・投稿用キャプション・ハッシュタグ10個」を script.md にまとめる
 ・Python など必要な道具が入っていなければ、入れてください（入れ方がわからない所は1つずつ教えてください）
-・作ったら動かして、output.mp4 ができたか確かめてください</span></div></div>
+・作ったら動かして、output.mp4 と script.md ができたか確かめてください</span></div></div>
 <div class="sec" data-n="3"><div class="st"><b>3</b>許可する</div><a href="../img/shots/step7-win_3.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-win_3.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>聞かれたら<b>［許可］</b></li><li>道具のインストールは少し時間がかかる</li></ul><div class="note">迷ったら「これは何をするの？」と聞けばOK</div></div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>できた動画を見る</div><a href="../img/shots/step7-win_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-win_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">output.mp4</span> に字幕が出たらクリア！</li></ul></div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>できた動画を見る</div><a href="../img/shots/step7-win_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-win_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">output.mp4</span> に字幕が出たらOK</li><li><span class="k">script.md</span> にタイトル・キャプション・タグもできている</li></ul></div></div>
 <div class="sec" data-n="5"><div class="st"><b>5</b>見た目を注文する</div><a href="../img/shots/step7-win_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-win_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>色・大きさ・タイトル・無音カット…</li><li><b>言葉で注文</b>するだけで作り直してくれる</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>edit.py を直してください。
 ・字幕は黄色で大きく、黒いふちどり
 ・最初の2秒に「□今日のテーマ□」を大きく表示
 ・しゃべっていない間（0.5秒以上）はカット
 直したら動かして output.mp4 を作り直してください</span></div></div>
-<div class="sec" data-n="6"><div class="st"><b>6</b>次からは一言で</div><div class="tx"><ul class="do"><li>input.mp4 を入れかえる</li><li>「<b>edit.pyで動画を作って</b>」と送るだけ</li></ul><div class="note">自分で動かすなら下の1行</div></div><div class="cmd"><span>python edit.py</span><button onclick="cp(this)">コピー</button></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>手で仕上げたいとき（CapCut・なくてもOK）</div><div class="tx"><div class="note">⑤までで投稿できます。<b>自分の手で細かく整えたい人だけ</b>、無料の CapCut を使います</div></div><ol class="ins"><li><div class="t">「無料でダウンロード」を押す</div><div class="d"><span class="k">capcut.com</span> のデスクトップ版ページで<b>「無料でダウンロード」</b></div><a href="../img/shots/F03.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/F03.jpg" alt="「無料でダウンロード」を押す" loading="lazy"><span class="zm">🔍 タップで大きく</span></a></li><li><div class="t">この画面が出たらダウンロード中</div><div class="d">下にダウンロードしたファイルが出ます</div><a href="../img/shots/R_CC_GUIDE.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/R_CC_GUIDE.jpg" alt="この画面が出たらダウンロード中" loading="lazy"><span class="zm">🔍 タップで大きく</span></a></li><li><div class="t">ダブルクリックしてインストール</div><div class="d">開いた画面の <b>CapCut-Downloader</b> をダブルクリック → 終わるまで待つ<br><small>写真はMacの画面です。Windowsは .exe を開いて進めます</small></div><a href="../img/shots/R_CC_DMG.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/R_CC_DMG.jpg" alt="ダブルクリックしてインストール" loading="lazy"><span class="zm">🔍 タップで大きく</span></a></li></ol><a href="../img/shots/a2_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a2_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>「新しいプロジェクト」→ <b>output.mp4</b> を読みこむ</li><li>字幕を直したいときは「テキスト」→「<b>自動キャプション</b>」</li><li>script.md のタイトルを入れて「<b>エクスポート</b>」</li></ul></div></div>
+<div class="sec" data-n="7"><div class="st"><b>7</b>投稿する・次からは一言で</div><div class="tx"><ul class="do"><li>動画をスマホに送り、<b>script.md のキャプション</b>で投稿（応用2の自動投稿に入れてもOK）</li><li>次からは input.mp4 を入れかえて「<b>edit.pyで動画を作って</b>」と送るだけ</li></ul><div class="note">自分で動かすなら下の1行</div></div><div class="cmd"><span>python edit.py</span><button onclick="cp(this)">コピー</button></div></div>
 
 <div class="goal"><div class="b">🎉 応用3クリア！</div></div>
 <div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
@@ -210,7 +215,7 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 function f(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
 var secs=[].slice.call(document.querySelectorAll('.sec'));
 function upd(){var n=0;secs.forEach(function(s){if(s.getBoundingClientRect().top<window.innerHeight*0.55)n=+s.dataset.n});
-document.getElementById('pb').style.width=(n/6*100)+'%';document.getElementById('pc').textContent=n+' / 6'}
+document.getElementById('pb').style.width=(n/7*100)+'%';document.getElementById('pc').textContent=n+' / 7'}
 function place(st){[].forEach.call(st.querySelectorAll('.auto'),function(e){e.remove()});var W=380,Hh=210,used=[];
 [].forEach.call(st.querySelectorAll('.hx'),function(el){var x=0,y=0,e=el;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}var w=el.offsetWidth,h=el.offsetHeight,p=4;var R={x:x-p,y:y-p,w:w+2*p,h:h+2*p};
 var r=document.createElement('div');r.className='ring auto';r.style.cssText='left:'+R.x+'px;top:'+R.y+'px;width:'+R.w+'px;height:'+R.h+'px';st.appendChild(r);
@@ -221,4 +226,9 @@ for(var i=0;i<order.length;i++){var c=C[order[i]];if(ok(c)){best=c;break}}
 if(!best){var c=C[order[0]];best=[Math.max(2,Math.min(W-tw-2,c[0])),Math.max(2,Math.min(Hh-th-2,c[1]))]}
 t.style.left=best[0]+'px';t.style.top=best[1]+'px';used.push([best[0],best[1],tw,th])})}
 function fit(){[].forEach.call(document.querySelectorAll('.shot'),function(s){var st=s.firstElementChild;st.style.transform='scale('+(s.clientWidth/380)+')';if(!st.dataset.pl){place(st);st.dataset.pl=1}})}
-window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script src="kouza.js?v=20"></script></body></html>
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script src="kouza.js?v=20"></script><style id="insbase">
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.ins .d a,.do a{color:#ffb066!important}.ins{margin:10px 0 0;padding:0;list-style:none;counter-reset:u}.ins>li{counter-increment:u;padding:14px 0;border-bottom:1px dashed #2a2a30}.ins>li:last-child{border:0}.ins .t{font-weight:900;font-size:15px;display:flex;gap:10px;align-items:center}.ins .t:before{content:counter(u);flex:0 0 26px;height:26px;border-radius:50%;background:#ff7a12;color:#fff;display:grid;place-items:center;font-size:13px}.ins .d{font-size:14.5px;color:#e6e6e6;margin:6px 0 8px;line-height:1.7}.ins .d b{color:#ffcf99}.ins .d small{color:#aaa;font-size:12.5px}.ins .insl{margin-top:4px}ol.ins{border-left:2px solid #ff7a1255!important;margin-left:13px!important;padding-left:18px!important}ol.ins>li>.t{margin-left:-33px!important}ol.ins>li>.t:before{flex:0 0 26px!important;width:26px!important;height:26px!important;background:#0f0f12!important;border:2px solid #ff7a12!important;color:#ff8a3d!important;font-size:12px!important;box-shadow:none!important}</style><style id="insF">ol.ins{border-left:2px solid #ff7a1255!important;margin-left:13px!important;padding-left:18px!important}ol.ins>li>.t{margin-left:-33px!important}ol.ins>li>.t:before{flex:0 0 26px!important;width:26px!important;height:26px!important;background:#0f0f12!important;border:2px solid #ff7a12!important;color:#ff8a3d!important;font-size:12px!important;box-shadow:none!important}</style></body></html>
