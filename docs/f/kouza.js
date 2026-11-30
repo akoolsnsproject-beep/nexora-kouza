@@ -346,11 +346,7 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
   function goNext() {
     var st = document.getElementById('st'), b = document.getElementById('clr');
     b.disabled = true; st.textContent = '次へ進みます…';
-    var go = function () { location.href = NXT[0]; };
-    if (MSG && window.liff && ready && liff.isInClient()) {
-      liff.sendMessages([{ type: 'text', text: MSG }]).then(go, go);
-      setTimeout(go, 2500);
-    } else { go(); }
+    location.href = NXT[0];
   }
   function send() {
     var st = document.getElementById('st'), b = document.getElementById('clr');
