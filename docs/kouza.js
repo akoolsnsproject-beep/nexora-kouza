@@ -549,3 +549,30 @@ function nxCount(el, to, step) {
     '.ins>li{background:#18181d;border:0!important;border-radius:14px;padding:12px!important;margin:10px 0}.ins .t:before{background:#0a0a0c!important;border:2px solid #ff8a24!important;color:#ffb36b!important;box-shadow:0 0 12px #ff6a00aa;border-radius:8px!important}ol.ins{border-left-color:#ff8a24aa!important}';
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* 説明の短い行：番号つきの線（A1案）。→ が1つでも、長めの説明・箇条書きもリストにする */
+(function () {
+  function go() {
+    var st = document.createElement('style');
+    st.textContent = '.fl{counter-reset:fx}.fl li{counter-increment:fx;padding:7px 0 7px 30px!important;font-size:15.5px!important;line-height:1.5}.fl li:before{content:counter(fx)!important;width:18px!important;height:18px!important;left:0!important;top:9px!important;border-radius:50%;background:#2a1a0e!important;border:1.5px solid #ff7a12;color:#ffb36b;font-size:11px;font-weight:900;display:grid;place-items:center}.fl li:not(:last-child):after{left:9px!important;top:28px!important;background:#ff7a1288!important;width:2px!important}.fl b{color:#ffb36b!important;font-size:16px}.do .fl{margin:4px 0 2px}.do>li>.fl li{color:#e6e6e6}';
+    document.head.appendChild(st);
+    function conv(el, min) {
+      if (el.querySelector('.fl,.copy,.cmd,img')) return;
+      var h = el.innerHTML, k = h.search(/<br\s*\/?>/i), a = k < 0 ? h : h.slice(0, k), rest = k < 0 ? '' : h.slice(k);
+      var parts = a.split('→').map(function (x) { return x.trim(); }).filter(Boolean);
+      var txt = a.replace(/<[^>]+>/g, '');
+      if (parts.length < 2 || (parts.length === 2 && txt.length < min)) return;
+      var ul = document.createElement('ul'); ul.className = 'fl';
+      ul.innerHTML = parts.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+      el.innerHTML = ''; el.appendChild(ul);
+      if (rest) { var r = document.createElement('div'); r.className = 'flr'; r.innerHTML = rest.replace(/^<br\s*\/?>/i, ''); el.appendChild(r); }
+    }
+    [].forEach.call(document.querySelectorAll('.ins .d'), function (d) { conv(d, 22); });
+    [].forEach.call(document.querySelectorAll('.tx .do > li'), function (d) { conv(d, 22); });
+    [].slice.call(document.querySelectorAll('.flr')).forEach(function (e) {
+      if (e.classList.contains('nt') || e.querySelector('small')) return;
+      e.classList.add('nt'); if (/⚠/.test(e.textContent)) e.classList.add('w');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 0); }); else setTimeout(go, 0);
+})();
