@@ -16,7 +16,7 @@ var NXF = {
   a5: []
 };
 var NX_PID = '', nxMeUse = false, nxMeS4 = false;
-var NX_ONLY_OWN = ['s8'];
+var NX_ONLY_OWN = ['s8', 'a1'];
 function nxCom() { return NX_ONLY_OWN.indexOf(NX_PID) >= 0 ? [] : NXC; }
 function nxJ(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 function nxMeShared() { var o = nxJ('nx_me'); return o && o.v ? o.v : {}; }
