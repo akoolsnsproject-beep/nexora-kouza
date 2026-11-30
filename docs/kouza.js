@@ -530,3 +530,12 @@ function nxCount(el, to, step) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 0); }); else setTimeout(go, 0);
 })();
+
+/* STEPの見出し：黒×光る数字（B1案）＋手順との差 */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.sec>.st{display:flex!important;align-items:center;gap:10px;background:linear-gradient(120deg,#1a0f08 0%,#2b1406 45%,#ff6a00 140%);color:#fff!important;font-size:19px!important;margin:-14px -14px 12px!important;padding:14px 16px!important;border-radius:16px 16px 0 0;border-bottom:2px solid #ff7a12;box-shadow:inset 0 -18px 30px -24px #ff7a12}' +
+    '.sec>.st b{background:none!important;box-shadow:none!important;color:#ff8a24!important;font-size:30px!important;font-weight:900;font-style:italic;width:auto!important;min-width:0!important;height:auto!important;letter-spacing:-1px;text-shadow:0 0 14px #ff6a0099}' +
+    '.ins .t{font-size:15px!important}.ins .d{font-size:13.5px!important;color:#cfcfcf!important}';
+  (document.head || document.documentElement).appendChild(st);
+})();
