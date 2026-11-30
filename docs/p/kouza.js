@@ -275,7 +275,7 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
   (function () {
     var ht = document.querySelector('.ht'); if (!ht || isRules) return;
     var r = document.createElement('div'); r.className = 'chips';
-    r.innerHTML = (ID === 'a5' ? '' : '<a href="../f/' + (location.pathname.split('/').pop()) + '?plan=free" style="border-color:#555;color:#999">無料版で見る</a>') + '<a href="rules.html" style="border-color:#ff8a24">📕 はじめに読むルール（いつでも）</a>' + (m && n >= 5 ? '<a href="step' + n + '-' + (os === 'win' ? 'mac' : 'win') + '.html?os=keep">💻 ' + (os === 'win' ? 'Mac' : 'Windows') + 'の人はこちら</a>' : '');
+    r.innerHTML = '<a href="rules.html" style="border-color:#ff8a24">📕 はじめに読むルール（いつでも）</a>';
     ht.appendChild(r);
     if (m && n === 5) {
       var nb = document.createElement('div');
