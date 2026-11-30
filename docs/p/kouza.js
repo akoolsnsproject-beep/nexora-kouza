@@ -620,3 +620,66 @@ function nxCount(el, to, step) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 0); }); else setTimeout(go, 0);
 })();
+
+/* 🔗 使うサイト・📋 頼み文・🆘 を下のバーにまとめる（A案） */
+(function () {
+  function go() {
+    var secs = document.querySelectorAll('.sec[data-n]'); if (!secs.length) return;
+    var C = '①②③④⑤⑥⑦⑧⑨⑩';
+    function num(el) { var s = el.closest('.sec[data-n]'); return s ? C[+s.dataset.n - 1] || '' : ''; }
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var links = [], seen = {};
+    function addL(url, name, el) {
+      var key = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      if (seen[key]) { if (seen[key].w.indexOf(num(el)) < 0) seen[key].w += num(el); return; }
+      seen[key] = { u: url, n: name, w: num(el) }; links.push(seen[key]);
+    }
+    [].forEach.call(document.querySelectorAll('.sec a[href^="http"]'), function (a) {
+      if (a.classList.contains('insl') || /img\/shots/.test(a.href)) return;
+      addL(a.href, a.textContent.replace(/[↗\s]+$/, '').trim() || a.href, a);
+    });
+    [].forEach.call(document.querySelectorAll('.sec .k'), function (k) {
+      var t = k.textContent.trim(); if (!/^[a-z0-9.-]+\.(com|jp|io|co\.jp|app|net|org)(\/\S*)?$/i.test(t)) return;
+      addL('https://' + t, t, k);
+    });
+    var copies = [];
+    [].forEach.call(document.querySelectorAll('.sec .copy > span:not(.mko), .sec .copy > span#rkp, .sec .cmd > span'), function (sp) {
+      copies.push({ el: sp, w: num(sp) });
+    });
+    if (!links.length && !copies.length) return;
+    var st = document.createElement('style');
+    st.textContent = '.nxbar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(10,8,6,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1.5px solid #ff7a12;padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;gap:8px}' +
+      '.nxbar button{flex:1;border-radius:12px;padding:11px 4px;font-weight:900;font-size:14px;font-family:inherit;border:1.5px solid #ff7a12;background:#22190f;color:#ffcf9e}.nxbar .b1{background:#ff7a12;color:#fff}.nxbar .b3{flex:0 0 92px;background:#e5322d;border-color:#e5322d;color:#fff}' +
+      'body{padding-bottom:84px!important}.sos{display:none!important}' +
+      '.nxsh{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:56;max-height:62vh;overflow:auto;background:#15110d;border:1.5px solid #ff7a12;border-radius:16px;padding:12px;box-shadow:0 -10px 30px #000c;display:none}.nxsh.on{display:block}' +
+      '.nxsh h5{margin:0 0 6px;color:#ffb066;font-size:14px;font-weight:900;display:flex;justify-content:space-between}.nxsh h5 i{font-style:normal;color:#888;font-size:12px;cursor:pointer}' +
+      '.nxsh a,.nxsh .cp{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b0b0d;border:1px solid #3a2a1a;border-radius:10px;padding:9px 10px;margin-top:6px;color:#eee;font-size:13.5px;text-decoration:none}' +
+      '.nxsh a b,.nxsh .cp b{color:#fff;display:block;word-break:break-all}.nxsh small{color:#999}.nxsh a em,.nxsh .cp em{font-style:normal;color:#ff8a24;font-weight:900;white-space:nowrap}.nxsh .cp span{flex:1;min-width:0}.nxsh .cp b{font-weight:600;font-size:13px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}';
+    document.head.appendChild(st);
+    var bar = document.createElement('div'); bar.className = 'nxbar';
+    bar.innerHTML = (links.length ? '<button class="b1" data-o="l">🔗 使うサイト</button>' : '') + (copies.length ? '<button class="b2" data-o="c">📋 頼み文</button>' : '') + '<button class="b3" data-o="s">🆘 困った</button>';
+    var sh = document.createElement('div'); sh.className = 'nxsh';
+    function show(k) {
+      if (sh.classList.contains('on') && sh.dataset.k === k) { sh.classList.remove('on'); return; }
+      sh.dataset.k = k;
+      if (k === 'l') sh.innerHTML = '<h5>🔗 このページで使うサイト<i data-x>とじる</i></h5>' + links.map(function (l) { return '<a href="' + esc(l.u) + '" target="_blank" rel="noopener"><span><b>' + esc(l.n) + '</b><small>' + (l.w ? l.w + 'で使う' : '') + '</small></span><em>開く ↗</em></a>'; }).join('');
+      else sh.innerHTML = '<h5>📋 このページの頼み文<i data-x>とじる</i></h5>' + copies.map(function (c, i) { return '<div class="cp" data-i="' + i + '"><span><small>' + (c.w ? c.w + 'で使う' : '') + '</small><b>' + esc(c.el.innerText.trim()) + '</b></span><em>コピー</em></div>'; }).join('');
+      sh.classList.add('on');
+    }
+    bar.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.o === 's') { sh.classList.remove('on'); var s = document.querySelector('.sos'); if (s) s.click(); return; }
+      show(b.dataset.o);
+    };
+    sh.onclick = function (e) {
+      if (e.target.closest('[data-x]')) { sh.classList.remove('on'); return; }
+      var c = e.target.closest('.cp'); if (!c) return;
+      var t = copies[+c.dataset.i].el.innerText, em = c.querySelector('em');
+      var ok = function () { em.textContent = '✓ コピー済み'; setTimeout(function () { em.textContent = 'コピー'; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { fb(t); ok(); }); else { fb(t); ok(); }
+    };
+    function fb(t) { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
+    document.body.appendChild(sh); document.body.appendChild(bar);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 50); }); else setTimeout(go, 50);
+})();
