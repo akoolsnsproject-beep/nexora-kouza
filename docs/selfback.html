@@ -157,7 +157,7 @@ function draw(){document.getElementById("cats").innerHTML=CATS.map(function(c){r
 function video(v){if(!v)return;var el=document.getElementById("vid");var m=v.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
  el.innerHTML=m?'<iframe src="https://www.youtube.com/embed/'+m[1]+'" allowfullscreen></iframe>':'<video src="'+esc(v)+'" controls playsinline></video>'}
 draw();
-fetch("selfback.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){D=j||{items:[]};video(D.video);draw()}).catch(function(){});
+fetch("selfback.json?t="+Date.now()).then(function(r){return r.json()}).then(function(j){D=j||{items:[]};video(D.video||"v/selfback.mp4?v=2");draw()}).catch(function(){});
 </script>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script><script>try{liff.init({liffId:"2012700328-ixoZeXYW"}).catch(function(){})}catch(e){}</script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest(".aid button");if(!b)return;var t=b.getAttribute("data-q");function ok(){b.textContent="コピーしました";b.classList.add("ok");setTimeout(function(){b.textContent="コピー";b.classList.remove("ok")},1500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok()})}else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok()}});</script></body></html>
