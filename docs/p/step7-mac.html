@@ -185,7 +185,7 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 <div class="top"><div class="l"><span>応用3 ｜ Mac</span><span id="pc">0 / 6</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/s7.jpg" alt=""></div>
 <div class="ht"><div class="s">応用3 ｜ Mac ｜ Pro</div><h1>動画を<br>自動編集</h1><div class="sub">字幕つきの動画を自動で作る</div>
-<div class="chips"><span class="chip">⏱ 30分</span><span class="chip">🎯 字幕つきの output.mp4 ができたらOK</span><span class="chip">📋 6ステップ</span></div></div>
+<div class="chips"><span class="chip">⏱ 30分</span></div></div>
 <div class="sec" data-n="1"><div class="st"><b>1</b>動画を用意</div><a href="../img/shots/step7-mac_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>15〜30秒の縦動画を ai-kouza に入れる</li><li>名前は <span class="k">input.mp4</span></li></ul></div></div>
 <div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに作ってもらう</div><a href="../img/shots/step7-mac_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step7-mac_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>オレンジ枠の［<b>コピー</b>］→ <b>Claude Code</b> に貼って送信</li><li>道具を入れるところから<b>Claudeがやる</b></li><li><b>Python</b> もここで初めて使う。入っていなくても <b>Claudeが入れてくれる</b></li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>初心者です。Macで、input.mp4 に日本語の字幕を自動でつけて output.mp4 を作る edit.py を作ってください。
 ・文字起こしは無料の faster-whisper を使う
@@ -221,4 +221,4 @@ for(var i=0;i<order.length;i++){var c=C[order[i]];if(ok(c)){best=c;break}}
 if(!best){var c=C[order[0]];best=[Math.max(2,Math.min(W-tw-2,c[0])),Math.max(2,Math.min(Hh-th-2,c[1]))]}
 t.style.left=best[0]+'px';t.style.top=best[1]+'px';used.push([best[0],best[1],tw,th])})}
 function fit(){[].forEach.call(document.querySelectorAll('.shot'),function(s){var st=s.firstElementChild;st.style.transform='scale('+(s.clientWidth/380)+')';if(!st.dataset.pl){place(st);st.dataset.pl=1}})}
-window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script src="kouza.js?v=18"></script></body></html>
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script src="kouza.js?v=19"></script></body></html>
