@@ -16,12 +16,14 @@ var NXF = {
   a5: []
 };
 var NX_PID = '', nxMeUse = false, nxMeS4 = false;
+var NX_ONLY_OWN = ['s8'];
+function nxCom() { return NX_ONLY_OWN.indexOf(NX_PID) >= 0 ? [] : NXC; }
 function nxJ(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
 function nxMeShared() { var o = nxJ('nx_me'); return o && o.v ? o.v : {}; }
 function nxMePage() { var o = NX_PID ? nxJ('nx_mp_' + NX_PID) : null; return o && o.v ? o.v : {}; }
 function nxMeGet() {
   var s = nxMeShared(), p = nxMePage(), r = {};
-  NXC.forEach(function (c) { r[c[0]] = (p[c[0]] != null && p[c[0]] !== '') ? p[c[0]] : (s[c[0]] || ''); });
+  nxCom().forEach(function (c) { r[c[0]] = (p[c[0]] != null && p[c[0]] !== '') ? p[c[0]] : (s[c[0]] || ''); });
   (NXF[NX_PID] || []).forEach(function (f) { r[f[0]] = p[f[0]] || ''; });
   return r;
 }
@@ -37,7 +39,7 @@ function nxMeFill(t) {
 function nxMeHead(s4) {
   if (!nxMeOn()) return '';
   var v = nxMeGet(), h = '【このSTEPの設定】\n';
-  NXC.concat(NXF[NX_PID] || []).forEach(function (x) { if ((v[x[0]] || '').trim()) h += x[1] + '：' + v[x[0]].trim() + '\n'; });
+  nxCom().concat(NXF[NX_PID] || []).forEach(function (x) { if ((v[x[0]] || '').trim()) h += x[1] + '：' + v[x[0]].trim() + '\n'; });
   return h + (s4 ? '（この設定も CLAUDE.md に書いておいてください）\n\n' : '（このあとの□のところや例は、この設定に合わせて考えてください）\n\n');
 }
 function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
@@ -131,9 +133,9 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
       }
       var box = document.createElement('div'); box.className = 'nxs';
       box.innerHTML = '<h4>✏️ このSTEPの設定<em>入れると頼み文が変わる</em></h4><div class="ns" id="nxsns"></div>' +
-        NXC.map(function (c) { return fld(c, 1); }).join('') +
-        (own.length ? '<div class="own"><div class="tg">このページだけの設定</div>' + own.map(function (c) { return fld(c, 0); }).join('') + '</div>' : '') +
-        '<div class="nw">⚠️ キャラや口調は自由。でも経歴・資格・実績はうそを書かない</div>';
+        nxCom().map(function (c) { return fld(c, 1); }).join('') +
+        (own.length ? '<div class="own"' + (nxCom().length ? '' : ' style="border:0;margin:0;padding:0"') + '>' + (nxCom().length ? '<div class="tg">このページだけの設定</div>' : '') + own.map(function (c) { return fld(c, 0); }).join('') + '</div>' : '') +
+        (nxCom().length ? '<div class="nw">⚠️ キャラや口調は自由。でも経歴・資格・実績はうそを書かない</div>' : '');
       var ht = document.querySelector('.ht'); if (!ht) return; ht.appendChild(box);
       var spans = [].slice.call(document.querySelectorAll('.copy > span:not(.mko)'));
       spans.forEach(function (sp) { sp.__o = sp.innerHTML; });
@@ -145,13 +147,13 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
       }
       function tags() {
         var s = nxMeShared(), p = nxMePage(), any = false;
-        NXC.forEach(function (c) {
+        nxCom().forEach(function (c) {
           var k = c[0], t = box.querySelector('[data-tag="' + k + '"]'), pv = (p[k] || '').trim(), sv = (s[k] || '').trim();
           if (!pv && sv) { t.className = 'pv'; t.innerHTML = '← 前のページから'; any = true; }
           else if (pv && sv && pv !== sv) { t.className = 'ch'; t.innerHTML = '✏️ このページだけ変更<button type="button" class="us" data-use="' + k + '">ほかのページでも使う</button>'; }
           else { t.className = ''; t.innerHTML = ''; }
         });
-        box.querySelector('#nxsns').textContent = any ? '前のページで入れた内容が入っています。変えたいところだけ書きかえてね（このページだけに反映）' : '例ボタンを押すだけでもOK。入れた内容は、次のページにも引きつがれます';
+        box.querySelector('#nxsns').textContent = !nxCom().length ? '例ボタンを押すだけでもOK。自分の言葉で書いてもOK（いくつでも）' : any ? '前のページで入れた内容が入っています。変えたいところだけ書きかえてね（このページだけに反映）' : '例ボタンを押すだけでもOK。入れた内容は、次のページにも引きつがれます';
         [].forEach.call(box.querySelectorAll('.cx'), function (g) {
           var inp = box.querySelector('[data-nx="' + g.getAttribute('data-for') + '"]'), cur = inp.value;
           [].forEach.call(g.querySelectorAll('b'), function (b) { b.classList.toggle('on', g.getAttribute('data-multi') ? cur.split('・').indexOf(b.textContent) >= 0 : cur === b.textContent); });
