@@ -276,6 +276,20 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
     var ht = document.querySelector('.ht'); if (!ht || isRules) return;
     var r = document.createElement('div'); r.className = 'chips';
     /* ルールのボタンは出さない（目次から開ける） */
+    if (m) {  /* Windows ⇄ Mac の切りかえ（作業中いつでも） */
+      var ost = document.createElement('style');
+      ost.textContent = '.nxos{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.nxos span{font-size:12px;color:#999;font-weight:700}' +
+        '.nxos .sg{display:inline-flex;background:#17171b;border:1.5px solid #3a3a40;border-radius:99px;padding:3px}' +
+        '.nxos a{font-size:13px;font-weight:800;color:#bbb;text-decoration:none;padding:6px 14px;border-radius:99px;-webkit-tap-highlight-color:transparent}' +
+        '.nxos a.on{background:#ff7a12;color:#fff;box-shadow:0 0 10px rgba(255,122,18,.5);pointer-events:none}';
+      document.head.appendChild(ost);
+      var sw = document.createElement('div'); sw.className = 'nxos';
+      sw.innerHTML = '<span>💻 パソコン</span><span class="sg">' + [['win', 'Windows'], ['mac', 'Mac']].map(function (x) {
+        return '<a data-o="' + x[0] + '" href="step' + n + '-' + x[0] + '.html?os=keep"' + (x[0] === os ? ' class="on"' : '') + '>' + x[1] + '</a>';
+      }).join('') + '</span>';
+      [].forEach.call(sw.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { try { localStorage.setItem('nx_os', a.getAttribute('data-o')); } catch (e) {} }); });
+      var chs = ht.querySelector('.chips'); if (chs && chs.parentNode === ht) chs.after(sw); else ht.appendChild(sw);
+    }
     if (m && n === 5) {
       var nb = document.createElement('div');
       nb.style.cssText = 'margin:12px 0 0;padding:12px 14px;border-radius:12px;border:1.5px solid #ff8a24;background:#1d140b;color:#ffcf99;font-size:14px;line-height:1.6';
