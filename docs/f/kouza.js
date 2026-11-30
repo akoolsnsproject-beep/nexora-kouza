@@ -507,3 +507,23 @@ function nxCount(el, to, step) {
   function f(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); step && step(Math.round(to * e), e); if (p < 1) requestAnimationFrame(f); }
   requestAnimationFrame(f);
 }
+
+/* 「→」で長くつながった説明を、線でつなぐリストにする（A案） */
+(function () {
+  function go() {
+    var st = document.createElement('style');
+    st.textContent = '.fl{list-style:none;margin:6px 0 8px;padding:0}.fl li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;line-height:1.6;color:#e6e6e6}.fl li:before{content:"";position:absolute;left:6px;top:13px;width:7px;height:7px;border-radius:50%;background:#ff7a12}.fl li:not(:last-child):after{content:"";position:absolute;left:9px;top:22px;bottom:-6px;width:1px;background:#ff7a1266}.fl b{color:#ffcf99}.fl+.flr{font-size:13px;color:#aaa;line-height:1.6}';
+    document.head.appendChild(st);
+    [].forEach.call(document.querySelectorAll('.ins .d'), function (d) {
+      if (d.querySelector('.fl')) return;
+      var h = d.innerHTML, k = h.search(/<br\s*\/?>/i), a = k < 0 ? h : h.slice(0, k), rest = k < 0 ? '' : h.slice(k);
+      var parts = a.split('→').map(function (x) { return x.trim(); }).filter(Boolean);
+      if (parts.length < 3) return;
+      var ul = document.createElement('ul'); ul.className = 'fl';
+      ul.innerHTML = parts.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+      d.innerHTML = ''; d.appendChild(ul);
+      if (rest) { var r = document.createElement('div'); r.className = 'flr'; r.innerHTML = rest.replace(/^<br\s*\/?>/i, ''); d.appendChild(r); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
