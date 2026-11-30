@@ -193,7 +193,7 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 ・投稿する文：posts.csv の上から順番に1日1つ（見本を3つ入れておいて）
 ・投稿の時間：毎日 朝8時（日本時間）
 ・トークン：GitHubのSecretsの THREADS_TOKEN を使う（コードには書かない）
-・GitHub CLI（gh）が入っていなければ入れて、GitHubに threads-bot を Private で作ってアップロードまでしてください
+・Git と GitHub CLI（gh）が入っていなければ入れて、GitHubに threads-bot を Private で作ってアップロードまでしてください
 ・GitHubへのログインやトークンの登録など、私が自分でやる操作は、ターミナルに打つ1行をそのまま教えてください</span></div></div>
 <div class="sec" data-n="4"><div class="st"><b>4</b>GitHubにログイン（はじめての1回だけ）</div><a href="../img/shots/step5-mac_4.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_4.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><b>⌘ + スペース</b> →「ターミナル」で開く</li><li>黒い枠の［<b>コピー</b>］→ ターミナルに貼って Enter → 質問は全部 Enter</li><li>ブラウザに8けたのコード →「<b>Authorize</b>」</li></ul></div><div class="cmd"><span>gh auth login --web --git-protocol https</span><button onclick="cp(this)">コピー</button></div><div class="tip">💡 終わったら「ログインできた」と送れば続きをやってくれる</div></div>
 <div class="sec" data-n="5"><div class="st"><b>5</b>トークンを金庫に入れる（自分で1行）</div><a href="../img/shots/step5-mac_5.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/step5-mac_5.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>教えてもらった1行をターミナルに打つ</li><li>「Paste your secret」でトークンを貼る → Enter</li></ul><div class="note">画面に何も出なくてもOK。トークンをClaudeに見せずに金庫に入れられます</div></div><div class="cmd"><span>gh secret set THREADS_TOKEN -R あなたのGitHub名/threads-bot</span><button onclick="cp(this)">コピー</button></div></div>
