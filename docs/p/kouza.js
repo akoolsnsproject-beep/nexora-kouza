@@ -558,3 +558,19 @@ function nxCount(el, to, step) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+/* ⚠️や小さい補足を、左に色の線の帯にする（B案） */
+(function () {
+  function go() {
+    var st = document.createElement('style');
+    st.textContent = '.nt{display:block;margin:8px 0 4px;padding:6px 10px 6px 12px;border-left:4px solid #4a8ad8;background:#0f1622;border-radius:0 8px 8px 0;font-size:14px!important;line-height:1.6;color:#e8eef8!important}.nt.w{border-left-color:#ff5a3a;background:#221210;color:#ffe6e0!important}.nt b{color:#fff!important}';
+    document.head.appendChild(st);
+    [].slice.call(document.querySelectorAll('.ins .d small, .flr')).filter(function (e) {
+      return !(e.classList.contains('flr') && e.querySelector('small'));
+    }).forEach(function (e) {
+      e.classList.add('nt'); if (/⚠/.test(e.textContent)) e.classList.add('w');
+      var p = e.previousSibling; if (p && p.nodeName === 'BR') p.remove();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 0); }); else setTimeout(go, 0);
+})();
