@@ -276,6 +276,12 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
     '.fin .s{margin-top:10px;font-size:13px;color:#ffb066;min-height:1em}';
   document.head.appendChild(css);
 
+  var NXT = (function () {
+    var u = 'index.html', id = '';
+    if (m) { if (n < 8) { u = 'step' + (n + 1) + '-' + os + '.html'; id = 's' + (n + 1); } else { u = 'a1.html'; id = 'a1'; } }
+    else if (ma && n < 5) { u = 'a' + (n + 1) + '.html'; id = 'a' + (n + 1); }
+    return [u, id && NM[id] ? '次は ' + NM[id] + ' へ' : '講座トップへ'];
+  })();
   var saved = [];
   try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
 
@@ -298,9 +304,9 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
     var pb = document.getElementById('pb2'); if (pb) pb.style.width = (d / total * 100) + '%';
     fin.className = 'fin' + (all ? ' on' : '');
     fin.innerHTML = all
-      ? (isRules ? '<div class="t">🎉 ルールを確認できました！</div><button class="b" id="clr">講座にもどる ▶</button><div class="s" id="st"></div>' : '<div class="t">🎉 ぜんぶチェックできました！</div><button class="b" id="clr">' + LBL + ' クリア！ LINEに送る ▶</button><div class="s" id="st"></div>')
+      ? (isRules ? '<div class="t">🎉 ルールを確認できました！</div><button class="b" id="clr">講座にもどる ▶</button><div class="s" id="st"></div>' : '<div class="t">🎉 ぜんぶチェックできました！</div><button class="b" id="clr">' + LBL + ' クリア！ ' + NXT[1] + ' ▶</button><div class="s" id="st"></div>')
       : '<div class="t">ぜんぶチェックすると、ここにボタンが出ます（あと' + (total - d) + 'つ）</div><span class="b">🔒 ' + LBL + ' クリア</span>';
-    if (all) document.getElementById('clr').onclick = isRules ? function () { if (window.liff && ready && liff.isInClient()) liff.closeWindow(); else history.back(); } : send;
+    if (all) document.getElementById('clr').onclick = isRules ? function () { if (window.liff && ready && liff.isInClient()) liff.closeWindow(); else history.back(); } : goNext;
   }
   secs.forEach(function (s, i) {
     var c = document.createElement('div');
@@ -324,6 +330,15 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
   render();
 
   var ready = false;
+  function goNext() {
+    var st = document.getElementById('st'), b = document.getElementById('clr');
+    b.disabled = true; st.textContent = '次へ進みます…';
+    var go = function () { location.href = NXT[0]; };
+    if (MSG && window.liff && ready && liff.isInClient()) {
+      liff.sendMessages([{ type: 'text', text: MSG }]).then(go, go);
+      setTimeout(go, 2500);
+    } else { go(); }
+  }
   function send() {
     var st = document.getElementById('st'), b = document.getElementById('clr');
     b.disabled = true; st.textContent = '送っています…';
