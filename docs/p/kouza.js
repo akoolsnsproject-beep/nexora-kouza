@@ -79,7 +79,7 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
   else if (ma) { n = +ma[1]; os = ''; osName = ''; MSG = '✅ 応用' + n + 'クリア'; KEY = 'nx_a' + n; LBL = '応用' + n; }
   else { n = 0; os = ''; osName = ''; MSG = ''; KEY = 'nx_rules'; LBL = 'ルール'; }
   /* 表示名：STEP5〜8は応用1〜4、応用1〜4は応用5〜8 */
-  var NM = {s1:'STEP1',s2:'STEP2',s3:'STEP3',s4:'STEP4',s5:'応用1',s6:'応用2',s7:'応用3',s8:'応用4',a1:'応用5',a2:'応用3',a3:'応用6',a4:'応用7',a5:'応用8'};
+  var NM = {s1:'STEP1',s2:'STEP2',s3:'STEP3',s4:'STEP4',s5:'応用1',s6:'応用2',s7:'応用3',s8:'応用4',a1:'応用5',a2:'応用3',a3:'応用6',a4:'応用7',a5:'応用8',a6:'応用9'};
   var ID = m ? 's' + n : (ma ? 'a' + n : '');
 
   /* 🔍 応用編：もっと深掘りしたいときは Claude にどんどん聞こう */
@@ -336,7 +336,7 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
   var NXT = (function () {
     var u = 'index.html', id = '';
     if (m) { if (n < 8) { u = 'step' + (n + 1) + '-' + os + '.html'; id = 's' + (n + 1); } else { u = 'a1.html'; id = 'a1'; } }
-    else if (ma && n < 5) { var nn = n + 1 === 2 ? 3 : n + 1; u = 'a' + nn + '.html'; id = 'a' + nn; }
+    else if (ma && n < 6) { var nn = n + 1 === 2 ? 3 : n + 1; u = 'a' + nn + '.html'; id = 'a' + nn; }
     return [u, id && NM[id] ? '次は ' + NM[id] + ' へ' : '講座トップへ'];
   })();
   var saved = [];
