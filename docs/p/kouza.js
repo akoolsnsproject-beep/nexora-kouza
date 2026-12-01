@@ -683,3 +683,89 @@ function nxCount(el, to, step) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 50); }); else setTimeout(go, 50);
 })();
+
+/* ✍️ 自分で作るモード（おまかせ／自分で作る の切りかえ・穴うめ） */
+(function () {
+  var C = {
+    s5: { sec: 3, what: 'Threadsの投稿',
+      flow: ['1行目で止める', '共感', '役立つ中身', '最後に問いかけ'],
+      tips: ['<b>1行目</b>で手を止めさせる（数字・意外なこと）', '1投稿＝<b>1つの話</b>。長くても300文字くらい', '最後に<b>問いかけ</b>（「あなたはどう？」）でコメントが増える', '<b>同じ時間</b>に毎日出すと見てもらいやすい'],
+      warn: ['人の投稿や記事の<b>丸写し</b>はしない', '「必ず稼げる」など<b>言いすぎ</b>は使わない', '宣伝をふくむときは<b>#PR</b>'],
+      f: [['hk', 'つかみ', '1行目。手を止めさせる', '例：AIに家事の段取りを任せたら30分浮いた'], ['nm', '共感', '読む人の「あるある」', '例：毎朝バタバタで自分の時間ゼロ…'], ['bd', '中身', '役立つこと・やったこと', '例：「今日の献立と買い物リスト」と聞くだけ'], ['q', '問いかけ', '最後のひとこと', '例：あなたは何に一番時間を取られてる？']],
+      tpl: '{hk}\n\n{nm}\n\n{bd}\n\n{q}',
+      after: '気に入ったら「この投稿を posts.csv に足して」と Claude Code に送ればOK' },
+    s6: { sec: 4, what: 'Instagramの投稿',
+      flow: ['画像で止める', 'キャプション1行目', '中身', '保存・フォローの声かけ'],
+      tips: ['<b>画像の文字</b>は大きく10文字くらい', 'キャプションの<b>1行目</b>が「続きを読む」の前に出る', '最後に「<b>保存しておいてね</b>」で保存がふえる', 'ハッシュタグは<b>5〜10個</b>、内容に合うものだけ'],
+      warn: ['人の写真・イラストを<b>勝手に使わない</b>', 'キャプションのリンクは押せない →「プロフィールのリンクから」', '宣伝をふくむときは<b>#PR</b>'],
+      f: [['im', '画像の文字', '10文字くらい', '例：家事が30分へる3つのコツ'], ['hk', 'キャプション1行目', '続きを読みたくなる1行', '例：毎日の家事、AIに半分まかせてます'], ['bd', '中身', '箇条書きでもOK', '例：①献立 ②買い物リスト ③段取り'], ['cta', '声かけ', '最後のひとこと', '例：あとで見返せるように保存してね'], ['tg', 'ハッシュタグ', '5〜10個', '例：#時短家事 #AI活用 #ママの時間']],
+      tpl: '【画像の文字】{im}\n\n{hk}\n\n{bd}\n\n{cta}\n\n{tg}',
+      after: '気に入ったら「この投稿を insta-bot の投稿リストに足して」と送ればOK' },
+    s7: { sec: 2, what: '動画の台本',
+      flow: ['最初の3秒', '問題', '答え・やり方', '最後のひとこと'],
+      tips: ['<b>最初の3秒</b>で「何の動画か」を言い切る', '1本＝<b>1つのテーマ</b>、30〜60秒', '字幕は<b>短く区切る</b>（1画面10文字くらい）', '最後に「<b>フォロー</b>」「<b>保存</b>」の声かけ'],
+      warn: ['人の動画・音楽を<b>勝手に使わない</b>（音楽はアプリ内の使える曲を）', '人の顔が映るときは<b>OKをもらう</b>'],
+      f: [['hk', '最初の3秒', '何の動画か言い切る', '例：家事を30分へらすAIの使い方、3つ紹介します'], ['nm', '問題', 'よくある困りごと', '例：毎日の献立、考えるのがしんどくない？'], ['bd', '答え・やり方', '見せる中身', '例：①献立を聞く ②買い物リスト ③段取り表'], ['cta', '最後のひとこと', 'フォローや保存', '例：ほかの時短ワザはプロフィールから']],
+      tpl: '【0〜3秒】{hk}\n【問題】{nm}\n【答え】{bd}\n【しめ】{cta}',
+      after: '台本ができたら「この台本で字幕を入れて」と動画と一緒に送ればOK' },
+    a3: { sec: 3, what: '画像の文字',
+      flow: ['大きいタイトル', 'ひとこと', '見る人の得'],
+      tips: ['タイトルは<b>10文字くらい</b>。遠くからでも読める大きさ', '1枚に<b>言いたいことは1つ</b>', '色は<b>2〜3色まで</b>。毎回同じ色でそろえる'],
+      warn: ['人の写真・イラスト・ロゴを<b>勝手に使わない</b>', 'フォントは<b>商用OK</b>のものを'],
+      f: [['tt', 'タイトル', '10文字くらい', '例：家事が30分へる'], ['sb', 'ひとこと', 'タイトルの下に小さく', '例：AIに聞くだけの3ステップ']],
+      tpl: '{tt},{sb}',
+      after: '1行が画像1枚。できたら「この行を texts.csv に足して作って」と送ればOK' },
+    a6: { sec: 4, what: 'noteの記事',
+      flow: ['タイトル', '最初の3行', '見出し×3', 'まとめ'],
+      tips: ['タイトルに<b>数字</b>か<b>だれ向け</b>かを入れる', '<b>最初の3行</b>で「この記事で分かること」', '見出しは<b>3〜4つ</b>。1つの見出しに1つの話', '最後に<b>まとめ</b>と次の行動'],
+      warn: ['アフィリエイトのリンクを入れたら<b>最初に【PR】</b>', '人の記事の<b>丸写し</b>はしない', '「必ず」「絶対」など<b>言いすぎ</b>は使わない'],
+      f: [['tt', 'タイトル', '数字・だれ向け', '例：ママの家事が30分へる、AIの使い方3つ'], ['ld', '最初の3行', 'この記事で分かること', '例：この記事では、AIに聞くだけで家事が減る方法を紹介します'], ['h1', '見出し1', '', '例：献立をAIに考えてもらう'], ['h2', '見出し2', '', '例：買い物リストを作ってもらう'], ['h3', '見出し3', '', '例：1日の段取りを決めてもらう'], ['mt', 'まとめ', '次にやってほしいこと', '例：まずは今夜の献立を聞いてみてください']],
+      tpl: '{tt}\n{ld}\n\n## {h1}\n\n## {h2}\n\n## {h3}\n\n## まとめ\n{mt}',
+      after: '見出しの中身も Claude に書いてもらえます：「この構成で、見出しの中身を書いて articles に保存して」' }
+  };
+  function go() {
+    var id = (typeof ID !== 'undefined' && ID) || ((location.pathname.match(/\/(step(\d)-|a(\d)\.html)/) || [])[0] || '');
+    var mm = location.pathname.match(/\/step(\d)-/), ma = location.pathname.match(/\/a(\d)\.html/);
+    id = mm ? 's' + mm[1] : (ma ? 'a' + ma[1] : '');
+    var c = C[id]; if (!c || !/\/p\//.test(location.pathname)) return;
+    var sec = document.querySelector('.sec[data-n="' + c.sec + '"]'); if (!sec || sec.querySelector('.tb')) return;
+    var st = sec.querySelector('.st'), om = document.createElement('div'); om.id = 'om';
+    var ck = sec.querySelector(':scope > .ck');
+    while (st.nextSibling && st.nextSibling !== ck) om.appendChild(st.nextSibling);
+    var K = 'nx_self_' + id, V = {}; try { V = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) {}
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); }
+    var jb = document.createElement('div'); jb.id = 'jb'; jb.style.display = 'none';
+    jb.innerHTML = '<div class="pt"><h6>📈 伸びる流れ</h6><div class="flow">' + c.flow.map(function (x) { return '<span>' + x + '</span>'; }).join('<i>›</i>') + '</div><ul>' + c.tips.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="pt"><h6>⚠️ 気をつけること</h6>' + c.warn.map(function (x) { return '<div class="okc"><i>✓</i>' + x + '</div>'; }).join('') + '</div>' +
+      '<div class="pt"><h6>📝 穴うめで作る</h6><div class="tx"><div class="note">上から順に、空いているところに書くだけ。下に' + c.what + 'ができあがります</div></div>' +
+      c.f.map(function (f, i) { return '<label class="fl2"><em>' + (i + 1) + '</em>' + f[1] + (f[2] ? '<small>' + f[2] + '</small>' : '') + '</label><input class="fj" data-k="' + f[0] + '" placeholder="' + esc(f[3]) + '">'; }).join('') +
+      '<div class="pvh">👇 できあがり（自動）</div><div class="copy"><button type="button" class="sjc">コピー</button><span class="sjpv" style="white-space:pre-wrap"></span></div></div>' +
+      '<div class="pt"><h6>🤖 書けたら Claude にチェック（自動で入ります）</h6><div class="copy"><button type="button" class="sjc">コピー</button><span class="sjck" style="white-space:pre-wrap"></span></div><div class="tx"><div class="note">' + c.after + '</div></div></div>';
+    var tb = document.createElement('div'); tb.className = 'tb';
+    tb.innerHTML = '<button type="button" data-m="om" class="on">🤖 おまかせ</button><button type="button" data-m="jb">✍️ 自分で作る</button>';
+    st.after(tb); tb.after(om); om.after(jb);
+    function build() {
+      var t = c.tpl.replace(/\{(\w+)\}/g, function (_, k) { var v = (V[k] || '').trim(); var f = c.f.filter(function (x) { return x[0] === k; })[0]; return v || '□ ' + (f ? f[1] : k); });
+      jb.querySelector('.sjpv').textContent = t;
+      var any = c.f.some(function (f) { return (V[f[0]] || '').trim(); });
+      jb.querySelector('.sjck').textContent = '私が自分で作った' + c.what + 'です。\n・伸びやすい形か（' + c.flow.join('→') + '）\n・ルール違反（丸写し・言いすぎ・#PRがない など）がないか\nを見て、直したほうがいいところと、よくした案を3つください。\n\n' + (any ? t : '□（上の穴うめを書くと、ここに自動で入ります）');
+    }
+    [].forEach.call(jb.querySelectorAll('.fj'), function (i) {
+      i.value = V[i.dataset.k] || '';
+      i.addEventListener('input', function () { V[i.dataset.k] = i.value; try { localStorage.setItem(K, JSON.stringify(V)); } catch (e) {} build(); });
+    });
+    jb.addEventListener('click', function (e) { var b = e.target.closest('.sjc'); if (!b) return; var t = b.parentNode.querySelector('span').textContent; if (window.cp) { cp(b); } else if (navigator.clipboard) navigator.clipboard.writeText(t); });
+    function set(m) { [].forEach.call(tb.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.dataset.m === m); }); om.style.display = m === 'om' ? '' : 'none'; jb.style.display = m === 'jb' ? '' : 'none'; try { localStorage.setItem(K + '_m', m); } catch (e) {} }
+    tb.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.dataset.m); });
+    var m = 'om'; try { m = localStorage.getItem(K + '_m') || 'om'; } catch (e) {} set(m); build();
+    var s = document.createElement('style');
+    s.textContent = '.tb{display:flex;margin:0 0 12px;background:#0b0b0d;border:1px solid #3a2a1a;border-radius:12px;padding:4px;gap:4px}.tb button{flex:1;padding:10px;border-radius:9px;font-weight:900;font-size:14px;color:#aaa;background:none;border:0;font-family:inherit}.tb .on{background:#ff7a12;color:#fff}' +
+      '#jb,#jb *{text-align:left}.pt{background:#15110d;border:1px solid #3a2a1a;border-radius:12px;padding:10px 12px;margin:10px 0}.pt h6{margin:0 0 6px;color:#ffb066;font-size:15px}.pt ul{margin:0;padding-left:18px}.pt li{color:#ddd;font-size:13.5px;line-height:1.65;margin:3px 0}.pt li b,.okc b{color:#ffcf99}' +
+      '.flow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:4px 0 8px}.flow span{background:#22190f;border:1px solid #6b4a26;border-radius:10px;padding:6px 9px;font-size:12.5px;color:#ffe2c2;font-weight:800}.flow i{color:#ff8a24;font-style:normal;font-weight:900}' +
+      '.okc{display:flex;gap:7px;align-items:flex-start;color:#ddd;font-size:13.5px;line-height:1.6;margin:4px 0}.okc i{font-style:normal;color:#3fb950;font-weight:900}.pt .copy{margin:6px 0}' +
+      '.fl2{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;color:#ffcf99;font-weight:900;font-size:14px;margin:10px 0 4px}.fl2 em{font-style:normal;background:#ff7a12;color:#fff;border-radius:6px;padding:0 7px;font-size:12px}.fl2 small{color:#999;font-weight:600;font-size:12px}' +
+      '.fj{width:100%;box-sizing:border-box;background:#0b0b0d;color:#fff;border:1.5px solid #555;border-radius:9px;padding:9px 10px;font-size:15px;font-family:inherit}.fj:focus{outline:none;border-color:#ff8a24}.pvh{margin:12px 0 0;color:#9ee6b0;font-weight:900;font-size:13px}';
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 120); }); else setTimeout(go, 120);
+})();
