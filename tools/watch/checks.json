@@ -125,9 +125,9 @@
     "W_VS4",
     "W_VS5"
    ],
-   "seen": "1.148.0",
+   "seen": "1.149.0",
    "pages": "同意する→インストール先→スタートメニュー→追加タスク→GitHub Copilot CLI→インストール準備完了",
-   "captured": "2026-11-29"
+   "captured": "2026-12-03"
   },
   "git_win": {
    "shots": [
