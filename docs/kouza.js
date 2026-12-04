@@ -639,3 +639,70 @@ function nxCount(el, to, step) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 50); }); else setTimeout(go, 50);
 })();
+
+/* 💻 PC用レイアウト（幅1100px以上だけ）：左に目次、手順の中は説明と写真を横に並べる。携帯は今のまま */
+(function () {
+  try {
+    if (window.__nxPC) return; window.__nxPC = 1;
+    var mq = window.matchMedia && matchMedia('(min-width:1100px)');
+    var st = document.createElement('style');
+    st.textContent = '@media (min-width:1100px){' +
+      '.wrap{max-width:1260px!important;display:grid!important;grid-template-columns:250px minmax(0,1fr);column-gap:40px;padding:0 36px 120px!important;box-sizing:border-box}' +
+      '.wrap>*{grid-column:2;min-width:0}' +
+      '.wrap>.top{grid-column:1/-1}' +
+      '#nxnav{display:block!important;grid-column:1;grid-row:2/span 999;position:sticky;top:70px;align-self:start;max-height:calc(100vh - 150px);overflow:auto;padding:18px 0 0}' +
+      '.hero{max-height:300px;overflow:hidden;border-radius:18px}.hero img{width:100%;height:300px;object-fit:cover}' +
+      '.sec>.insl,.sec>a.insl{max-width:760px}' +
+      '.nxrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:26px;align-items:start}' +
+      '.nxrow>.nxim{display:flex;flex-direction:column;gap:10px}.nxrow>.nxim .insl{margin-top:0}' +
+      '.ins>li>.nxrow{margin-top:2px}' +
+      '}' +
+      '#nxnav{display:none}' +
+      '#nxnav .nxnh{font-size:12.5px;color:#ff8a24;font-weight:800;margin-bottom:2px}' +
+      '#nxnav .nxnt{font-size:19px;font-weight:900;color:#fff;margin-bottom:14px;line-height:1.35}' +
+      '#nxnav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13.5px;color:#bbb;text-decoration:none;margin-bottom:3px;border:1px solid transparent;line-height:1.4}' +
+      '#nxnav a i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#ddd}' +
+      '#nxnav a.dn i{background:#3fb950;color:#000}#nxnav a.on{background:#1d140c;border-color:#ff7a12;color:#fff}#nxnav a.on i{background:#ff7a12;color:#000}' +
+      '#nxnav a:hover{background:#17120d}';
+    document.head.appendChild(st);
+    function go() {
+      var wrap = document.querySelector('.wrap'); if (!wrap) return;
+      var secs = [].slice.call(document.querySelectorAll('.sec[data-n]')); if (secs.length < 2) return;
+      var nav = document.createElement('nav'); nav.id = 'nxnav';
+      var t = document.querySelector('.ht h1, h1');
+      var s = document.querySelector('.ht .s');
+      nav.innerHTML = (s ? '<div class="nxnh"></div>' : '') + (t ? '<div class="nxnt"></div>' : '');
+      if (s) nav.querySelector('.nxnh').textContent = s.textContent;
+      if (t) nav.querySelector('.nxnt').textContent = t.textContent;
+      var links = secs.map(function (sec, i) {
+        if (!sec.id) sec.id = 'nxs' + (i + 1);
+        var a = document.createElement('a'); a.href = '#' + sec.id;
+        var stl = sec.querySelector('.st'), num = (stl && stl.querySelector('b')) ? stl.querySelector('b').textContent : String(i + 1);
+        var txt = stl ? stl.textContent.replace(num, '').trim() : '手順' + (i + 1);
+        a.innerHTML = '<i></i><span></span>'; a.querySelector('i').textContent = num; a.querySelector('span').textContent = txt;
+        a.onclick = function (e) { e.preventDefault(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+        nav.appendChild(a); return a;
+      });
+      var top = wrap.querySelector('.top');
+      if (top && top.nextSibling) wrap.insertBefore(nav, top.nextSibling); else wrap.insertBefore(nav, wrap.firstChild);
+      function paint() { secs.forEach(function (sec, i) { var d = sec.classList.contains('done'); links[i].classList.toggle('dn', d); links[i].querySelector('i').textContent = d ? '✓' : (sec.querySelector('.st b') ? sec.querySelector('.st b').textContent : i + 1); }); }
+      paint();
+      if (window.MutationObserver) secs.forEach(function (sec) { new MutationObserver(paint).observe(sec, { attributes: true, attributeFilter: ['class'] }); });
+      function cur() { var y = 140, c = 0; secs.forEach(function (sec, i) { if (sec.getBoundingClientRect().top < y) c = i; }); links.forEach(function (a, i) { a.classList.toggle('on', i === c); }); }
+      addEventListener('scroll', cur, { passive: true }); cur();
+      // 手順の中：説明（左）と写真（右）に分ける（PCのときだけ）
+      if (mq && mq.matches) {
+        [].forEach.call(document.querySelectorAll('.ins>li'), function (li) {
+          var ims = [].filter.call(li.children, function (c) { return c.classList && c.classList.contains('insl'); });
+          if (!ims.length || li.querySelector('.nxrow')) return;
+          var row = document.createElement('div'); row.className = 'nxrow';
+          var tx = document.createElement('div'); tx.className = 'nxtx';
+          var im = document.createElement('div'); im.className = 'nxim';
+          [].slice.call(li.childNodes).forEach(function (c) { (c.classList && c.classList.contains('insl') ? im : tx).appendChild(c); });
+          row.appendChild(tx); row.appendChild(im); li.appendChild(row);
+        });
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  } catch (e) {}
+})();
