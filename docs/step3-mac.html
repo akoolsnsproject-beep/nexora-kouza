@@ -200,15 +200,15 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 <div class="sec" data-n="5"><div class="st"><b>5</b>エラーが出たら</div><a href="img/shots/F32.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F32.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>赤い文字が出ても大丈夫</li><li>オレンジ枠の［<b>コピー</b>］→ <span class="k">claude.ai</span> に貼る → 続けて<b>赤い文字</b>を全部貼って送信</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>このエラーが出ました。原因を一言で教えて、直したコードを全部ください。
 （ここに赤い文字を全部貼る）</span></div><div class="tip">📸 送った文と、renamedフォルダの中のスクショを撮っておこう</div></div>
 
-<div class="sec" data-n="6"><div class="st"><b>6</b>まず「計画」を見せてもらう</div><a href="img/shots/F33.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F33.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>大きいものは、先に<b>計画</b>を見せてもらう</li><li>ちがっていたら、その場で直してもらう</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>いきなりコードを書かないでください。
+<div class="sec" data-n="6"><div class="st"><b>6</b>まず「計画」を見せてもらう</div><a href="img/shots/F33.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F33.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>大きいものは、先に<b>計画</b>を見せてもらう</li><li>違っていたら、その場で直してもらう</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>いきなりコードを書かないでください。
 まず「何を・どんな順番で作るか」を3〜5行で教えてください。
 私が「OK」と言ってから作ってください。</span></div><div class="tip">計画に分からない言葉があれば「〇〇って何？」と聞いてOK</div></div>
 
-<div class="sec" data-n="7"><div class="st"><b>7</b>いつでも元に戻せるようにする</div><a href="img/shots/F34.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F34.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">rename.py</span> を右クリック →「<b>複製</b>」</li><li>名前を <span class="k">rename_old.py</span> に</li></ul><div class="note">打ちまちがいは <b>⌘ + Z</b> で1つ戻せます</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>直すときは、元のファイルは消さずに、新しい名前（rename_v2.py）で作ってください。</span></div><div class="tip">予備があれば、こわしても大丈夫。何度でもやり直せます</div></div>
+<div class="sec" data-n="7"><div class="st"><b>7</b>いつでも元に戻せるようにする</div><a href="img/shots/F34.jpg" target="_blank" rel="noopener" class="insl"><img src="img/shots/F34.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">rename.py</span> を右クリック →「<b>複製</b>」</li><li>名前を <span class="k">rename_old.py</span> に</li></ul><div class="note">打ち間違いは <b>⌘ + Z</b> で1つ戻せます</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>直すときは、元のファイルは消さずに、新しい名前（rename_v2.py）で作ってください。</span></div><div class="tip">予備があれば、こわしても大丈夫。何度でもやり直せます</div></div>
 
 <div class="goal"><div class="b">🎉 STEP3クリア！</div><div class="g2">できたら、LINEにもどって［✅ STEP3 できた！］を押してね</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>エラーやスクショを <span class="k">claude.ai</span> に貼って「<b>直し方を教えて</b>」</li><li>それでもダメ → 右下の［困った］</li></ul></div>
-<a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
+<div class="help"><h3>🆘 上手くいかないとき</h3><ul class="do"><li>エラーやスクショを <span class="k">claude.ai</span> に貼って「<b>直し方を教えて</b>」</li><li>それでもダメ → 右下の［困った］</li></ul></div>
+<a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEに戻る</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){f(t);d()})}else{f(t);d()}}

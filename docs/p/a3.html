@@ -187,7 +187,7 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 <div class="ht"><div class="s">応用6 ｜ Pro</div><h1>画像を<br>まとめて作る</h1><div class="sub">Claude Codeで投稿画像を量産</div>
 <div class="chips"><span class="chip">⏱ 30分</span></div></div>
 <div class="sec" data-n="1"><div class="st"><b>1</b>画像の「型」を決める</div><a href="../img/shots/a3_1.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_1.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>同じデザインで何枚も作れる「<b>型</b>」を作る</li><li>まず <b>色・雰囲気・文字の量</b> を決める</li></ul></div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに型を作ってもらう</div><a href="../img/shots/a3_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>□の中を書きかえて送る</li></ul><div class="note">フォント選びもClaudeがやってくれる</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>インスタ投稿用の画像を、同じデザインでまとめて作れる make_images.py を作ってください。
+<div class="sec" data-n="2"><div class="st"><b>2</b>Claude Codeに型を作ってもらう</div><a href="../img/shots/a3_2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/a3_2.jpg" alt="" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li>□の中を書き換えて送る</li></ul><div class="note">フォント選びもClaudeがやってくれる</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>インスタ投稿用の画像を、同じデザインでまとめて作れる make_images.py を作ってください。
 ・このフォルダに images-maker フォルダを作る
 ・サイズは 1080×1350
 ・□黒い背景にオレンジの文字□、□シンプルで読みやすい□デザイン
@@ -200,8 +200,8 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 <div class="sec" data-n="6"><div class="st"><b>6</b>Canvaとの使い分け</div><div class="tx"><ul class="do"><li><b>同じ型でたくさん</b> → Claude Code</li><li><b>1枚を凝って</b> → <span class="k">canva.com</span></li></ul></div></div>
 
 <div class="goal"><div class="b">🎉 応用6クリア！</div></div>
-<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面がちがう → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
-<a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
+<div class="help"><h3>🆘 上手くいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面が違う → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
+<a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEに戻る</a>
 </div><div class="toast" id="t">コピーしました</div>
 <script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){f(t);d()})}else{f(t);d()}}
