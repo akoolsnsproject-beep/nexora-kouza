@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><script id="nxfresh">(function(){try{var p=location.pathname,k="nxlm"+p;fetch(p,{method:"HEAD",cache:"no-store"}).then(function(r){var lm=r.headers.get("last-modified");if(!lm)return;var srv=Date.parse(lm),mine=Date.parse(document.lastModified);if(srv-mine>2000&&sessionStorage.getItem(k)!==lm){sessionStorage.setItem(k,lm);var s=location.search.replace(/([?&])r=\d+&?/,"$1").replace(/[?&]$/,"");location.replace(p+(s?s+"&":"?")+"r="+Date.now()+location.hash)}}).catch(function(){})}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>応用3｜参考動画のようにClaudeが編集（Windows・Pro）</title><style>
+<title>応用3｜動画編集（Windows・Pro）</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#0b0b0d;color:#fff;line-height:1.7;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto}
@@ -184,7 +184,7 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 .cm{font-family:Consolas,Menlo,monospace;background:#000;color:#7CFF8A;padding:1px 7px;border-radius:6px;font-size:.92em;white-space:nowrap}.ins .d a,.do a{color:#ffb066!important}</style></head><body><div class="wrap">
 <div class="top"><div class="l"><span>応用3 ｜ Windows</span><span id="pc">0 / 6</span></div><div class="bar"><i id="pb"></i></div></div>
 <div class="hero"><img src="../img/x7.jpg" alt=""></div>
-<div class="ht"><div class="s">応用3 ｜ Windows ｜ Pro</div><h1>参考動画のように<br>Claudeが編集</h1><div class="sub">まねしたい動画を入れるだけ。カット・テロップ・効果音まで一撃で</div><div class="chips"><span class="chip">⏱ 30分</span></div></div>
+<div class="ht"><div class="s">応用3 ｜ Windows ｜ Pro</div><h1>動画編集</h1><div class="sub">まねしたい動画を入れるだけ。カット・テロップ・効果音まで一撃で</div><div class="chips"><span class="chip">⏱ 30分</span></div></div>
 <div class="sec" data-n="1"><div class="st"><b>1</b>仕組みを知る</div><div class="tx"><ul class="do"><li>やることは<b>4つだけ</b>：①アプリ ②フォルダ ③素材 ④頼み文</li><li><b>参考フォルダ</b>に入れた動画を Claude Code が見て、<b>カット割り・テロップ・効果音・カード（文字の板）</b>の入れ方を調べる</li><li>同じ感じで、<b>素材フォルダの自分の動画</b>を編集して、<b>書き出しフォルダ</b>に保存してくれる</li><li>「こんな感じにしたい！」のような<b>ざっくりした注文</b>でも直してくれる</li></ul><a href="../img/shots/av_flow.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/av_flow.jpg" alt="フォルダの形とClaudeがやること" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="note">⚠️ 参考動画は<b>編集のしかたを学ぶだけ</b>。人の動画の映像や音を、そのまま使って投稿しない</div></div><div class="tx"><ul class="do"><li>使うもの：応用1〜5で使っている <b>Claude Code</b>（①アプリ）と、<b>自分で撮った動画</b></li><li>文字起こし・編集の道具（faster-whisper・ffmpeg）は、入っていなければ <b>Claude が入れてくれる</b></li></ul></div></div>
 <div class="sec" data-n="2"><div class="st"><b>2</b>フォルダを作る</div><ol class="ins"><li><div class="t">［コピー］して Claude Code に送る</div><div class="d">ai-kouza の中に、編集用のフォルダを作ってもらう<div class="copy"><button onclick="cp(this)">コピー</button><span>ai-kouza の中に「AI動画編集」というフォルダを作って、その中に「素材」「参考」「音」「書き出し」の4つのフォルダを作ってください。
 作ったら、AI動画編集 のフォルダを開いて見せてください。</span></div></div></li><li><div class="t">フォルダが開いたらOK</div><div class="d"><b>素材・参考・音・書き出し</b>の4つがあればOK<br><small>開かないときは「フォルダの場所を教えて」と送る</small></div></li></ol></div>
