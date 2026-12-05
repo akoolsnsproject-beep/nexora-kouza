@@ -13,5 +13,7 @@ $st = git status --porcelain -- docs/img/shots tools/watch
 if ($st) {
   git add docs/img/shots tools/watch 2>&1 | Out-File $logf -Append -Encoding utf8
   git commit -q -m "auto: Windows installer screenshots (new version)" 2>&1 | Out-File $logf -Append -Encoding utf8
-  git push -q origin HEAD:main 2>&1 | Out-File $logf -Append -Encoding utf8
+  # 2026-12-05 オーナーの決まり：講座に入れる前に確認する。main には入れず、確認用のブランチに置くだけ
+  git push -q -f origin HEAD:refs/heads/watch/win-shots 2>&1 | Out-File $logf -Append -Encoding utf8
+  git reset -q --hard origin/main 2>&1 | Out-File $logf -Append -Encoding utf8
 }
