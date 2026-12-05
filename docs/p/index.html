@@ -25,12 +25,34 @@ h2{font-size:15px;margin:18px 16px 8px}h2 span{font-size:11px;color:#9a9aa3;font
 .mewarn{margin-top:12px;font-size:11.5px;color:#ffb066;line-height:1.6}
 .meok{display:block;width:100%;margin-top:10px;background:linear-gradient(135deg,#ffb04a,#ff5a00);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:900;font-size:15px;font-family:inherit}
 .it .t{flex:1;min-width:0}.it .t .yr{display:block;font-style:normal;font-size:11.5px;color:#ffe08a;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-</style></head><body><script>try{var q=location.search.match(/[?&]plan=(pro|free)/);if(q)localStorage.setItem("nx_plan",q[1]);if(!q)localStorage.setItem("nx_plan","pro");}catch(e){}</script>
-<div class="hero"><img src="../img/s1.jpg" alt=""><div class="ht"><p id="badge">✳ Pro版（Claude Code）</p><h1>Claude自動化講座</h1></div></div>
-<div class="prog"><div class="ring" id="ring"><div id="cnt">0/12</div></div><div><b style="font-size:16px" id="pt"></b><div class="mute" style="font-size:12px;margin-top:4px" id="ps"></div></div></div>
+</style><style id="pccss">.dgo{display:none}
+@media (min-width:1024px){
+body{max-width:1320px;padding:44px 40px 60px}
+.pcw{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:start}
+.pcL{position:sticky;top:28px;background:#141216;border:1px solid #2a2a30;border-radius:28px;overflow:hidden;padding-bottom:24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.pcL .hero{height:330px}.pcL .ht{left:24px;bottom:12px}.pcL .ht h1{font-size:32px}.pcL .ht p{font-size:12.5px;display:inline-block;background:#ff7a12;color:#111;border-radius:99px;padding:3px 10px;margin-bottom:6px}
+.pcL .prog{margin:18px 22px 0;border:0;background:#0f0d10}
+.dgo{display:block;margin:16px 22px 0;text-align:center;font-weight:900;font-size:16px;color:#111;padding:16px;border-radius:14px;background:linear-gradient(90deg,#ff8a24,#ff4d00);box-shadow:0 10px 30px rgba(255,122,18,.35);transition:transform .2s,box-shadow .2s}
+.dgo:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,122,18,.55)}
+.pcR h2{font-size:18px;margin:6px 0 12px}.pcR h2 span{font-size:12px}
+#basic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+#adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pcR .it{margin:0;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.pcR .it:hover{transform:translateY(-5px);border-color:#ff8a24;box-shadow:0 14px 34px rgba(255,122,18,.25)}
+.pcR .it img{transition:transform .4s ease}.pcR .it:hover img{transform:scale(1.06)}
+#basic .it{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0;position:relative;border-radius:18px}
+#basic .it img{width:100%;height:120px;flex:none;border-radius:0}
+#basic .it .t{padding:12px 12px 14px;font-size:14px;line-height:1.45}
+#basic .it .st{position:absolute;top:8px;right:8px;font-size:11px;background:rgba(0,0,0,.6);border-radius:99px;padding:2px 8px}
+#basic .it.now{transform:translateY(-6px)}
+#adv .it{padding:0;overflow:hidden;border-radius:16px;align-items:stretch}#adv .it img{width:96px;height:84px;flex:0 0 96px;border-radius:0}#adv .it .t{display:flex;flex-direction:column;justify-content:center;padding:8px 4px;line-height:1.45}#adv .it .st{display:none}#adv .it .t{font-size:14px}
+.pcR .links{margin:24px 0 0}
+}</style></head><body><script>try{var q=location.search.match(/[?&]plan=(pro|free)/);if(q)localStorage.setItem("nx_plan",q[1]);if(!q)localStorage.setItem("nx_plan","pro");}catch(e){}</script>
+<div class="pcw"><div class="pcL"><div class="hero"><img src="../img/s1.jpg" alt=""><div class="ht"><p id="badge">✳ Pro版（Claude Code）</p><h1>Claude自動化講座</h1></div></div>
+<div class="prog"><div class="ring" id="ring"><div id="cnt">0/12</div></div><div><b style="font-size:16px" id="pt"></b><div class="mute" style="font-size:12px;margin-top:4px" id="ps"></div></div></div><a class="dgo" id="dgo" href="#">▶ 次へ進む</a></div><div class="pcR">
 <h2>基本編<span>STEP0〜4</span></h2><div id="basic"></div>
 <h2>応用編<span>STEP4のあと・好きな順でOK</span></h2><div id="adv"></div>
-<div class="links"><a href="rules.html">📕 初めに読むルール</a><a class="pqk" href="prompts.html">📋 プロンプト集</a><a class="skl" href="skills.html"><span>SKILL</span>便利なスキル集</a></div>
+<div class="links"><a href="rules.html">📕 初めに読むルール</a><a class="pqk" href="prompts.html">📋 プロンプト集</a><a class="skl" href="skills.html"><span>SKILL</span>便利なスキル集</a></div></div></div>
 
 <script>/* NEXORA アニメーション：ふわっと表示・ロボットふわふわ・次のボタンが光る（動きを減らす設定の人は止める） */
 (function () {
@@ -109,7 +131,7 @@ var cls=s===2?"done":(k===nextK?"now nx-glow":(lock?"lock":""));var mark=s===2?'
 return '<a class="it '+cls+'" href="'+href(k)+'"><img src="'+img(k)+'" alt=""><div class="t"><small>'+x[1]+'</small>'+x[2]+'<em class="yr" data-k="'+k+'"></em></div>'+mark+'</a>'}
 document.getElementById("basic").innerHTML=IT.slice(0,5).map(row).join("");
 document.getElementById("adv").innerHTML=IT.slice(5).map(row).join("");
-document.getElementById("badge").textContent+="｜"+(os==="win"?"Windows":"Mac");
+(function(){var g=document.getElementById("dgo");if(!g)return;if(nx){g.href=href(nx[0]);g.textContent="▶ "+nx[1]+(S[nx[0]]===1?" の続きから":" から始める")}else{g.style.display="none"}})();document.getElementById("badge").textContent+="｜"+(os==="win"?"Windows":"Mac");
 
 </script>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script><script>try{liff.init({liffId:"2012700328-ixoZeXYW"}).catch(function(){})}catch(e){}</script><script src="../nxsync.js?v=4"></script>
