@@ -128,15 +128,23 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
         '#skc .tagk{font-size:10.5px;font-weight:900;letter-spacing:.12em;color:#111;background:linear-gradient(135deg,#ffcf7a,#ff7a1a);border-radius:6px;padding:4px 7px;box-shadow:0 0 10px #ff6a0088}' +
         '#skc .sb{display:none;margin-top:10px}#skc.op .sb{display:block}#skc p{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:#ffe6cc}' +
         '#skc .row{display:flex;align-items:center;gap:10px;background:#0d0d0d;border:1px solid #5a4026;border-radius:12px;padding:10px}#skc .row i{font-style:normal;font-size:26px}#skc .row b{display:block;font-size:14.5px;color:#fff}#skc .row small{color:#bbb;font-size:12px}' +
-        '#skc .ex{margin-top:8px;font-size:12.5px;color:#cfe0ff}#skc .go{display:block;margin-top:10px;text-align:center;background:#ff6a00;color:#fff;font-weight:900;border-radius:99px;padding:10px;font-size:14px;text-decoration:none;box-shadow:0 0 12px #ff6a0099}';
+        '#skc .ex{margin-top:8px;font-size:12.5px;color:#cfe0ff}#skc .go{display:block;margin-top:10px;text-align:center;background:#ff6a00;color:#fff;font-weight:900;border-radius:99px;padding:10px;font-size:14px;text-decoration:none;box-shadow:0 0 12px #ff6a0099}#skc .go small{display:block;font-size:11px;font-weight:700;opacity:.85}' +
+        '#skc .tb{display:flex;gap:6px;margin:12px 0 8px}#skc .tb b{flex:1;text-align:center;font-size:12.5px;padding:7px 4px;border-radius:99px;background:#222;color:#bbb;cursor:pointer}#skc .tb b.on{background:#ff8a24;color:#111}' +
+        '#skc .pn{display:none;margin:0;font-size:13px;line-height:1.8;color:#ddd}#skc .pn.on{display:block}#skc ol.pn{padding-left:20px}#skc .pn p{margin:4px 0;font-size:13px}#skc .copy{margin-top:14px}#skc .copy span{white-space:pre-wrap;overflow-wrap:anywhere}' +
+        '#skc .more{display:block;margin-top:10px;text-align:center;font-size:12.5px;color:#9cc3ff}';
       document.head.appendChild(st);
       var d = document.createElement('div'); d.id = 'skc';
       d.innerHTML = '<h3><span class="tagk">SKILL</span>この回のスキル<em>タップで開く ▼</em></h3><div class="sb">' +
         '<p>今回の「' + k[4] + '」は、スキルを入れておくと<b>次から一言</b>ですみます。</p>' +
         '<div class="row"><i>' + k[1] + '</i><div><b>' + k[2] + '</b><small>' + k[3] + '</small></div></div>' +
         '<div class="ex">💬 入れたあとは「' + k[5] + '」と送るだけ</div>' +
-        '<a class="go" href="skills.html#' + k[0] + '">スキル集で入れる →</a></div>';
+        '<a class="go" href="skills/' + k[0] + '.zip" download>⬇ スキルをダウンロード<small>' + k[0] + '.zip（パソコンで押してね）</small></a>' +
+        '<div class="tb"><b class="on" data-p="a">claude.ai に入れる</b><b data-p="c">Claude Code に入れる</b></div>' +
+        '<ol class="pn on" data-p="a"><li>上のボタンでZIPをダウンロード（開かずにそのままでOK）</li><li>claude.ai の左下の名前 → <b>カスタマイズ → スキル</b></li><li><b>＋ → スキルを作成 → スキルをアップロード</b> → ZIPを選ぶ</li><li>スキルが<b>オン</b>になっていればOK</li></ol>' +
+        '<div class="pn" data-p="c"><p>上のボタンでZIPをダウンロードしたら、［コピー］して Claude Code に送るだけ</p><div class="copy"><button onclick="cp(this)">コピー</button><span>ダウンロードフォルダの ' + k[0] + '.zip を開いて、~/.claude/skills/' + k[0] + '/SKILL.md になるように入れてください。入れたら「入りました」と教えて。</span></div><p style="font-size:12px;color:#bbb">claude.ai に入れていれば、Claude Code を開き直すだけで入ることもあります</p></div>' +
+        '<a class="more" href="skills.html#' + k[0] + '">スキルの中身を見る（スキル集）→</a></div>';
       d.querySelector('h3').onclick = function () { var o = d.classList.toggle('op'); this.querySelector('em').textContent = o ? 'タップで閉じる ▲' : 'タップで開く ▼'; };
+      d.querySelectorAll('.tb b').forEach(function (t) { t.onclick = function () { d.querySelectorAll('.tb b,.pn').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-p') === t.getAttribute('data-p')); }); }; });
       g.parentNode.insertBefore(d, g.nextSibling);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put();
