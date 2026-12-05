@@ -141,7 +141,7 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
         '<a class="go" href="skills/' + k[0] + '.zip" download>⬇ スキルをダウンロード<small>' + k[0] + '.zip（パソコンで押してね）</small></a>' +
         '<div class="tb"><b class="on" data-p="a">claude.ai に入れる</b><b data-p="c">Claude Code に入れる</b></div>' +
         '<ol class="pn on" data-p="a"><li>上のボタンでZIPをダウンロード（開かずにそのままでOK）</li><li>claude.ai の左下の名前 → <b>カスタマイズ → スキル</b></li><li><b>＋ → スキルを作成 → スキルをアップロード</b> → ZIPを選ぶ</li><li>スキルが<b>オン</b>になっていればOK</li></ol>' +
-        '<div class="pn" data-p="c"><p>上のボタンでZIPをダウンロードしたら、［コピー］して Claude Code に送るだけ</p><div class="copy"><button onclick="cp(this)">コピー</button><span>ダウンロードフォルダの ' + k[0] + '.zip を開いて、~/.claude/skills/' + k[0] + '/SKILL.md になるように入れてください。入れたら「入りました」と教えて。</span></div><p style="font-size:12px;color:#bbb">claude.ai に入れていれば、Claude Code を開き直すだけで入ることもあります</p></div>' +
+        '<div class="pn" data-p="c"><p>［コピー］して Claude Code に送るだけ（<b>ダウンロードはいりません</b>）</p><div class="copy"><button onclick="cp(this)">コピー</button><span>https://akoolsnsproject-beep.github.io/nexora-kouza/p/skills/' + k[0] + '.zip をダウンロードして、~/.claude/skills/' + k[0] + '/SKILL.md になるように入れてください。入れたら「入りました」と教えて。</span></div><p style="font-size:12px;color:#bbb">「入りました」と出たら、Claude Code を一度閉じて開き直す</p></div>' +
         '<a class="more" href="skills.html#' + k[0] + '">スキルの中身を見る（スキル集）→</a></div>';
       d.querySelector('h3').onclick = function () { var o = d.classList.toggle('op'); this.querySelector('em').textContent = o ? 'タップで閉じる ▲' : 'タップで開く ▼'; };
       d.querySelectorAll('.tb b').forEach(function (t) { t.onclick = function () { d.querySelectorAll('.tb b,.pn').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-p') === t.getAttribute('data-p')); }); }; });
