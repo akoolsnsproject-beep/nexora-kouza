@@ -475,11 +475,12 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
     var tpl = mk.getAttribute('data-tpl'), out = mk.querySelector('.mko');
     var ins = [].slice.call(mk.querySelectorAll('[data-k]'));
     function upd() {
-      var t = tpl;
+      var t = mk.getAttribute('data-tpl') || tpl;
       ins.forEach(function (i) { var v = (i.value || '').trim() || i.getAttribute('placeholder') || ''; t = t.split('{' + i.getAttribute('data-k') + '}').join(v); });
       out.textContent = nxMeWrap(t);
     }
     ins.forEach(function (i) { i.addEventListener('input', upd); i.addEventListener('change', upd); });
+    mk._upd = upd;
     upd();
   }
   function go() { [].forEach.call(document.querySelectorAll('.mk'), run); }
