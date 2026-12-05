@@ -76,6 +76,7 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
   var n, os, osName, MSG, KEY, LBL;
   if (m) { n = +m[1]; os = m[2]; osName = os === 'win' ? 'Windows' : 'Mac'; MSG = '✅ STEP' + n + 'クリア' + (os === 'mac' ? '！' : ''); KEY = 'nx_s' + n + os; LBL = 'STEP' + n; }
   else if (ma) { n = +ma[1]; os = ''; osName = ''; MSG = '✅ 応用' + n + 'クリア'; KEY = 'nx_a' + n; LBL = '応用' + n; }
+  else if (/\/g0\.html/.test(location.pathname)) { n = 0; os = ''; osName = ''; MSG = '✅ STEP0クリア'; KEY = 'nx_g0'; LBL = 'STEP0'; }
   else { n = 0; os = ''; osName = ''; MSG = ''; KEY = 'nx_rules'; LBL = 'ルール'; }
   /* 表示名：STEP5〜8は応用1〜4、応用1〜4は応用5〜8 */
   var NM = {s1:'STEP1',s2:'STEP2',s3:'STEP3',s4:'STEP4',s5:'応用1',s6:'応用2',s7:'応用3',s8:'応用4',a1:'応用5',a2:'応用3',a3:'応用6',a4:'応用7',a5:'応用8',a6:'応用9'};
