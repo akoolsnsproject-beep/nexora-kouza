@@ -1,4 +1,4 @@
-/* NEXORA：パソコンの入り口。枠なしのロボットと、オレンジの光の輪・粒を、ひとつの3Dの中でいっしょに動かす（B＋C案） */
+/* NEXORA：パソコンの入り口（動きはひかえめ。ロボットは正面のまま）。枠なしのロボットと、オレンジの光の輪・粒を、ひとつの3Dの中でいっしょに動かす（B＋C案） */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
 (function () {
   const art = document.querySelector('.nxi .art'); if (!art) return;
@@ -37,12 +37,12 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     }
     /* 光の輪と粒 */
     const ring = (rad, tube, op) => new THREE.Mesh(new THREE.TorusGeometry(rad, tube, 16, 200), new THREE.MeshBasicMaterial({ color: 0xff8a1e, transparent: true, opacity: op }));
-    const R = [ring(2.6, .02, .95), ring(3.1, .013, .6), ring(3.6, .009, .38)];
+    const R = [ring(2.6, .018, .7), ring(3.1, .011, .4), ring(3.6, .008, .22)];
     R[0].rotation.set(1.25, .35, 0); R[1].rotation.set(1.05, -.5, .4); R[2].rotation.set(1.4, .2, -.6); R.forEach(m => g.add(m));
-    const N = 520, pos = new Float32Array(N * 3);
+    const N = 220, pos = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) { const a = Math.random() * Math.PI * 2, d = 1.9 + Math.random() * 2.6, y = (Math.random() - .5) * 3.4; pos[i * 3] = Math.cos(a) * d; pos[i * 3 + 1] = y; pos[i * 3 + 2] = Math.sin(a) * d; }
     const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffb36b, size: .045, transparent: true, opacity: .85, depthWrite: false })); g.add(pts);
+    const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffb36b, size: .035, transparent: true, opacity: .5, depthWrite: false })); g.add(pts);
     /* 輪がロボットの前と後ろを通るように、前半分だけもう一度描く */
     R.forEach(m => { m.renderOrder = 0; }); rob.renderOrder = 1;
     const front = R.map(m => { const f = m.clone(); f.material = m.material.clone(); f.renderOrder = 2; f.material.depthTest = true; return f; });
@@ -56,9 +56,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     const t0 = performance.now();
     function loop() {
       const t = (performance.now() - t0) / 1000;
-      cx += (mx - cx) * .06; cy += (my - cy) * .06; ex += (tx - ex) * .15; ey += (ty - ey) * .15; nr += (near - nr) * .14;
-      g.rotation.y = cx * .45; g.rotation.x = cy * .28; g.position.y = Math.sin(t * 1.4) * .08;
-      front[0].rotation.z = t * .22; front[1].rotation.z = -t * .16; front[2].rotation.z = t * .1; pts.rotation.y = t * .05;
+      cx += (mx - cx) * .04; cy += (my - cy) * .04; ex += (tx - ex) * .15; ey += (ty - ey) * .15; nr += (near - nr) * .14;
+      g.rotation.y = cx * .18; g.rotation.x = cy * .1; g.position.y = Math.sin(t * .9) * .05;
+      /* ロボットはゆがまないよう、いつも正面を向けて、少しだけ横にずらす */
+      rob.rotation.y = -g.rotation.y; rob.rotation.x = -g.rotation.x; rob.position.x = cx * .12; rob.position.y = -cy * .06;
+      front[0].rotation.z = t * .07; front[1].rotation.z = -t * .05; front[2].rotation.z = t * .035; pts.rotation.y = t * .015;
       const key = ex.toFixed(1) + ey.toFixed(1) + nr.toFixed(2); if (key !== last) { face(ex, ey, nr); last = key; }
       r.render(sc, cam); if (!reduce) requestAnimationFrame(loop);
     }
