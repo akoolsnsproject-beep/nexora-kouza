@@ -1,6 +1,6 @@
 /* NEXORA 動く見た目（A：ロボットが主役）
    スクロールすると、上のロボットが回りながら近づき、カードが下から起き上がって出てくる。
-   背景にオレンジの光が広がる。動きを減らす設定の人には何もしない。全ページ共通。 */
+   出てきたカードのふちが一瞬オレンジに光る（後ろの大きな光は見にくいのでやめた）。動きを減らす設定の人には何もしない。全ページ共通。 */
 (function () {
   try {
     if (window.__nxMove) return; window.__nxMove = 1;
@@ -11,6 +11,7 @@
       '.hero:has(>img){perspective:900px}' +
       '.hero>img{transform-origin:50% 60%;will-change:translate,rotate,scale}' +
       '.nxm-glow{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(120% 70% at 50% var(--gy,10%),rgba(255,122,18,var(--ga,0)),transparent 60%)}' +
+      '@keyframes nxmEdge{0%{box-shadow:0 0 0 1px rgba(255,122,18,.9),0 0 22px rgba(255,122,18,.55)}100%{box-shadow:0 0 0 1px rgba(255,122,18,0),0 0 0 rgba(255,122,18,0)}}.nxm-lit{animation:nxmEdge 1.1s ease-out}' +
       '.nxm-c{transform-origin:50% 100%;will-change:transform,opacity;transition:opacity .25s linear!important}';
     document.head.appendChild(st);
 
@@ -49,14 +50,14 @@
         var t = absTop(c) - y, h = c.offsetHeight, big = h > H * 0.5;
         var q = Math.max(0, Math.min(1, (H - t) / (H * 0.45)));
         if (t < H) q = Math.max(q, endq);
-        if (q >= 1) { if (c.style.transform) { c.style.transform = ''; c.style.opacity = ''; } continue; }
+        if (q >= 1) { if (c.style.transform) { c.classList.remove('nxm-lit'); void c.offsetWidth; c.classList.add('nxm-lit'); c.style.transform = ''; c.style.opacity = ''; } continue; }
         c.style.opacity = (0.15 + q * 0.85).toFixed(3);
         c.style.transform = 'perspective(900px) rotateX(' + ((1 - q) * (big ? 18 : 55)).toFixed(1) + 'deg) translateY(' + ((1 - q) * 60).toFixed(0) + 'px) scale(' + (0.9 + q * 0.1).toFixed(3) + ')';
       }
     }
     function kick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
     function go() {
-      glow = document.createElement('div'); glow.className = 'nxm-glow'; document.body.prepend(glow);
+      
       hero = document.querySelector('.hero>img');
       if (hero && hero.closest('.pcL') && window.innerWidth >= 900) hero = null; // パソコンの目次の左（止まっている所）は回さない
       collect(); frame();
