@@ -194,6 +194,7 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 <div class="sec" data-n="2"><div class="st"><b>2</b>分析の仕組みを作ってもらう</div><div class="tx"><ul class="do"><li>下の文の <b>□</b> を自分に合わせて書きかえて［コピー］→ Claude Code に送る</li><li>使っていないSNSは消してOK</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>SNSの数字を分析するページを作りたいです。初心者なので、私が自分でやる操作は、ターミナルに打つ1行をそのまま教えてください。
 ・作る場所：このフォルダの中に sns-analytics フォルダ。GitHub に非公開（private）のリポジトリ sns-analytics を作って上げる
 ・集める数字：使っているSNSだけでOK（私は □Threads・インスタ・note□ を使っています）
+・私の発信：□自分のジャンルや目的□（届けたい人：□届けたい人□）。「伸びた理由」と「来週やること」は、この発信と届けたい人に合わせて、そのまま使える投稿の例を1つずつ付けて提案して
 　- Threads：投稿ごとの表示数・いいね・返信・再投稿、フォロワー数。フォロワーが100人以上なら年代・性別・地域も
 　- インスタ：投稿ごとのリーチ・いいね・コメント・保存・シェア、フォロワー数。100人以上なら年代・性別・地域も
 　- note：ログイン状態を使って、ダッシュボードの「アクセス状況」から記事ごとのビュー・スキを読む
@@ -211,9 +212,10 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 ・.github/workflows で動かす。ボタンで今すぐ動かせる形（workflow_dispatch）も付ける
 ・できたら、ためしに1回動かして、report.html を開いて見せて</span></div></div>
 <div class="sec" data-n="3"><div class="st"><b>3</b>鍵（トークン）を金庫に入れる（ここだけ自分で）</div><ol class="ins"><li><div class="t">Claude Code が出した1行をターミナルに貼る</div><div class="d"><b>gh secret set THREADS_TOKEN …</b> のような1行が出ます。ターミナル（Windows は PowerShell）に貼って Enter →「値を入れて」と出たら、<b>応用1・2でメモしたトークン</b>を貼って Enter。<b>チャットには貼らない</b></div></li><li><div class="t">note は応用9の金庫をそのまま</div><div class="d">応用9で入れた <b>NOTE_STATE</b> と同じものを、sns-analytics にも入れます（Claude Code が1行を教えてくれます）</div></li><li><div class="t">Claude Code に「入れた」と送る</div><div class="d">ためしに1回動かして、分析ページを見せてくれます</div></li></ol><div class="tx"><div class="note">「数字を見る許可がない」と出たら：トークンを作るとき、<b>数字（インサイト）を見る許可</b>にもチェックを入れて作り直します。Threads は <b>threads_manage_insights</b>、インスタは <b>instagram_business_manage_insights</b> です。付け方は応用1・2の「トークンを作る」手順に書いてあります（許可を足してから、トークンを作り直す）。Claude Code に「数字を見る許可つきのトークンの作り方を教えて」と聞けばOK</div></div></div>
-<div class="sec" data-n="4"><div class="st"><b>4</b>毎週自動で更新して、スマホに知らせる</div><div class="tx"><ul class="do"><li>□を書きかえて［コピー］→ Claude Code に送る</li><li>ntfy のトピックは、応用9で作ったものを使ってOK</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>sns-analytics を、毎週□月曜の朝7時□（日本時間）に自動で動かしてください。
+<div class="sec" data-n="4"><div class="st"><b>4</b>毎週自動で更新して、スマホに知らせる</div><div class="tx"><ul class="do"><li>［コピー］→ Claude Code に送る（日時は上の「このSTEPの設定」で自動で入ります）</li><li>Claude Code が <b>gh secret set NTFY_TOPIC …</b> の1行を出したら、ターミナルに貼って Enter →<b>応用9と同じトピック名</b>を入れて Enter。<b>チャットには貼らない</b></li><li>トピック名は、スマホの <b>ntfy アプリ</b>を開くと一覧に出ています。応用9をやっていない人は、Claude Code に「ntfy のトピックの作り方を教えて」と聞けばOK</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>sns-analytics を、毎週□月曜の朝7時□（日本時間）に自動で動かしてください。
 ・数字を集めて data/posts.csv に足し、report.html を作り直して push する
-・終わったら ntfy のトピック「□自分のトピック名□」に、今週のひと言まとめと「来週やること」を送る（数字は少しだけ）
+・終わったら ntfy（スマホの通知）に、今週のひと言まとめと「来週やること」を送る（数字は少しだけ）
+・ntfy のトピック名は、応用9と同じものを GitHub の Secrets の NTFY_TOPIC に入れて使う。トピック名はチャットにもコードにも書かず、私がターミナルで入れる1行だけ教えて
 ・失敗したときも、その理由を ntfy に送る
 ・GitHub の無料枠に収まるか、1回にかかる時間も教えて</span></div><div class="tx"><ul class="do"><li>分析ページを見たいときは、Claude Code にこれを送るだけ</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>sns-analytics の最新の分析ページを開いて見せて</span></div></div>
 <div class="sec" data-n="5"><div class="st"><b>5</b>分析ページの見方</div><a href="../img/shots/an_report.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/an_report.jpg" alt="分析ページの見本" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><b>いちばん上</b>：今週をひと言で。まずここだけ読めばOK</li><li><b>表示数</b>：先週より増えたか。グラフで8週間の流れも</li><li><b>いちばん伸びた投稿</b>：伸びた理由が3つ。次もまねする</li><li><b>見ている人</b>：だれに向けて書けばいいかが分かる</li><li><b>よく見られる時間</b>：投稿する時間をここに合わせる</li><li><b>来週やること</b>：次の手順6で、そのまま投稿に入れる</li></ul><div class="note">見本の数字です。実際は自分のSNSの数字が入ります</div></div></div>
@@ -221,6 +223,7 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 ・Threads：threads-bot の posts.csv の来週分（7本）
 ・インスタ：insta-bot の来週分
 ・note：note-bot の次の記事のテーマ3つ
+・私の発信（□自分のジャンルや目的□）、届けたい人（□届けたい人□）、キャラ（□やさしくて前向き□）に合わせて作る
 ・作り直す前と後を並べて見せて、OKをもらってから書きかえて</span></div><div class="tx"><div class="note">💡 毎週「レポートを見る → 来週の投稿を作り直す」をくり返すと、自分のSNSに合った書き方がどんどん分かってきます</div></div></div>
 <div class="goal"><div class="b">🎉 応用10クリア！</div></div>
 <div class="help"><h3>🆘 上手くいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面が違う → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
@@ -242,7 +245,7 @@ for(var i=0;i<order.length;i++){var c=C[order[i]];if(ok(c)){best=c;break}}
 if(!best){var c=C[order[0]];best=[Math.max(2,Math.min(W-tw-2,c[0])),Math.max(2,Math.min(Hh-th-2,c[1]))]}
 t.style.left=best[0]+'px';t.style.top=best[1]+'px';used.push([best[0],best[1],tw,th])})}
 function fit(){[].forEach.call(document.querySelectorAll('.shot'),function(s){var st=s.firstElementChild;st.style.transform='scale('+(s.clientWidth/380)+')';if(!st.dataset.pl){place(st);st.dataset.pl=1}})}
-window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script src="kouza.js?v=30"></script><style id="insbase">
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script src="kouza.js?v=31"></script><style id="insbase">
 .insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
 .insl{position:relative;margin-top:0}
 .insl img{border-color:#2a2a2a}
