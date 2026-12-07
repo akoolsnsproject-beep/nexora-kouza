@@ -12,11 +12,12 @@ var NXF = {
   a2: [['theme', '動画のテーマ', '🎬', ['朝の時短ルーティン', 'おすすめ商品の紹介', 'やってみた']], ['cap', '字幕の雰囲気', '🔤', ['大きく読みやすく', 'かわいく', 'シンプル']]],
   a3: [['look', '色・雰囲気', '🎨', ['やさしいパステル', '黒×オレンジ', '白でシンプル', 'ポップでカラフル']], ['num', '作る枚数', '🔢', ['5枚', '10枚', '20枚']]],
   a4: [['goal', '目標', '🏁', ['月3万円', '月10万円', 'フォロワー1000人']], ['dept', '最初に作る部署', '🏢', ['SNS部', '動画部', '画像部']]],
-  a5: []
+  a5: [],
+  a9: [['sns', '分析するSNS（いくつでも）', '📱', ['Threads', 'インスタ', 'note'], 1], ['day', 'レポートが届く日時', '⏰', ['月曜の朝7時', '日曜の夜21時', '金曜の夜21時']]]
 };
 var NX_PID = '', nxMeUse = false, nxMeS4 = false;
 var NX_ONLY_OWN = ['s8', 'a1'];
-var NX_PH = { do: ['□朝の時短□', '□今日のテーマ□', '□AIで時短する方法□', '□自分のジャンルや目的□', '□AIの使い方を短い動画で発信して、フォロワーを増やす□'], chara: ['□短く、ていねい□', '□やさしくて前向き□'] };
+var NX_PH = { do: ['□朝の時短□', '□今日のテーマ□', '□AIで時短する方法□', '□自分のジャンルや目的□', '□AIの使い方を短い動画で発信して、フォロワーを増やす□'], chara: ['□短く、ていねい□', '□やさしくて前向き□'], who: ['□届けたい人□'] };
 /* このSTEPで頼み文に使う共通項目だけ出す（STEP4はCLAUDE.mdに書くので全部） */
 function nxCom() {
   if (NX_ONLY_OWN.indexOf(NX_PID) >= 0) return [];
@@ -33,15 +34,31 @@ function nxMePage() { var o = NX_PID ? nxJ('nx_mp_' + NX_PID) : null; return o &
 function nxMeGet() {
   var s = nxMeShared(), p = nxMePage(), r = {};
   nxCom().forEach(function (c) { r[c[0]] = (p[c[0]] != null && p[c[0]] !== '') ? p[c[0]] : (s[c[0]] || ''); });
-  (NXF[NX_PID] || []).forEach(function (f) { r[f[0]] = p[f[0]] || ''; });
+  (NXF[NX_PID] || []).forEach(function (f) { r[f[0]] = p[f[0]] || nxGuess(f[0]) || ''; });
   return r;
+}
+/* 前のページで決めたことから、このページの設定を提案する（まだ何も入れていないときだけ） */
+function nxGuess(k) {
+  if (NX_PID !== 'a9') return '';
+  function pg(id) { var o = nxJ('nx_mp_' + id); return o && o.v ? o.v : {}; }
+  function done(key) { var a = nxJ(key); return a && a.length && a.some(function (x) { return x; }); }
+  if (k === 'sns') {
+    var t = [pg('s4').sns, pg('a1').sns].join('・'), r = [];
+    if (/Threads/i.test(t) || done('nx_s5win') || done('nx_s5mac')) r.push('Threads');
+    if (/Instagram|インスタ/i.test(t) || done('nx_s6win') || done('nx_s6mac')) r.push('インスタ');
+    if (/note/i.test(t) || done('nx_a6')) r.push('note');
+    return r.join('・');
+  }
+  if (k === 'day') { var tm = pg('s5').time || pg('s6').time; return tm ? '月曜の' + tm.replace(/^毎日の?/, '') : ''; }
+  return '';
 }
 function nxMeOn() { var v = nxMeGet(); return Object.keys(v).some(function (k) { return (v[k] || '').trim(); }); }
 function nxMeFill(t) {
   if (!nxMeOn()) return t;
   var v = nxMeGet(), d = v.do || '', c = v.chara || '';
   var R = [['□朝の時短□', d], ['□今日のテーマ□', d], ['□AIで時短する方法□', d], ['□自分のジャンルや目的□', d], ['□短く、ていねい□', c], ['□やさしくて前向き□', c], ['□今日やることの整理□', v.job || ''],
-           ['□AIの使い方を短い動画で発信して、フォロワーを増やす□', d + (v.goal ? '（目標：' + v.goal + '）' : '')]];
+           ['□AIの使い方を短い動画で発信して、フォロワーを増やす□', d + (v.goal ? '（目標：' + v.goal + '）' : '')],
+           ['□届けたい人□', v.who || ''], ['□Threads・インスタ・note□', v.sns || ''], ['□月曜の朝7時□', v.day || '']];
   R.forEach(function (r) { if (r[1]) t = t.split(r[0]).join(r[1]); });
   return t;
 }
@@ -246,7 +263,16 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
         if (g.getAttribute('data-multi')) { var a = inp.value.split('・').filter(Boolean), q = a.indexOf(t); if (q >= 0) a.splice(q, 1); else a.push(t); inp.value = a.join('・'); } else inp.value = t;
         inp.dispatchEvent(new Event('input'));
       });
-      tags(); render();
+      function guessTags() {
+        var p = nxMePage();
+        own.forEach(function (c) {
+          var t = box.querySelector('[data-tag="' + c[0] + '"]'); if (!t) return;
+          var g = !(p[c[0]] || '').trim() && nxGuess(c[0]);
+          t.className = g ? 'pv' : ''; t.textContent = g ? '💡 前のページの設定からの提案' : '';
+        });
+      }
+      box.addEventListener('input', guessTags);
+      tags(); guessTags(); render();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   })();
