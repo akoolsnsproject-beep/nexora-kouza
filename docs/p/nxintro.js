@@ -5,10 +5,10 @@
     var S = 'x', reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var E = 'cubic-bezier(0.23,1,0.32,1)';
     var css =
-      '.nxi{position:relative;height:230vh;background:#0c0b0d}.nxi .pin{position:sticky;top:0;height:100vh;overflow:hidden}' +
-      '.nxi .art{position:absolute;top:50%;right:7vw;width:min(46vw,760px);aspect-ratio:900/760;transform:translateY(-50%);transform-origin:52% 22%;will-change:transform}' +
+      '.nxi{position:relative;height:230vh;background:#0c0b0d}.nxi .pin{position:sticky;top:0;height:100vh;overflow:hidden;container-type:inline-size}' +
+      '.nxi .art{position:absolute;top:50%;right:5%;width:min(46cqw,80vh,720px);aspect-ratio:900/760;transform:translateY(-50%);transform-origin:52% 22%;will-change:transform}' +
       '.nxi .art img{position:absolute;inset:0;width:100%;height:100%;display:block}' +
-      '.nxi .txt{position:absolute;left:7vw;top:50%;transform:translateY(-50%);max-width:40vw;will-change:transform,opacity}' +
+      '.nxi .txt{position:absolute;left:6%;top:50%;transform:translateY(-50%);width:calc(100% - 6% - 5% - 5% - min(46cqw,80vh,720px));will-change:transform,opacity}' +
       '.nxi .k{font-size:13px;letter-spacing:.22em;color:#ff9a3c;font-weight:800}' +
       '.nxi h1{margin:14px 0 18px;line-height:1.08;font-weight:900;color:#f4f1ee;letter-spacing:-.01em}.nxi h1 em{font-style:normal;color:#ff7a12}' +
       '.nxi p{margin:0 0 28px;color:#a9a3a0;font-size:16px;line-height:1.8}' +
@@ -18,7 +18,7 @@
       '@keyframes nxiDrop{0%{transform:translateY(-10px);opacity:0}30%{opacity:1}100%{transform:translateY(38px);opacity:0}}' +
       '@keyframes nxiSpin{to{transform:rotate(360deg)}}@keyframes nxiWheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}' +
       '@keyframes nxiUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}';
-    if (S === 'x') css += '.nxi h1{font-size:60px}.nxi .art{border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}' +
+    if (S === 'x') css += '.nxi h1{font-size:clamp(34px,4.6cqw,64px)}.nxi p{font-size:clamp(13px,1.2cqw,16px)}.nxi .go{font-size:clamp(14px,1.15cqw,16px);padding:clamp(11px,1cqw,15px) clamp(18px,1.8cqw,26px)}.nxi .art{border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}' +
       '.nxi .hint .ln{position:relative;width:1px;height:48px;background:rgba(255,255,255,.18);overflow:hidden}.nxi .hint .ln i{position:absolute;left:-2px;top:0;width:5px;height:12px;border-radius:3px;background:#ff7a12;animation:nxiDrop 1.6s cubic-bezier(.77,0,.175,1) infinite}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var w = function (t, d) { return S === 'z' ? '<span class="w" style="animation-delay:' + d + 'ms">' + t + '</span>' : t; };
@@ -36,7 +36,7 @@
       var r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight, p = Math.max(0, Math.min(1, -r.top / span));
       if (reduce) p = 0;
       var e = 1 - Math.pow(1 - p, 2);
-      var dx = (innerWidth / 2 - (art.offsetLeft + art.offsetWidth * .52)) * e;
+      var dx = (art.parentNode.clientWidth / 2 - (art.offsetLeft + art.offsetWidth * .52)) * e;
       art.style.transform = 'translateY(-50%) translateX(' + dx.toFixed(1) + 'px) scale(' + (1 + e * 1.7).toFixed(3) + ')';
       txt.style.opacity = Math.max(0, 1 - p * 3).toFixed(3); txt.style.transform = 'translateY(calc(-50% - ' + (p * 80).toFixed(0) + 'px))';
       veil.style.opacity = Math.max(0, (p - .55) / .45).toFixed(3);
