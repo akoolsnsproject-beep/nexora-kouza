@@ -5,7 +5,7 @@
 ## このリポジトリ
 - サイトは `docs/`（GitHub Pages：https://akoolsnsproject-beep.github.io/nexora-kouza/）。講座の本体は `docs/p/`。
   - `index.html` 目次 ／ `g0.html` STEP0「Claude Code の使い方」 ／ `step1〜4-win|mac.html` 基本編 ／ `step5〜8-*.html`・`a1〜a8.html` 応用編
-  - 番号の対応：応用1=step5（Threads）・応用2=step6（インスタ）・応用3=step7（動画編集）・応用4=step8（ジャービス）・応用5=a2（楽天）・応用6=a3（画像編集）・応用7=a4（AI社員）・応用8=a5（LINEスタンプ）・応用9=a6（noteの自動投稿）。a7・a8 は転送だけ（もう使わない）。
+  - 番号の対応：応用1=step5（Threads）・応用2=step6（インスタ）・応用3=step7（動画編集）・応用4=step8（ジャービス）・応用5=a1（楽天）・応用6=a3（画像編集）・応用7=a4（AI社員）・応用8=a5（LINEスタンプ）・応用9=a6（noteの自動投稿）・応用10=a9（SNSの数字を分析する）。a2・a7・a8 は使っていない。
   - `skills.html` スキル集（`skills/*.zip` は配るスキル）、`prompts.html` プロンプト集、`rules.html` 初めに読むルール
   - `kouza.js` は全ページ共通。直したら各ページの `kouza.js?v=数字` を1つ上げる
   - Windows 版と Mac 版のページがあるものは **両方そろえて直す**。OS は localStorage の `nx_os` で選ばれる（ページ内に切りかえは置かない）
