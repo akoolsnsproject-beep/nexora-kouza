@@ -191,14 +191,14 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 <div class="ht"><div class="s">応用10 ｜ Pro</div><h1>SNSの数字を<br>分析する</h1><div class="sub">Threads・インスタ・note の数字を毎週まとめて、次の投稿に活かす</div><div class="chips"><span class="chip">⏱ 30分</span></div></div>
 <style>.anf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}.anf span{background:#2a1806;border:1px solid #ff7a12;color:#ffcf99;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800}.anf i{font-style:normal;color:#ff7a12;font-weight:900}</style>
 <div class="sec" data-n="1"><div class="st"><b>1</b>仕組みを知る</div><div class="tx"><div class="anf"><span>📥 数字を集める</span><i>→</i><span>🗂 ためる</span><i>→</i><span>📊 分析ページ</span><i>→</i><span>✍️ 次の投稿へ</span></div><ul class="do"><li>自動投稿した Threads・インスタ・note の数字を、<b>毎週 Claude Code が自動で集めて</b>、分析ページ（週のレポート）にまとめます</li><li>「何が伸びたか」「だれが見ているか」「来週何をするか」まで、<b>言葉で</b>教えてくれます</li><li>分かったことを<b>次の投稿に入れる</b>ので、続けるほど伸びやすくなります</li><li>使うもの：<b>応用1（Threads）・応用2（インスタ）・応用9（note）</b>で作った仕組み。<b>どれか1つだけでもOK</b></li></ul><div class="note">見ている人の年代・性別・地域は、Threads もインスタも<b>フォロワーが100人以上</b>のときだけ取れます。100人未満のときは、コメントの中身から推測します</div></div></div>
-<div class="sec" data-n="2"><div class="st"><b>2</b>分析の仕組みを作ってもらう</div><div class="tx"><ul class="do"><li>［コピー］→ Claude Code に送る</li><li><b>□は書きかえなくてOK</b>。上の「このSTEPの設定」に入れた内容が自動で入ります。空のままなら、Claude Code が応用1〜9で作ったフォルダ（threads-bot など）を読んで、あなたの発信やSNSを見つけてくれます</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>SNSの数字を分析するページを作りたいです。初心者なので、私が自分でやる操作は、ターミナルに打つ1行をそのまま教えてください。
+<div class="sec" data-n="2"><div class="st"><b>2</b>分析の仕組みを作ってもらう</div><div class="tx"><ul class="do"><li>そのまま［コピー］→ Claude Code に送るだけ</li><li>上の「このSTEPの設定」に入れた内容が自動で入ります。空のままでも、Claude Code が応用1〜9で作ったフォルダ（threads-bot など）を読んで、あなたの発信やSNSを見つけてくれます</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>SNSの数字を分析するページを作りたいです。初心者なので、私が自分でやる操作は、ターミナルに打つ1行をそのまま教えてください。
 ・作る場所：このフォルダの中に sns-analytics フォルダ。GitHub に非公開（private）のリポジトリ sns-analytics を作って上げる
-・集める数字：使っているSNSだけでOK（私は □Threads・インスタ・note□ を使っています。□のままなら、このフォルダにある threads-bot・insta-bot・note-bot のうち、あるものを使っていると考えて）
+・集める数字：私が使っているSNSだけ（□Threads・インスタ・note□）
 　- Threads：投稿ごとの表示数・いいね・返信・再投稿、フォロワー数。フォロワーが100人以上なら年代・性別・地域も
 　- インスタ：投稿ごとのリーチ・いいね・コメント・保存・シェア、フォロワー数。100人以上なら年代・性別・地域も
 　- note：ログイン状態を使って、ダッシュボードの「アクセス状況」から記事ごとのビュー・スキを読む
 ・私の発信：□自分のジャンルや目的□（届けたい人：□届けたい人□）。「伸びた理由」と「来週やること」は、この発信と届けたい人に合わせて、そのまま使える投稿の例を1つずつ付けて提案して
-・上の□がそのまま残っているところは、私に聞く前に、このフォルダの中（threads-bot・insta-bot・note-bot・rakuten などのフォルダ、CLAUDE.md、投稿の文）を読んで、私の発信・届けたい人・キャラ・使っているSNS・投稿の時間を読み取って使って。読み取った内容は、作る前に一覧で見せて
+・設定に書いていないところは、私に聞く前に、このフォルダの中（threads-bot・insta-bot・note-bot・rakuten などのフォルダ、CLAUDE.md、投稿の文）を読んで、私の発信・届けたい人・キャラ・使っているSNS・投稿の時間を読み取って使って。読み取った内容は、作る前に一覧で見せて
 ・鍵（トークン）は GitHub の Secrets（THREADS_TOKEN・IG_TOKEN・IG_USER_ID・NOTE_STATE）を使う。コードやチャットには書かない。入れるコマンドだけ教えて
 ・数字は data/posts.csv に1投稿1行でためる（日付・SNS・投稿の文の最初の30文字・投稿した時間・数字）。前の行は消さない
 ・分析して report.html を作る。見た目は「週のレポート」の形：
@@ -224,7 +224,7 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 ・Threads：threads-bot の posts.csv の来週分（7本）
 ・インスタ：insta-bot の来週分
 ・note：note-bot の次の記事のテーマ3つ
-・私の発信（□自分のジャンルや目的□）、届けたい人（□届けたい人□）、キャラ（□やさしくて前向き□）に合わせて作る（□のままのところは、sns-analytics で読み取った内容を使う）
+・私の発信（□自分のジャンルや目的□）、届けたい人（□届けたい人□）、キャラ（□やさしくて前向き□）に合わせて作る（分からないところは、sns-analytics で読み取った内容を使う）
 ・作り直す前と後を並べて見せて、OKをもらってから書きかえて</span></div><div class="tx"><div class="note">💡 毎週「レポートを見る → 来週の投稿を作り直す」をくり返すと、自分のSNSに合った書き方がどんどん分かってきます</div></div></div>
 <div class="goal"><div class="b">🎉 応用10クリア！</div></div>
 <div class="help"><h3>🆘 上手くいかないとき</h3><ul class="do"><li>「<b>エラーが出た。直して</b>」と送る</li><li>画面が違う → スクショを貼って「次どこ？」</li><li>それでもダメ → 右下の［困った］</li></ul><div class="note">トークンやパスワードは写さない</div></div>
@@ -246,7 +246,7 @@ for(var i=0;i<order.length;i++){var c=C[order[i]];if(ok(c)){best=c;break}}
 if(!best){var c=C[order[0]];best=[Math.max(2,Math.min(W-tw-2,c[0])),Math.max(2,Math.min(Hh-th-2,c[1]))]}
 t.style.left=best[0]+'px';t.style.top=best[1]+'px';used.push([best[0],best[1],tw,th])})}
 function fit(){[].forEach.call(document.querySelectorAll('.shot'),function(s){var st=s.firstElementChild;st.style.transform='scale('+(s.clientWidth/380)+')';if(!st.dataset.pl){place(st);st.dataset.pl=1}})}
-window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script src="kouza.js?v=32"></script><style id="insbase">
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script src="kouza.js?v=33"></script><style id="insbase">
 .insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
 .insl{position:relative;margin-top:0}
 .insl img{border-color:#2a2a2a}
