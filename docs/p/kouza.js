@@ -29,7 +29,20 @@ function nxCom() {
   return nxCom.c;
 }
 function nxJ(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-function nxMeShared() { var o = nxJ('nx_me'); return o && o.v ? o.v : {}; }
+function nxMeShared() {
+  var o = nxJ('nx_me'), s = o && o.v ? o.v : {}, best = {};
+  /* 共通の設定が空でも、ほかのページで入れた「やりたいこと・届けたい人・キャラ」があれば、いちばん新しいものを使う */
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var key = localStorage.key(i); if (!/^nx_mp_/.test(key)) continue;
+      var m = nxJ(key); if (!m || !m.v) continue;
+      ['do', 'who', 'chara'].forEach(function (f) { var x = (m.v[f] || '').trim(); if (x && (!best[f] || (m.t || 0) > best[f].t)) best[f] = { v: x, t: m.t || 0 }; });
+    }
+  } catch (e) {}
+  var r = {}; Object.keys(s).forEach(function (f) { r[f] = s[f]; });
+  Object.keys(best).forEach(function (f) { if (!(r[f] || '').trim()) r[f] = best[f].v; });
+  return r;
+}
 function nxMePage() { var o = NX_PID ? nxJ('nx_mp_' + NX_PID) : null; return o && o.v ? o.v : {}; }
 function nxMeGet() {
   var s = nxMeShared(), p = nxMePage(), r = {};
