@@ -201,15 +201,14 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 ・設定に書いていないところは、私に聞く前に、このフォルダの中（threads-bot・insta-bot・note-bot・rakuten などのフォルダ、CLAUDE.md、投稿の文）を読んで、私の発信・届けたい人・キャラ・使っているSNS・投稿の時間を読み取って使って。読み取った内容は、作る前に一覧で見せて
 ・鍵（トークン）は GitHub の Secrets（THREADS_TOKEN・IG_TOKEN・IG_USER_ID・NOTE_STATE）を使う。コードやチャットには書かない。入れるコマンドだけ教えて
 ・数字は data/posts.csv に1投稿1行でためる（日付・SNS・投稿の文の最初の30文字・投稿した時間・数字）。前の行は消さない
-・分析して report.html を作る。見た目は「週のレポート」の形：
-　- いちばん上に、今週をひと言で（例：今週は表示数+18%。伸びたのは「夜9時の体験談」でした）
-　- 表示数（先週との差と8週間の小さいグラフ）
-　- いちばん伸びた投稿と、伸びた理由を3つ
-　- 見ている人（年代・性別・地域。取れないときは、コメントの中身からどんな人が見ているかを推測して「推測」と書く）
-　- よく見られる曜日と時間
-　- 来週やること（3つ。具体的に）
-　- 下に、全部の投稿の数字の表（並べかえできる）
-　- 黒い背景にオレンジ、スマホでも見やすく
+・分析して report.html を作る。見た目は「週のレポート」（タブで切りかえ。黒い背景にオレンジ、スマホでも見やすく）：
+　- いちばん上：今週をひと言で（例：今週は表示数+18%。伸びたのは「夜9時の体験談」でした）と、先週との差（投稿数・表示数・いいね・コメント・フォロワー・反応率）
+　- タブ「推移」：日・週・月で切りかえられるグラフと表。週ごとの行に「よく伸びた投稿・伸びなかった投稿・気づいたこと」
+　- タブ「投稿ごと」：全部の投稿の数字の表（日時・朝/昼/夜・投稿の型・数字・文の最初）。並べかえできる
+　- タブ「傾向」：よく見られる曜日と時間（色の濃さで）、投稿の型ごとの平均（体験談・ノウハウ・問いかけ など）、見ている人（年代・性別・地域。取れないときは、コメントの中身から推測して「推測」と書く）
+　- タブ「提案」：来週やること（3つ。具体的に）。それぞれに根拠と状態（未対応・反映済み・見送り）。反映した提案は、反映する前と後の1週間で表示数・反応率がどう変わったか（効果）も出す
+　- タブ「決まったこと」：反映すると決めたこと（投稿の時間・書き出し・終わり方・長さ など）をまとめて残す
+・提案と状態は data/proposals.json に残す。毎週の分析では、反映済み・見送りにした提案を同じ形で出し直さない
 ・.github/workflows で動かす。ボタンで今すぐ動かせる形（workflow_dispatch）も付ける
 ・できたら、ためしに1回動かして、report.html を開いて見せて</span></div></div>
 <div class="sec" data-n="3"><div class="st"><b>3</b>鍵（トークン）を金庫に入れる（ここだけ自分で）</div><ol class="ins"><li><div class="t">Claude Code が出した1行をターミナルに貼る</div><div class="d"><b>gh secret set THREADS_TOKEN …</b> のような1行が出ます。ターミナル（Windows は PowerShell）に貼って Enter →「値を入れて」と出たら、<b>応用1・2でメモしたトークン</b>を貼って Enter。<b>チャットには貼らない</b></div></li><li><div class="t">note は応用9の金庫をそのまま</div><div class="d">応用9で入れた <b>NOTE_STATE</b> と同じものを、sns-analytics にも入れます（Claude Code が1行を教えてくれます）</div></li><li><div class="t">Claude Code に「入れた」と送る</div><div class="d">ためしに1回動かして、分析ページを見せてくれます</div></li></ol><div class="tx"><div class="note">「数字を見る許可がない」と出たら：トークンを作るとき、<b>数字（インサイト）を見る許可</b>にもチェックを入れて作り直します。Threads は <b>threads_manage_insights</b>、インスタは <b>instagram_business_manage_insights</b> です。付け方は応用1・2の「トークンを作る」手順に書いてあります（許可を足してから、トークンを作り直す）。Claude Code に「数字を見る許可つきのトークンの作り方を教えて」と聞けばOK</div></div></div>
@@ -219,8 +218,9 @@ body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;ba
 ・ntfy のトピック名は、応用9と同じものを GitHub の Secrets の NTFY_TOPIC に入れて使う。トピック名はチャットにもコードにも書かず、私がターミナルで入れる1行だけ教えて
 ・失敗したときも、その理由を ntfy に送る
 ・GitHub の無料枠に収まるか、1回にかかる時間も教えて</span></div><div class="tx"><ul class="do"><li>分析ページを見たいときは、Claude Code にこれを送るだけ</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>sns-analytics の最新の分析ページを開いて見せて</span></div></div>
-<div class="sec" data-n="5"><div class="st"><b>5</b>分析ページの見方</div><a href="../img/shots/an_report.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/an_report.jpg" alt="分析ページの見本" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><b>いちばん上</b>：今週をひと言で。まずここだけ読めばOK</li><li><b>表示数</b>：先週より増えたか。グラフで8週間の流れも</li><li><b>いちばん伸びた投稿</b>：伸びた理由が3つ。次もまねする</li><li><b>見ている人</b>：だれに向けて書けばいいかが分かる</li><li><b>よく見られる時間</b>：投稿する時間をここに合わせる</li><li><b>来週やること</b>：次の手順6で、そのまま投稿に入れる</li></ul><div class="note">見本の数字です。実際は自分のSNSの数字が入ります</div></div></div>
-<div class="sec" data-n="6"><div class="st"><b>6</b>次の投稿に活かす</div><div class="tx"><ul class="do"><li>レポートが出たら、これを［コピー］→ Claude Code に送る</li><li>前と後を見せてくれるので、OKなら書きかえてもらう</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>sns-analytics の report.html の「来週やること」と「伸びた投稿の理由」をもとに、来週の投稿を作り直してください。
+<div class="sec" data-n="5"><div class="st"><b>5</b>分析ページの見方</div><a href="../img/shots/an_report.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/an_report.jpg" alt="分析ページの見本" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><a href="../img/shots/an_report2.jpg" target="_blank" rel="noopener" class="insl"><img src="../img/shots/an_report2.jpg" alt="分析ページの見本（提案）" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><b>いちばん上</b>：今週をひと言でと、先週との差。まずここだけ読めばOK</li><li><b>推移</b>：日・週・月の流れ。週ごとに「気づいたこと」も</li><li><b>投稿ごと</b>：全部の投稿の数字。並べかえて、伸びた投稿を見つける</li><li><b>傾向</b>：よく見られる曜日と時間、伸びやすい投稿の型、見ている人</li><li><b>提案</b>：来週やること。反映したものは「効果」で、本当に良くなったかが分かる</li><li><b>決まったこと</b>：反映すると決めたルール。次の投稿はこれに合わせて作る</li></ul><div class="note">見本の数字です。実際は自分のSNSの数字が入ります</div></div></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>次の投稿に活かす</div><div class="tx"><ul class="do"><li>レポートが出たら、これを［コピー］→ Claude Code に送る</li><li>前と後を見せてくれるので、OKなら書きかえてもらう</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>sns-analytics の report.html の「提案」と「決まったこと」をもとに、来週の投稿を作り直してください。
+・まず、まだ「未対応」の提案を一覧で見せて。私が「反映する」「見送り」を選んだら、data/proposals.json の状態を変えて、「決まったこと」にも足して
 ・Threads：threads-bot の posts.csv の来週分（7本）
 ・インスタ：insta-bot の来週分
 ・note：note-bot の次の記事のテーマ3つ
