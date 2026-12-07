@@ -84,10 +84,8 @@ function nxMeHead(s4) {
 /* 応用10：設定が空のときも□を見せない（Claude Code がフォルダから読み取る） */
 function nxBlank(t) {
   if (NX_PID !== 'a9') return t;
-  var F = '応用1〜9のフォルダから読み取る';
-  [['□Threads・インスタ・note□', 'このフォルダの threads-bot・insta-bot・note-bot を見て判断'], ['□自分のジャンルや目的□', F], ['□届けたい人□', F], ['□やさしくて前向き□', F], ['□月曜の朝7時□', '月曜の朝7時']]
-    .forEach(function (r) { t = t.split(r[0]).join(r[1]); });
-  return t;
+  /* 入れていないところは、かっこごと消す（Claude Code がフォルダから読み取る） */
+  return t.split('□月曜の朝7時□').join('月曜の朝7時').replace(/（[^（）□]*□[^□]*□）/g, '').replace(/□[^□\n]*□/g, '');
 }
 function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
 /* 無料版(f)とPro版(p)の切りかえ：?plan=pro / ?plan=free で記憶。Pro版の人が無料版のページを開いたらPro版へ */
