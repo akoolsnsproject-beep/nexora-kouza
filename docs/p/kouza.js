@@ -79,7 +79,15 @@ function nxMeHead(s4) {
   if (!nxMeOn()) return '';
   var v = nxMeGet(), h = '【このSTEPの設定】\n';
   nxCom().concat(NXF[NX_PID] || []).forEach(function (x) { if ((v[x[0]] || '').trim()) h += x[1] + '：' + v[x[0]].trim() + '\n'; });
-  return h + (s4 ? '（この設定も CLAUDE.md に書いておいてください）\n\n' : '（このあとの□のところや例は、この設定に合わせて考えてください）\n\n');
+  return h + (s4 ? '（この設定も CLAUDE.md に書いておいてください）\n\n' : (NX_PID === 'a9' ? '（このあとの例や提案は、この設定に合わせて考えてください）\n\n' : '（このあとの□のところや例は、この設定に合わせて考えてください）\n\n'));
+}
+/* 応用10：設定が空のときも□を見せない（Claude Code がフォルダから読み取る） */
+function nxBlank(t) {
+  if (NX_PID !== 'a9') return t;
+  var F = '応用1〜9のフォルダから読み取る';
+  [['□Threads・インスタ・note□', 'このフォルダの threads-bot・insta-bot・note-bot を見て判断'], ['□自分のジャンルや目的□', F], ['□届けたい人□', F], ['□やさしくて前向き□', F], ['□月曜の朝7時□', '月曜の朝7時']]
+    .forEach(function (r) { t = t.split(r[0]).join(r[1]); });
+  return t;
 }
 function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
 /* 無料版(f)とPro版(p)の切りかえ：?plan=pro / ?plan=free で記憶。Pro版の人が無料版のページを開いたらPro版へ */
@@ -255,10 +263,11 @@ function nxMeWrap(t) { return nxMeUse ? nxMeHead(nxMeS4) + nxMeFill(t) : t; }
       function render() {
         var on = nxMeOn(), head = nxMeHead(nxMeS4);
         spans.forEach(function (sp) {
-          sp.innerHTML = sp.__o; if (!on) return;
+          sp.innerHTML = sp.__o;
           var w = document.createTreeWalker(sp, NodeFilter.SHOW_TEXT), nd, list = [];
           while ((nd = w.nextNode())) list.push(nd);
-          list.forEach(function (x) { var f = nxMeFill(x.nodeValue); if (f !== x.nodeValue) x.nodeValue = f; });
+          list.forEach(function (x) { var f = nxBlank(on ? nxMeFill(x.nodeValue) : x.nodeValue); if (f !== x.nodeValue) x.nodeValue = f; });
+          if (!on) return;
           var i = document.createElement('i'); i.className = 'mhd'; i.textContent = head; sp.insertBefore(i, sp.firstChild);
         });
         [].forEach.call(document.querySelectorAll('.mk'), function (mk) { var f = mk.querySelector('[data-k]'); if (f) f.dispatchEvent(new Event('input')); });
