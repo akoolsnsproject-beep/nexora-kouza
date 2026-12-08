@@ -14,7 +14,7 @@ if (art) {
 const css = document.createElement('style');
 css.textContent = '.nxi .art{border-radius:0!important;overflow:visible!important;box-shadow:none!important;border:0!important;background:none!important}.nxi .art>img,.nxi .art>svg{display:none!important}' +
   '.nxi .art .room{position:absolute;left:-40%;top:-32%;width:175%;height:165%;pointer-events:none}.nxi .art .room canvas{width:100%!important;height:100%!important;display:block}' +
-  '.nxi .nxst{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;color:#cfc8c3;letter-spacing:.04em}.nxi .nxst i{width:7px;height:7px;border-radius:50%;background:#5de08a;box-shadow:0 0 8px #5de08a}';
+  '.nxi .art.nxsleep{cursor:pointer}.nxi .nxst{flex-wrap:wrap;row-gap:2px}.nxi .nxst small{flex-basis:100%;padding-left:15px;color:#8f8a86;font-size:11.5px;letter-spacing:.02em}.nxi .nxst{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px;color:#cfc8c3;letter-spacing:.04em}.nxi .nxst i{width:7px;height:7px;border-radius:50%;background:#5de08a;box-shadow:0 0 8px #5de08a}';
 document.head.appendChild(css);
 const box = document.createElement('div'); box.className = 'room'; art.appendChild(box);
 const kk = document.querySelector('.nxi .txt .k'); const stEl = document.createElement('div'); stEl.className = 'nxst'; if (kk) kk.parentNode.insertBefore(stEl, kk);
@@ -182,21 +182,29 @@ function apply(k) {
   sun.color.set(s.sun); sun.intensity = s.sunI; sun.position.set(...s.sunPos); sun.target.position.set(.5, 0, .5); sc.add(sun.target);
   winGlass.material.color.set(s.win); beam.material.color.set(s.sun); beam.material.opacity = s.beamA; dust.material.color.set(s.sun); dust.material.opacity = k === 'night' ? .15 : .55;
   lamp.intensity = s.lamp * 9; scrLight.intensity = s.scr * 2.2; fill.intensity = k === 'night' ? .12 : .3;
-  const sleep = k === 'night'; eyes.forEach(e => { e.rotation.z = sleep ? Math.PI : 0; e.scale.y = sleep ? .55 : 1; }); zs.forEach(z => z.visible = sleep);
-  const d = new Date(), hh = d.getHours(), mm = ('0' + d.getMinutes()).slice(-2); stEl.innerHTML = '<i></i>' + (window.ROOM_TIME ? s.label : (hh < 12 ? 'AM ' + hh : 'PM ' + (hh - 12 || 12)) + ':' + mm) + '　' + s.st;
+  art.classList.toggle('nxsleep', k === 'night');
+  const d = new Date(), hh = d.getHours(), mm = ('0' + d.getMinutes()).slice(-2); stBase = '<i></i>' + (window.ROOM_TIME ? s.label : (hh < 12 ? 'AM ' + hh : 'PM ' + (hh - 12 || 12)) + ':' + mm) + '　'; stEl.innerHTML = stBase + s.st + (k === 'night' ? '<small>ロボットを押すと起きます</small>' : '');
 }
+let stBase = '', wake = 0, wakeUntil = 0, woke = false;
+const WAKE = ['わっ、起きた！ 作業はちゃんと終わってるよ。', 'ん…？ 投稿の準備はできてるよ。', 'おはよう…じゃなくて、まだ夜だよ。'];
+art.addEventListener('click', () => { if (TIME !== 'night') return; if (!woke) { woke = true; stEl.innerHTML = stBase + WAKE[(Math.random() * WAKE.length) | 0]; } wakeUntil = now() + 6000; if (reduce || window.ROOM_CLOCK != null) { L(); setTimeout(L, 6100); } });
 apply(TIME); window.setRoomTime = apply;
 function size() { r.setSize(box.clientWidth, box.clientHeight, false); cam.aspect = box.clientWidth / box.clientHeight; cam.updateProjectionMatrix(); } addEventListener('resize', size);
+const now = () => window.ROOM_CLOCK != null ? window.ROOM_CLOCK : performance.now(); const t0 = now();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mx = 0, my = 0, cx = 0, cy = 0; addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-const now = () => window.ROOM_CLOCK != null ? window.ROOM_CLOCK : performance.now(); const t0 = now();
 function L() {
   const t = (now() - t0) / 1000; cx += (mx - cx) * .07; cy += (my - cy) * .07;
   const a = .6 + cx * .14; cam.position.set(Math.sin(a) * 9.4, 3.2 - cy * .6, Math.cos(a) * 9.4); cam.lookAt(.5, 1.38, .3);
-  const br = Math.sin(t * (TIME === 'night' ? 1.8 : 2.6)); torsoRef.scale.y = 1 + br * .015; head.position.y = 1.1 + br * .012;
-  head.rotation.z = TIME === 'night' ? .32 + Math.sin(t * .7) * .03 : .2 + Math.sin(t * .9) * .03; head.rotation.x = TIME === 'night' ? .3 : .12; head.rotation.y = TIME === 'night' ? 0 : -.2 + cx * .9 + Math.sin(t * .5) * .05;
+  const night = TIME === 'night', up = night && now() < wakeUntil;
+  if (woke && night && !up && wake < .05) { woke = false; apply(TIME); }
+  wake += ((up ? 1 : 0) - wake) * (reduce ? 1 : up ? .14 : .04); if (!night) wake = 0;
+  const ow = night ? wake : 1, op = ow > .45; eyes.forEach(e => { e.rotation.z = op ? 0 : Math.PI; e.scale.y = op ? (up && Math.sin(t * 9) > .97 ? .15 : 1) : .55; });
+  const br = Math.sin(t * (TIME === 'night' ? 1.8 : 2.6)); torsoRef.scale.y = 1 + br * .015; head.position.y = 1.1 + br * .012 + wake * (1 - wake) * .22;
+  const zr = night ? .32 + Math.sin(t * .7) * .03 : .2 + Math.sin(t * .9) * .03, xr = night ? .3 : .12, yr = night ? 0 : -.2 + cx * .9 + Math.sin(t * .5) * .05;
+  const ay = -.2 + cx * .9 + Math.sin(t * 1.3) * .06; head.rotation.z = zr + (.12 - zr) * wake; head.rotation.x = xr + (.06 - xr) * wake; head.rotation.y = yr + (ay - yr) * wake;
   ant.material.emissiveIntensity = 1 + Math.sin(t * 3) * .4;
-  zs.forEach((s, i) => { const p = ((t * .28 + i / 3) % 1); s.position.set(.55 + p * .6, 2.55 + p * 1.1, .4); s.material.opacity = Math.sin(p * Math.PI) * .9; });
+  zs.forEach((s, i) => { const p = ((t * .28 + i / 3) % 1); s.visible = night && wake < .9; s.position.set(.55 + p * .6, 2.55 + p * 1.1, .4); s.material.opacity = Math.sin(p * Math.PI) * .9 * (1 - wake); });
   const pa = dust.geometry.attributes.position; for (let i = 0; i < N; i++) { pa.array[i * 3 + 1] += Math.sin(t + i) * .0008; pa.array[i * 3] += .0006; if (pa.array[i * 3] > -.4) pa.array[i * 3] = -4; } pa.needsUpdate = true;
   if (Math.floor(t * 20) !== L.f) { L.f = Math.floor(t * 20); drawUI(t); }
   r.render(sc, cam); if (window.ROOM_CLOCK == null && !reduce) requestAnimationFrame(L);
