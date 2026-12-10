@@ -9,7 +9,7 @@
   - `skills.html` スキル集（`skills/*.zip` は配るスキル）、`prompts.html` プロンプト集、`rules.html` 初めに読むルール
   - `kouza.js` は全ページ共通。直したら各ページの `kouza.js?v=数字` を1つ上げる
   - Windows 版と Mac 版のページがあるものは **両方そろえて直す**。OS は localStorage の `nx_os` で選ばれる（ページ内に切りかえは置かない）
-- `tools/watch/`：毎週の見張り（写真・手順・スキルのリンク）。`tools/win/`：Windows のインストーラー自動撮影
+- `tools/watch/`：毎週の見張り（写真・手順・スキルのリンク・中身のリサーチ・説明の絵の作りなおし案）。`tools/win/`：Windows のインストーラー自動撮影
 
 ## 進め方
 - 変更はブランチ → 確認 → PR → **マージまで Claude がしてよい**。
