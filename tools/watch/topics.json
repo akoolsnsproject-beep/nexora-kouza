@@ -1,0 +1,61 @@
+{
+  "_説明": "毎週の見張りの E（中身のリサーチ）で調べること。ページごとに、講座の中身が頼っている外のもの（アプリ・サービス・決まり）と、先に見る公式の場所。last_checked は最後に調べた日。",
+  "last_checked": "2026-12-10",
+  "topics": [
+    {
+      "pages": ["g0.html", "step1-win.html", "step1-mac.html", "step2-win.html", "step2-mac.html", "step3-win.html", "step3-mac.html", "step4-win.html", "step4-mac.html"],
+      "about": "Claude のアプリと Claude Code（Chat・Cowork・Code の切りかえ、自動モード・許可、計画モード、CLAUDE.md、新しい会話、プロジェクト）",
+      "sources": ["https://docs.claude.com/en/docs/claude-code", "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md", "https://support.claude.com", "https://www.anthropic.com/news"]
+    },
+    {
+      "pages": ["step5-win.html", "step5-mac.html", "a9.html"],
+      "about": "Threads の API（アプリの作り方・テスター・トークンの期限・投稿の決まり・数字の取り方）",
+      "sources": ["https://developers.facebook.com/docs/threads", "https://developers.facebook.com/docs/threads/changelog"]
+    },
+    {
+      "pages": ["step6-win.html", "step6-mac.html", "a9.html"],
+      "about": "インスタの API（プロアカウント・Facebookページとのつなぎ方・トークン・投稿の決まり・インサイト）",
+      "sources": ["https://developers.facebook.com/docs/instagram-platform", "https://developers.facebook.com/docs/instagram-platform/changelog"]
+    },
+    {
+      "pages": ["step5-win.html", "step5-mac.html", "step6-win.html", "step6-mac.html", "a9.html"],
+      "about": "GitHub（gh でのログイン、Secrets＝金庫、Actions の時間で動かす仕組みと無料の範囲）",
+      "sources": ["https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions", "https://cli.github.com/manual/gh_secret_set", "https://github.blog/changelog/"]
+    },
+    {
+      "pages": ["step7-win.html", "step7-mac.html"],
+      "about": "動画編集の道具（faster-whisper・ffmpeg）と、人の動画を参考にするときの注意",
+      "sources": ["https://github.com/SYSTRAN/faster-whisper", "https://ffmpeg.org/download.html"]
+    },
+    {
+      "pages": ["step8-win.html", "step8-mac.html"],
+      "about": "VOICEVOX（ダウンロードの手順・使ってよい範囲・クレジットの書き方）",
+      "sources": ["https://voicevox.hiroshiba.jp/", "https://voicevox.hiroshiba.jp/term/"]
+    },
+    {
+      "pages": ["a1.html"],
+      "about": "楽天アフィリエイト（リンクの作り方・報酬・振込・SNSでの決まり、#PR などステマ規制）",
+      "sources": ["https://affiliate.rakuten.co.jp/guide/", "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/"]
+    },
+    {
+      "pages": ["a3.html"],
+      "about": "画像づくり（Claude Code のスキル・コマンド、Canva）",
+      "sources": ["https://docs.claude.com/en/docs/claude-code/skills", "https://www.canva.com/newsroom/news/"]
+    },
+    {
+      "pages": ["a4.html"],
+      "about": "Claude Code のサブエージェント（AI社員の指示書の置き場所・呼び方）",
+      "sources": ["https://docs.claude.com/en/docs/claude-code/sub-agents"]
+    },
+    {
+      "pages": ["a5.html"],
+      "about": "LINE Creators Market（スタンプのサイズ・個数・申請の手順・審査の決まり・動くスタンプ）",
+      "sources": ["https://creator.line.me/ja/guideline/sticker/", "https://creator.line.me/ja/guideline/animationsticker/", "https://creator.line.me/ja/review_guideline/"]
+    },
+    {
+      "pages": ["a6.html"],
+      "about": "note（公式の自動投稿の仕組みが出たか・規約で自動の操作がどう書かれているか・下書きの場所）",
+      "sources": ["https://note.com/terms", "https://note.com/info"]
+    }
+  ]
+}
