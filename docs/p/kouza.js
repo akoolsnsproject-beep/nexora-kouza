@@ -862,3 +862,63 @@ function nxCount(el, to, step) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   } catch (e) {}
 })();
+
+/* 手順の写真：パソコンでは乗せると拡大鏡、押すとこのページの上で大きく開く（戻るボタンで閉じる） 2026-12-10 */
+(function () {
+  try {
+    var css = '.nxlens{position:absolute;pointer-events:none;border-radius:12px;background-repeat:no-repeat;opacity:0;transition:opacity .18s ease;box-shadow:0 0 0 1px #ff7a12,0 8px 30px rgba(0,0,0,.5);z-index:3}' +
+      '.insl:hover .nxlens{opacity:1}.insl{cursor:zoom-in}' +
+      '.nxlb{position:fixed;inset:0;z-index:9999;background:rgba(6,6,8,.94);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease;overflow:auto;-webkit-overflow-scrolling:touch}' +
+      '.nxlb.on{opacity:1}.nxlb img{max-width:96vw;max-height:88vh;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.6);cursor:zoom-in;transition:transform .25s cubic-bezier(.2,.8,.2,1)}' +
+      '.nxlb.big{display:block}.nxlb.big img{max-width:none;max-height:none;width:200vw;cursor:zoom-out;margin:2vh 0}' +
+      '.nxlb .x{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #ff7a12;background:#141418;color:#fff;font-size:22px;line-height:42px;text-align:center;cursor:pointer;z-index:2}' +
+      '.nxlb .h{position:fixed;left:0;right:0;bottom:12px;text-align:center;color:#cfc6bd;font-size:12px;pointer-events:none}';
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var box = null;
+    function close(fromPop) {
+      if (!box) return; var b = box; box = null; b.classList.remove('on');
+      setTimeout(function () { b.remove(); }, 200); document.documentElement.style.overflow = '';
+      if (!fromPop && history.state && history.state.nxlb) history.back();
+    }
+    function open(src) {
+      if (box) return;
+      box = document.createElement('div'); box.className = 'nxlb';
+      box.innerHTML = '<button class="x" type="button" aria-label="閉じる">×</button><img alt=""><div class="h">写真を押すともっと大きく・×か戻るボタンで閉じる</div>';
+      box.querySelector('img').src = src; document.body.appendChild(box);
+      document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(function () { box && box.classList.add('on'); });
+      try { history.pushState({ nxlb: 1 }, ''); } catch (e) {}
+      box.addEventListener('click', function (e) {
+        if (e.target.tagName === 'IMG') { box.classList.toggle('big'); return; }
+        close(false);
+      });
+    }
+    window.addEventListener('popstate', function () { close(true); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(false); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.insl');
+      if (!a || e.metaKey || e.ctrlKey) return;
+      e.preventDefault(); e.stopPropagation(); open(a.getAttribute('href') || a.querySelector('img').src);
+    }, true);
+    if (fine) {
+      document.addEventListener('mousemove', function (e) {
+        var a = e.target.closest && e.target.closest('a.insl'); if (!a) return;
+        var im = a.querySelector('img'); if (!im) return;
+        var r = im.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { var l0 = a.querySelector('.nxlens'); if (l0) l0.style.opacity = 0; return; }
+        var l = a.querySelector('.nxlens');
+        if (!l) { l = document.createElement('i'); l.className = 'nxlens'; a.appendChild(l); }
+        var ar = a.getBoundingClientRect(), Z = 2.2;
+        l.style.left = (r.left - ar.left) + 'px'; l.style.top = (r.top - ar.top) + 'px'; l.style.width = r.width + 'px'; l.style.height = r.height + 'px';
+        l.style.backgroundImage = 'url("' + (a.getAttribute('href') || im.src) + '")';
+        l.style.backgroundSize = (r.width * Z) + 'px ' + (r.height * Z) + 'px';
+        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        l.style.backgroundPosition = (px * 100) + '% ' + (py * 100) + '%'; l.style.opacity = 1;
+      });
+      document.addEventListener('mouseout', function (e) {
+        var a = e.target.closest && e.target.closest('a.insl'); if (!a || a.contains(e.relatedTarget)) return;
+        var l = a.querySelector('.nxlens'); if (l) l.style.opacity = 0;
+      });
+    }
+  } catch (e) {}
+})();
