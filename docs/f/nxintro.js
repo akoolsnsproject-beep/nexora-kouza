@@ -31,7 +31,7 @@
       : '<span class="ms"><i></i></span><span>マウスのホイールを下へ。講座の中へ入れます</span><span class="bar"><i id="nxibar"></i></span>';
     var sec = document.createElement('section'); sec.className = 'nxi'; sec.setAttribute('aria-label', '講座の入り口');
     sec.innerHTML = '<div class="pin">' + (S === 'y' ? '<div class="bw" aria-hidden="true">NEXORA</div>' : '') +
-      '<div class="txt"><div class="k">' + w('NEXORA ・ 無料版', 0) + '</div><h1>' + w('Claude', 80) + '<br>' + w('<em>自動化</em>講座', 160) + '</h1><p>' + w('Claudeのチャットで、SNS・動画・AIアシスタントを<br>自動にする12のレッスン', 260) + '</p>' + w('<a class="go" href="#" id="nxigo">▶ STEP1 から始める</a>', 340) + '</div>' +
+      '<div class="txt"><div class="k">' + w('NEXORA ・ 無料版', 0) + '</div><h1>' + w('Claude', 80) + '<br>' + w('<em>自動化</em>講座', 160) + '</h1><p>' + w('Claudeのチャットで、SNS・動画・AIアシスタントを<br>自動にする15のレッスン', 260) + '</p>' + w('<a class="go" href="#" id="nxigo">▶ STEP1 から始める</a>', 340) + '</div>' +
       '<div class="art"><img src="../img/s1.jpg" alt="" data-eyes="xMidYMid meet"></div><div class="hint">' + hint + '</div><div class="veil"></div></div>';
     var pcw = document.querySelector('.pcw'); pcw.parentNode.insertBefore(sec, pcw);
     document.getElementById('nxigo').addEventListener('click', function (e) { var d = document.getElementById('dgo'); if (d && d.href && !/#$/.test(d.getAttribute('href'))) { e.preventDefault(); location.href = d.href; } else { e.preventDefault(); pcw.scrollIntoView({ behavior: 'smooth' }); } });
