@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>STEP5｜楽天アフィリエイトを自動化する（Windows）</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#0b0b0d;color:#fff;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:#0b0b0dee;backdrop-filter:blur(6px);padding:10px 18px 8px;border-bottom:1px solid #222}
+.top .l{font-size:12px;color:#ff9a3d;font-weight:800;display:flex;justify-content:space-between}
+.bar{height:6px;background:#2a2a2e;border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a1f,#ff5a00);box-shadow:0 0 10px #ff6a00;transition:width .2s}
+.hero{position:relative;background:#000}
+.hero img{width:100%;display:block;aspect-ratio:900/560;object-fit:cover;object-position:center 30%}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,#0b0b0d)}
+.ht{padding:0 20px 8px;margin-top:-56px;position:relative;z-index:1}
+.ht .s{color:#ff9a3d;font-weight:900;font-size:14px}
+.ht h1{font-size:26px;line-height:1.35;font-weight:900;margin:4px 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;background:#1b1b1f;border:1px solid #3a3a3a;border-radius:20px;padding:4px 12px;color:#ddd}
+.sec{padding:26px 20px 6px}
+.st{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;margin-bottom:12px}
+.st b{background:#ff6a00;border-radius:9px;min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 12px #ff6a0088}
+.tx{font-size:15.5px;color:#e4e4e4;margin-top:12px}
+.tx .k{color:#ffad5c;font-weight:800}
+.tip{margin-top:10px;font-size:13.5px;background:#1a1410;border-left:4px solid #ff7a1a;border-radius:6px;padding:8px 12px;color:#ffd9b3}
+/* illustrations */
+.shot{position:relative;width:100%;aspect-ratio:380/210;border-radius:12px;overflow:hidden;border:1px solid #3a3a3a;background:#1e1e1e}
+.stage{position:absolute;left:0;top:0;width:380px;height:210px;transform-origin:0 0;font-family:"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;background:#1e1e1e;color:#eee}
+.ring{position:absolute;border:3px solid #ff7a1a;border-radius:9px;box-shadow:0 0 14px #ff6a00,inset 0 0 8px #ff6a0055}
+.tag{position:absolute;background:#ff6a00;color:#fff;font-weight:900;font-size:12.5px;padding:3px 9px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 8px #0008}
+.desk{background:linear-gradient(160deg,#1c4a8a,#0a1a36)}
+.menu{position:absolute;background:#2b2b2b;border:1px solid #555;border-radius:8px;padding:5px 0;font-size:12.5px;color:#eee;box-shadow:0 6px 18px #0009}
+.menu div{padding:0 14px;height:26px;line-height:26px;white-space:nowrap}
+.menu .on{background:#3d3d3d}
+.folder{position:absolute;text-align:center;font-size:12px;color:#fff}
+.folder .ic{width:46px;height:36px;background:#f3c043;border-radius:3px 6px 4px 4px;margin:0 auto 4px;position:relative}
+.folder .ic:before{content:"";position:absolute;left:0;top:-6px;width:20px;height:8px;background:#f3c043;border-radius:3px 3px 0 0}
+.vs .tb{height:24px;background:#2d2d2d;display:flex;font-size:12px;color:#ccc;align-items:center;padding-left:6px;gap:12px}
+.vs .ab{position:absolute;left:0;top:24px;bottom:0;width:40px;background:#252526}
+.vs .ex{position:absolute;left:40px;top:24px;bottom:0;width:130px;background:#1f1f22;font-size:11.5px;color:#ccc;padding:6px 8px}
+.dlg{position:absolute;background:#252526;border:1px solid #555;border-radius:8px;padding:12px 14px;font-size:12px;color:#ddd;box-shadow:0 8px 24px #000a}
+.dlg .bt{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:4px;background:#0e639c;color:#fff;font-weight:700}
+.cl{background:#f5f3ee;color:#222}
+.cl .box{position:absolute;left:16px;right:16px;bottom:18px;background:#fff;border:1px solid #ddd;border-radius:14px;padding:12px 50px 12px 14px;font-size:12px;line-height:1.5;color:#333;box-shadow:0 2px 8px #0001}
+.cl .send{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:8px;background:#c96442;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.code{position:absolute;background:#1a1a1a;border-radius:8px;font-family:Consolas,monospace;font-size:11.5px;color:#9cdcfe;padding:26px 12px 10px;line-height:1.5}
+.code .cp{position:absolute;right:8px;top:5px;font-family:sans-serif;font-size:11px;color:#ddd;background:#333;border-radius:5px;padding:1px 8px}
+.term{background:#0c0c0c;font-family:Consolas,monospace;font-size:13px;color:#ccc;padding:30px 14px}
+.term .p{color:#7CFF8A}
+.copy{position:relative;margin-top:14px;background:#141417;border:1.5px solid #ff7a1a;border-radius:12px;padding:14px 14px 14px;font-size:14.5px;color:#eee;line-height:1.65}
+.copy button{position:absolute;right:10px;top:-15px;background:#ff6a00;color:#fff;border:0;border-radius:10px;font-weight:900;font-size:13.5px;padding:6px 14px;box-shadow:0 0 12px #ff6a0099;font-family:inherit}
+.cmd{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:#0c0c0c;border:1px solid #333;border-radius:10px;padding:10px 12px;font-family:Consolas,monospace;font-size:16px;color:#7CFF8A}
+.cmd button{background:#333;color:#fff;border:0;border-radius:8px;font-size:12.5px;padding:5px 10px;font-family:"Noto Sans JP",sans-serif}
+.goal{margin:28px 20px 0;border-radius:16px;padding:18px;background:radial-gradient(circle at 85% 0,#ff6a0055,transparent 60%),#16161a;border:1px solid #ff7a1a66;text-align:center}
+.goal .b{font-size:20px;font-weight:900}
+.help{margin:18px 20px 0;background:#16161a;border:1px solid #333;border-radius:14px;padding:16px;font-size:14.5px;color:#ddd}
+.help h3{font-size:16px;margin-bottom:6px}
+.back{display:block;margin:22px 20px 40px;background:#06c755;color:#fff;text-align:center;border-radius:14px;padding:15px 0;font-weight:900;font-size:16.5px;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#ff6a00;color:#fff;font-weight:900;padding:8px 18px;border-radius:20px;opacity:0;transition:.2s;z-index:9}
+.toast.on{opacity:1}
+
+.ht .sub{color:#bbb;font-size:14px;margin:-4px 0 12px}
+.warn{margin-top:10px;font-size:14px;background:#2a1408;border:1px solid #ff6a00;border-radius:8px;padding:8px 12px;color:#ffcf9e;font-weight:700}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.four div{background:#16161a;border:1px solid #ff7a1a66;border-radius:10px;padding:8px 10px;font-size:13px;color:#bbb}
+.four b{display:block;color:#ffad5c;font-size:15px}
+.g2{font-size:14px;color:#ccc;margin-top:4px}
+.copy span{white-space:pre-wrap}
+.desk.mac{background:linear-gradient(160deg,#6b3fa0,#1d1640)}
+.vs{background:#1e1e1e}
+.cl{background:#f5f3ee;color:#222}
+.term{background:#0c0c0c;font-family:Consolas,Menlo,monospace;font-size:12.5px;color:#ccc;padding:30px 14px}
+.tt{position:absolute;left:0;right:0;top:0;height:22px;background:#2d2d2d;font-family:sans-serif;font-size:11px;color:#ccc;padding:3px 10px}
+.fvw{background:#202020}.fvw.mac{background:#ececec;color:#222}
+.fv-top{height:30px;background:#2b2b2b;font-size:12px;color:#ddd;padding:7px 12px}
+.fvw.mac .fv-top{background:#d8d8d8;color:#333}
+.fv{display:flex;gap:4px;padding:14px 14px}
+.fi{width:84px;text-align:center;font-size:12px}
+.fic{font-size:44px;line-height:64px}
+.br{background:#fff;color:#222}
+.url{height:26px;background:#e9e9ec;color:#555;font-size:11.5px;padding:5px 12px;border-bottom:1px solid #ccc}
+.bp{padding:12px 18px;height:184px}
+.bp.dk{background:#0d1117;color:#e6edf3}
+.bh{font-size:19px;font-weight:800;margin-bottom:6px}
+.bbtn{position:absolute;left:26px;top:140px;height:36px;line-height:36px;padding:0 18px;border-radius:8px;background:#ffd23f;color:#222;font-weight:800;font-size:14px;white-space:nowrap}
+.bp.dk ~ .bbtn,.bp.dk .bbtn{background:#2da44e;color:#fff}
+.fld{margin-top:6px;font-size:11.5px;color:#666}
+.fld div{margin-top:3px;border:1px solid #ccc;border-radius:6px;padding:5px 9px;font-size:13px;color:#222;background:#fff}
+.fld.dk{color:#aaa}.fld.dk div{background:#0d1117;border-color:#30363d;color:#e6edf3}
+.sbtn{margin-top:12px;display:inline-block;padding:7px 14px;border-radius:7px;background:#1877f2;color:#fff;font-weight:700;font-size:13px}
+.sbtn.gh{background:#238636}
+.uc{border:1px solid #ccc;border-radius:8px;padding:7px 10px;font-size:13px;margin-top:6px}
+.uc.on{border-color:#1877f2;background:#eef4ff;font-weight:700}
+.chips2{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chips2 span{background:#e7f0ff;color:#1356b8;border-radius:12px;font-size:11.5px;padding:2px 9px}
+.wbg{background:linear-gradient(160deg,#1c4a8a,#0a1a36)}
+.wbg.mac{background:linear-gradient(160deg,#6b3fa0,#1d1640)}
+.wbg.dark{background:#141418}
+.win-dlg{position:absolute;left:14px;top:12px;width:352px;height:186px;background:#f3f3f3;color:#222;border-radius:6px;padding:10px 14px;box-shadow:0 8px 24px #0008}
+.wt{font-size:11.5px;color:#555;border-bottom:1px solid #ddd;padding-bottom:4px}
+.opt{border:1px solid #ccc;background:#fff;border-radius:4px;padding:6px 10px;width:160px;font-size:13px;color:#0a58ca}
+.mac-dlg{position:absolute;left:14px;top:14px;width:250px;height:182px;background:#f2f2f2;border-radius:10px;box-shadow:0 8px 24px #0008}
+.mac-dlg .wt{padding:6px 10px}
+.mb{display:inline-block;border:1px solid #bbb;background:#fff;color:#222;border-radius:6px;font-size:12px;padding:3px 12px}
+.mb.pri{background:#0a63d6;border-color:#0a63d6;color:#fff}
+.vsico{width:64px;height:64px;border-radius:14px;background:#0a73c4;color:#fff;font-weight:900;font-size:22px;line-height:64px;margin:0 auto 4px}
+.phbg{background:linear-gradient(160deg,#1a1a1f,#0b0b0d)}
+.ph{position:absolute;left:60px;top:6px;width:214px;height:240px;background:#000;border:3px solid #444;border-radius:22px;padding:14px 10px;color:#fff}
+.pt{font-size:11px;color:#aaa;text-align:center}
+.ph2{font-size:14px;font-weight:800;margin:6px 0 8px}
+.pr{display:flex;justify-content:space-between;font-size:12px;height:30px;line-height:30px;border-bottom:1px solid #222}
+.pr span{color:#666}
+.ghside{width:136px;background:#0d1117;border-right:1px solid #30363d;padding:8px 6px;font-size:11.5px;color:#aaa;line-height:2}
+.ghside .on{color:#fff;font-weight:700}.ghside .on2{color:#fff;background:#1f2937;border-radius:5px}
+.ghb{border:1px solid #30363d;border-radius:6px;padding:2px 10px;font-size:12px;background:#21262d}
+.np{position:absolute;left:14px;top:10px;width:352px;height:190px;background:#fff;color:#222;border-radius:6px;box-shadow:0 8px 24px #0008;overflow:hidden}
+.npt{background:#eee;font-size:11.5px;padding:4px 10px;color:#444}
+.npm{font-size:11.5px;padding:3px 10px;border-bottom:1px solid #ddd;color:#333}
+.npb{padding:8px 12px;font-size:12px;line-height:1.55}
+.sm{position:absolute;left:60px;top:12px;width:262px;height:186px;background:#202020ee;border-radius:10px;padding:12px;box-shadow:0 8px 24px #0008}
+.sms{background:#2d2d2d;border-radius:16px;padding:5px 12px;font-size:13px}
+.smr{display:flex;gap:10px;align-items:center;margin-top:12px;background:#333;border-radius:8px;padding:8px;font-size:13px}
+.ubub{position:absolute;right:14px;top:36px;max-width:260px;background:#e8e3d8;border-radius:12px;padding:6px 10px;font-size:12px}
+.abub{position:absolute;left:14px;top:108px;width:350px;font-size:12px;line-height:1.55;color:#333}
+.vid{position:absolute;left:30px;top:12px;width:110px;height:186px;background:linear-gradient(160deg,#334,#112);border-radius:10px;overflow:hidden}
+.vsub{position:absolute;left:4px;right:4px;bottom:44px;text-align:center;font-weight:900;font-size:12px;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.vbar{position:absolute;left:8px;right:8px;bottom:14px;height:4px;background:#555;border-radius:2px}
+.vbar i{display:block;width:40%;height:100%;background:#ff7a1a}
+.jv{position:absolute;left:0;right:0;top:26px;bottom:0;background:#02040a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.jc{width:76px;height:76px;border-radius:50%;border:4px solid #39b6ff;box-shadow:0 0 22px #39b6ff,inset 0 0 18px #39b6ff}
+.jt{color:#9fdcff;font-size:12px;margin-top:12px}
+.perm{position:absolute;right:10px;top:32px;width:220px;background:#fff;color:#222;border-radius:8px;padding:8px 10px;font-size:11px;box-shadow:0 6px 18px #000a}
+.cmdl{margin-top:16px;display:flex;justify-content:space-between;background:#f6f6f6;border:1px solid #ddd;border-radius:6px;padding:7px 9px;font-family:Menlo,monospace;font-size:10.5px}
+
+.hx{display:inline-block}
+.th{width:64px;height:52px;border-radius:6px;margin:6px auto 4px}
+.fvw.mac .fi{color:#222}
+.appf{width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,#5ac8fa,#007aff);color:#fff;font-size:30px;font-weight:900;line-height:60px;margin:0 auto 4px}
+.bbtn{position:static;display:inline-block}
+.bbtn.g{background:#2da44e;color:#fff}
+.sbtn.rw{background:#21262d;border:1px solid #444;color:#fff}
+.cl .box{padding-right:50px}
+.cl .box .send{right:8px;bottom:8px}
+.ex .hx{padding:0 2px}
+.folder{color:#fff}
+.dlg .bt{display:inline-block}
+.ghside .hx{display:block}
+.fv .hx{display:flex}
+.fi.hx{display:block}
+
+.sms.hx{display:block}.smr.hx{display:flex}
+.abub{top:80px}
+.ubub{top:30px}
+.jv{justify-content:flex-start;align-items:flex-start;padding:30px 0 0 24px}
+.perm{width:170px;top:40px}
+
+.sm{top:40px;height:160px}
+.perm{top:120px}
+.chips2 span{margin-bottom:3px}
+.insl{display:block;position:relative;margin-top:10px;text-decoration:none}.insl img{display:block;width:100%;border-radius:12px;border:1px solid #333}.insl .zm{display:block;text-align:right;color:#9a9a9a;font-size:11.5px;font-weight:700;margin-top:4px}
+/* ===== 見やすさ改善 v2 ===== */
+.hero img{aspect-ratio:900/380}
+.ht{margin-top:-44px}
+.ht h1{font-size:24px;line-height:1.3;margin:2px 0 6px}
+.ht .sub{font-size:13px;color:#a8a8a8}
+.chip{font-size:12px!important;padding:3px 10px!important}
+.sec{margin:14px 14px 0;padding:16px 14px 14px;background:#141417;border:1px solid #26262b;border-radius:18px}
+.st{font-size:17px;margin-bottom:10px}
+.st b{min-width:28px;height:28px;font-size:14px}
+.insl{position:relative;margin-top:0}
+.insl img{border-color:#2a2a2a}
+.insl .zm{position:absolute!important;right:6px!important;top:6px!important;bottom:auto!important;margin:0!important;padding:0!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#000a!important;font-size:0!important;color:transparent!important;display:grid!important;place-items:center;overflow:hidden}.insl .zm:before{content:"🔍";font-size:13px!important;color:#fff!important}.insl{display:block!important;width:100%}
+.tx{margin-top:12px}
+.do{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.do li{font-size:15px;color:#eee;padding-left:20px;position:relative;line-height:1.55}
+.do li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:2px;background:#ff8a24}
+.do b{color:#ffad5c}
+.note{margin-top:8px;font-size:12.5px;color:#9a9a9a;line-height:1.5}
+.tip{font-size:13px;padding:7px 11px}
+.copy{margin-top:12px;font-size:14px;line-height:1.6}
+.cmd{font-size:15px}
+.ck{margin:12px 0 0!important;padding:8px!important;border:1.5px solid #ff8a2455!important;font-size:13.5px!important;border-radius:99px!important;background:transparent!important}.ck i{width:18px!important;height:18px!important;border-width:2px!important;border-radius:5px!important;line-height:14px!important}.ck.on{background:#ff7a12!important;border-color:#ff7a12!important}
+.goal{margin:20px 14px 0}.help{margin:14px 14px 0;font-size:13.5px}
+.cm{font-family:Consolas,Menlo,monospace;background:#000;color:#7CFF8A;padding:1px 7px;border-radius:6px;font-size:.92em;white-space:nowrap}.ins .d a,.do a{color:#ffb066!important}</style><style id="nxfigcss">.nxfig{position:relative;margin:12px 0 14px;border-radius:16px;overflow:hidden;border:1px solid #3a2c1d;box-shadow:0 10px 30px rgba(0,0,0,.4)}.nxfig img{display:block;width:100%;height:auto}.nxfig b{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:rgba(12,10,9,.82);border:1.5px solid #ff7a12;color:#fff;font-weight:900;font-size:clamp(9px,2.6vw,14px);line-height:1.2;padding:3px 8px;border-radius:99px;box-shadow:0 0 10px rgba(255,122,18,.35)}.nxfig{container-type:inline-size}.nxfig .pic{position:relative}.nxfig b.p{background:none;border:0;box-shadow:none;padding:0;font-size:clamp(9px,3.2cqw,17px)}.nxfig b.q{background:none;border:0;box-shadow:none;padding:0;font-size:clamp(11px,4cqw,22px)}.nxfig b.s{background:none;border:0;box-shadow:none;padding:0;text-align:center;line-height:1.15;font-size:clamp(10px,3.3cqw,18px);text-shadow:0 1px 3px #000,0 0 8px #000}.nxfig b.s:after{content:"";display:block;height:2px;margin:3px auto 0;width:60%;border-radius:2px;background:#ff7a12;box-shadow:0 0 6px #ff7a12}.nxfig b.e{background:none;border:0;box-shadow:none;padding:0;font-size:clamp(9px,2.8cqw,16px)}.nxfig b.r{background:none;border:0;box-shadow:none;padding:0;color:#fff;font-size:clamp(11px,3.3cqw,17px);text-shadow:0 1px 3px #000,0 0 8px #000;letter-spacing:.02em}.nxfig b.r:after{content:"";display:block;height:2px;margin:2px auto 0;width:70%;border-radius:2px;background:#ff7a12;box-shadow:0 0 6px #ff7a12}.nxfig b.i{background:none;border:0;box-shadow:none;padding:0;width:clamp(10px,3.2cqw,18px);height:clamp(10px,3.2cqw,18px);display:block}.nxfig b.i svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 3px rgba(255,140,40,.7))}.nxfig b.n{background:none;border:0;box-shadow:none;padding:0;font-family:Inter,Arial,sans-serif;font-weight:900;color:#fff;font-size:clamp(12px,4.6cqw,26px);text-shadow:0 0 6px #ff7a12,0 0 14px rgba(255,122,18,.8)}.nxfig b.l{background:none;border:0;box-shadow:none;padding:0;color:#fff;font-size:clamp(9px,2.7cqw,16px);text-shadow:0 1px 3px #000}.nxfig b.t{background:#2a1708;border:0;box-shadow:0 1px 4px rgba(0,0,0,.35);padding:.15em .5em;border-radius:.35em;color:#fff;font-size:clamp(8px,2.7cqw,15px);transform:translate(-50%,-50%) rotate(-3deg)}.nxfig figcaption{padding:10px 12px 12px;background:#15110d;border-top:1px solid #3a2c1d}.nxfig figcaption p{margin:6px 0 0;color:#cfc6bd;font-size:13px;line-height:1.6;text-align:center}.nxfig figcaption p.big{margin:0;color:#fff;font-weight:900;font-size:14px;word-break:auto-phrase}.nxfig .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:-2px 3% 0}.nxfig .row4 span{text-align:center;color:#ffb066;font-weight:900;font-size:clamp(11px,3cqw,15px);line-height:1.3;white-space:nowrap}</style><style id="advfig">.nxfig b.lb{background:none;border:0;box-shadow:none;padding:0;font-size:clamp(9px,2.9cqw,15px)}.nxfig b.lb2{background:none;border:0;box-shadow:none;padding:0;font-size:clamp(9px,2.5cqw,14px)}@media(min-width:900px){.nxfigw .nxfig{max-width:640px;margin-left:auto;margin-right:auto}}.nxfig b.dk{background:none;border:0;box-shadow:none;padding:0;color:#2a1406;font-size:clamp(7px,2cqw,12px)}</style></head><body><div class="wrap">
+<div class="top"><div class="l"><span>STEP5 ｜ Windows</span><span id="pc">0 / 7</span></div><div class="bar"><i id="pb"></i></div></div>
+<div class="hero"><img src="../img/hd/a5.jpg" style="object-position:72% 50%" alt=""></div>
+<div class="ht"><div class="s">STEP 5 ｜ Windows</div><h1>楽天アフィリエイトを自動化する</h1><div class="sub">商品さがしは自動、市場は見るだけ、投稿は自分で OK してから</div>
+<div class="chips"><span class="chip">⏱ 40分</span><span class="chip">🎯 今日の下書きが届いたらOK</span><span class="chip">📋 7ステップ</span></div></div>
+<style>.anf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}.anf span{background:#2a1806;border:1px solid #ff7a12;color:#ffcf99;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800}.anf i{font-style:normal;color:#ff7a12;font-weight:900}.rk3{display:grid;gap:8px;margin:10px 0}.rk3 div{border:1px solid #2d2d33;border-radius:12px;padding:10px 12px;background:#141417}.rk3 b{display:block;font-size:14px}.rk3 small{display:block;color:#bbb;font-size:12.5px;line-height:1.6}.rk3 .ok{border-color:#2e6b45}.rk3 .ok b{color:#7dffa6}.rk3 .see{border-color:#6b5a26}.rk3 .see b{color:#ffd36b}.rk3 .me{border-color:#6b4a26}.rk3 .me b{color:#ffb066}
+.ra{margin:10px 0}.rs{display:flex;gap:10px;align-items:flex-start;background:#15110d;border:1px solid #3a2a1a;border-radius:12px;padding:10px;margin-top:8px}.rs em{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid #ff7a12;color:#ff8a3d;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}.rs b{color:#fff;font-size:15px}.rs p{margin:2px 0 0;color:#bbb;font-size:13px;line-height:1.55}.rah{margin:12px 0 0;color:#ffb066;font-weight:900;font-size:14px}
+.rkx{margin:10px 0;background:#120f0c;border:1px solid #3a2a1a;border-radius:12px;padding:8px 10px}.rkx summary{color:#ffb066;font-weight:900;font-size:14px;cursor:pointer}.rkx .rs em{border-color:#6b4a26}.rkxn{color:#9ee6b0;font-size:13px;margin:8px 0 2px}
+.rkw{margin:12px 0 4px;background:#15110d;border:2px solid #ff8a24;border-radius:14px;padding:12px}.rkh{color:#ffb066;font-weight:900;font-size:15px;margin-bottom:4px}.rkh span{font-size:12px;color:#ffcf9e;margin-left:6px}.rkw label{display:block;font-size:12.5px;color:#ddd;font-weight:800;margin:8px 0 3px}.rkw input{width:100%;box-sizing:border-box;background:#0b0b0d;color:#fff;border:1.5px solid #555;border-radius:9px;padding:9px 10px;font-size:15px;font-family:inherit}.rkw input:focus{outline:none;border-color:#ff8a24}#rkadd{margin-top:10px;width:100%;background:#ff7a12;color:#fff;border:0;border-radius:10px;padding:11px;font-size:15px;font-weight:900;font-family:inherit}.rke{color:#ff8080;font-size:12px;margin-top:6px}.rkl{margin:10px 0 0;padding:0;list-style:none}.rkl li{background:#0b0b0d;border:1px solid #3a2a1a;border-radius:10px;padding:8px 96px 8px 10px;margin-top:6px;position:relative;font-size:13px;line-height:1.5;color:#ddd;word-break:break-all}.rkl li b{color:#fff}.rkl li small{color:#999;display:block}.rkl li .rkb{position:absolute;right:6px;top:6px;display:flex;gap:4px}.rkl li button{background:#2a1414;color:#ff9a9a;border:1px solid #5a2a2a;border-radius:8px;font-size:12px;padding:2px 7px;font-family:inherit}.rkl li .rkb button[data-e]{background:#14222a;color:#9ad0ff;border-color:#2a4a5a}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.chs button{border:1.5px solid #555;background:#0b0b0d;color:#ccc;border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:800;font-family:inherit}.chs button.on{background:#ff7a12;border-color:#ff7a12;color:#fff}
+#rkp{white-space:pre-wrap}</style>
+<div class="sec" data-n="1"><div class="st"><b>1</b>仕組みを知る</div><figure class="nxfig"><div class="pic"><img loading="lazy" alt="商品をさがして下書きを作り、選んで投稿し、報酬へ" src="../img/ex/e10.jpg"><b class="lb2" style="left:12.1%;top:69.1%">商品さがし</b><b class="lb2" style="left:31.2%;top:69.1%">下書き</b><b class="lb2" style="left:50.1%;top:69.1%">OKして選ぶ</b><b class="lb2" style="left:69.2%;top:69.1%">投稿</b><b class="lb2" style="left:88.2%;top:69.1%">報酬</b></div></figure><div class="tx"><div class="anf"><span>🔎 商品さがし</span><i>→</i><span>📊 市場を見る</span><i>→</i><span>✍️ 下書き</span><i>→</i><span>✅ OK して投稿</span></div>
+<div class="rk3"><div class="ok"><b>🔎 商品さがし：自動</b><small>あなたが入れた商品とジャンルをもとに、売れている・レビューが多い商品を毎朝 Claude Code がえらんでおきます</small></div>
+<div class="see"><b>📊 市場リサーチ：見るだけ</b><small>売れ筋の変化・値段の帯・セールの予定を1枚のページで見せます。ここから自動で何かを決めたり、投稿したりはしません</small></div>
+<div class="ok"><b>✍️ 投稿文：下書きまで自動</b><small>えらんだ商品ごとに、投稿する場所に合わせて3パターン。最初に「#PR」が入ります</small></div>
+<div class="me"><b>✅ 投稿：あなたが OK してから</b><small>番号でえらんだ文だけが出ます。OK していない文は出ません</small></div></div></div></div>
+<div class="sec" data-n="2"><div class="st"><b>2</b>楽天アフィリエイトに登録する</div><a href="../img/shots/rk_1.jpg" target="_blank" rel="noopener" class="insl" style="margin:8px 0"><img src="../img/shots/rk_1.jpg" alt="楽天IDでログイン" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="tx"><ul class="do"><li><span class="k">affiliate.rakuten.co.jp</span> に楽天IDでログイン</li><li>利用登録する（無料）</li></ul><div class="note">ここは自分でやります</div></div>
+<div class="rah">⚙️ 登録のあとにやる設定（楽天の画面で自分で）</div><div class="ra"><div class="rs"><em>1</em><div><b>サイト情報の登録</b><p>紹介に使うSNS（ThreadsやInstagram）のプロフィールURLを登録</p></div></div><div class="rs"><em>2</em><div><b>報酬の受け取り</b><p>楽天キャッシュで1円から。受け取り方・本人確認が必要かを画面で確認</p></div></div><div class="rs"><em>3</em><div><b>報酬が出る条件</b><p>リンクを押して24時間以内にカートへ → 89日以内に購入で報酬</p></div></div><div class="rs"><em>4</em><div><b>広告の表示</b><p>投稿には必ず「#PR」（頼む文に入っています）</p></div></div><div class="rs"><em>5</em><div><b>商品さがし用のIDを作る</b><p><span class="k">webservice.rakuten.co.jp</span> でアプリを登録（無料）→ <b>アプリID</b>が出ます。チャットには貼らず、手順4で Claude Code が出す1行をターミナルに貼って入れます</p></div></div></div>
+<div class="tx"><div class="note">画面の名前は変わることがあります。迷ったらスクショを Claude に見せて「どこを押す？」</div></div></div>
+<div class="sec" data-n="3"><div class="st"><b>3</b>紹介したい商品とジャンルを入れる</div><div class="tx"><ul class="do"><li>ここに入れた内容が、<b>手順4の頼む文に自動で入ります</b>。人によって紹介したい物はちがうので、自分のものを入れてください</li></ul></div>
+<div class="rkw"><div class="rkh">📱 投稿する場所（いくつでも）</div><div class="chs" id="rksns"><button type="button">Threads</button><button type="button">Instagram</button><button type="button">X</button><button type="button">ブログ</button><button type="button">note</button></div>
+<label>さがしたい商品のジャンル</label><input id="rkg" placeholder="例：時短家電・子ども用品・コスメ・食品・本"></div>
+<div class="ra"><div class="rs"><em>1</em><div><b>楽天でリンクを作る</b><p>楽天アフィリエイトの検索に商品名 →「<b>商品リンク作成</b>」→ リンクタイプは<b>「リンクのみ」か「短縮URL」</b>→ コピー</p></div></div></div><a href="../img/shots/rk_2.jpg" target="_blank" rel="noopener" class="insl" style="margin:8px 0"><img src="../img/shots/rk_2.jpg" alt="商品を検索して商品リンク作成" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><a href="../img/shots/rk_3.jpg" target="_blank" rel="noopener" class="insl" style="margin:8px 0"><img src="../img/shots/rk_3.jpg" alt="SNSはリンクのみか短縮URL" loading="lazy"><span class="zm">🔍 タップで大きく</span></a>
+<details class="rkx"><summary>📌 リンク作成画面の他の機能（ブログに貼るとき用）</summary><div class="rs"><em>・</em><div><b>画像とテキスト</b><p>ブログなら、商品画像つきのリンクにできる</p></div></div><a href="../img/shots/rk_4.jpg" target="_blank" rel="noopener" class="insl" style="margin:8px 0"><img src="../img/shots/rk_4.jpg" alt="画像とテキスト" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="rs"><em>・</em><div><b>サイズ・計測ID</b><p><b>計測ID</b>を付けると「どの投稿から売れたか」を分けて見られる</p></div></div><a href="../img/shots/rk_5.jpg" target="_blank" rel="noopener" class="insl" style="margin:8px 0"><img src="../img/shots/rk_5.jpg" alt="サイズと計測ID" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><div class="rs"><em>・</em><div><b>カスタマイズ</b><p>コメント・色・枠・「楽天で購入」ボタンを変えられる。できたら「ソースをコピーする」でブログへ</p></div></div><a href="../img/shots/rk_6.jpg" target="_blank" rel="noopener" class="insl" style="margin:8px 0"><img src="../img/shots/rk_6.jpg" alt="カスタマイズ" loading="lazy"><span class="zm">🔍 タップで大きく</span></a><p class="rkxn">SNSに投稿するときは「リンクのみ」か「短縮URL」だけでOK</p></details>
+<div class="ra"><div class="rs"><em>2</em><div><b>下の欄に貼って「＋ 追加」</b><p>商品名・リンク・おすすめ（ひとこと）を入れて押す。3〜10個くらいがおすすめ。「直す」「消す」もできます</p></div></div></div>
+<div class="rkw"><div class="rkh">🛒 紹介する商品リスト <span id="rkn">0個</span></div><label>商品名</label><input id="rk1" placeholder="例：時短できる電気圧力鍋"><label>リンク（楽天で作ったURL）</label><input id="rk2" placeholder="https://hb.afl.rakuten.co.jp/…" inputmode="url"><label>おすすめポイント（ひとこと）</label><input id="rk3" placeholder="例：材料を入れてボタンを押すだけ。夕方が楽になった"><button type="button" id="rkadd">＋ 追加</button><div class="rke" id="rke"></div><ol class="rkl" id="rkl"></ol></div></div>
+<div class="sec" data-n="4"><div class="st"><b>4</b>リサーチの仕組みを作ってもらう</div><div class="tx"><ul class="do"><li>STEP1で作った <span class="k">ai-kouza</span> で Claude Code を開く</li><li>［コピー］→ 送るだけ。手順3で入れた<b>商品・ジャンル・投稿する場所が自動で入っています</b></li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span id="rkp"></span></div></div>
+<div class="sec" data-n="5"><div class="st"><b>5</b>市場リサーチを見る（見るだけ）</div><div class="tx"><ul class="do"><li><b>売れ筋の変化</b>：先週から上がった・下がった商品</li><li><b>値段の帯</b>：よく売れている値段のはんい</li><li><b>よく出てくる言葉</b>：レビューや商品名に多い言葉（投稿文のヒントに）</li><li><b>セールの予定</b>：お買い物マラソン・5と0のつく日など。投稿はこの前がおすすめ</li></ul><div class="note">市場リサーチは「判断の材料」です。何を紹介するかは、最後はあなたが決めます</div></div><div class="copy"><button onclick="cp(this)">コピー</button><span>rakuten-auto の market.html を開いて見せて。気になる所は、わかりやすく説明して（自動で何かを決めたり、変えたりはしないで）</span></div></div>
+<div class="sec" data-n="6"><div class="st"><b>6</b>下書きを確かめて投稿する</div><div class="tx"><ul class="do"><li>［コピー］→ 送ると、今日の下書きが番号つきで出ます</li><li>出したい番号を「1と4をOK」のように送る → その文だけ出ます</li><li>新しく見つかった商品でいいものがあれば「3番の商品をリストに足して」でもOK</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>rakuten-auto の今日の下書きを、番号つきで一覧にして見せて。
+・それぞれに、商品名・値段・えらんだ理由・リンク先を付けて
+・私が「OK」と言った番号だけ使う。自動で投稿する仕組みがあればそこに入れる。なければ、そのままコピーして貼れる形で見せる
+・OK していない下書きは出さない。出す前に「#PR」が入っているか、言い過ぎがないかをもう一度確かめて</span></div></div>
+<div class="sec" data-n="7"><div class="st"><b>7</b>毎朝自動で動かす</div><div class="tx"><ul class="do"><li>［コピー］→ 送る（時間を変えたいときは「朝7時」だけ書きかえる）</li><li>毎朝、商品さがし・市場リサーチ・下書きまで自動で進み、スマホに「今日の候補」が届きます。投稿は手順6で OK したものだけ</li></ul></div><div class="copy"><button onclick="cp(this)">コピー</button><span>rakuten-auto を、毎日 朝7時（日本時間）に自動で動かしてください（GitHub Actions）。
+・商品さがしと市場リサーチを新しくして、投稿文の下書きを作るところまで
+・投稿はしない
+・終わったら ntfy（スマホの通知）に「今日の候補○件」と、市場のひと言を送る。トピック名は GitHub の Secrets の NTFY_TOPIC から読む（私がターミナルで入れる1行だけ教えて）
+・失敗したときも、その理由を ntfy に送る
+・GitHub の無料枠に収まるか、1回にかかる時間も教えて</span></div><div class="tip">💡 毎朝通知が来たら、手順6の文を送って OK するだけ。1日5分で続けられます</div></div>
+
+<div class="goal"><div class="b">🎉 STEP5クリア！</div></div>
+<div class="help"><h3>🆘 うまくいかないとき</h3><ul class="do"><li>エラーやスクショを <span class="k">claude.ai</span> に貼って「<b>直し方を教えて</b>」</li><li>それでもダメ → 右下の［困った］</li></ul></div>
+<a class="back" href="#" onclick="history.length>1?history.back():window.close();return false">LINEにもどる</a>
+</div><div class="toast" id="t">コピーしました</div>
+<script>function cp(b){var t=b.parentNode.querySelector('span').innerText;var d=function(){var e=document.getElementById('t');e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1200)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){f(t);d()})}else{f(t);d()}}
+function f(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+var secs=[].slice.call(document.querySelectorAll('.sec'));
+function upd(){var n=0;secs.forEach(function(s){if(s.getBoundingClientRect().top<window.innerHeight*0.55)n=+s.dataset.n});
+document.getElementById('pb').style.width=(n/7*100)+'%';document.getElementById('pc').textContent=n+' / 7'}
+function place(st){[].forEach.call(st.querySelectorAll('.auto'),function(e){e.remove()});var W=380,Hh=210,used=[];
+[].forEach.call(st.querySelectorAll('.hx'),function(el){var x=0,y=0,e=el;while(e&&e!==st){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}var w=el.offsetWidth,h=el.offsetHeight,p=4;var R={x:x-p,y:y-p,w:w+2*p,h:h+2*p};
+var r=document.createElement('div');r.className='ring auto';r.style.cssText='left:'+R.x+'px;top:'+R.y+'px;width:'+R.w+'px;height:'+R.h+'px';st.appendChild(r);
+var t=document.createElement('div');t.className='tag auto';t.textContent=el.dataset.t;st.appendChild(t);var tw=t.offsetWidth,th=t.offsetHeight,g=6;
+var cy=Math.max(2,Math.min(Hh-th-2,R.y+R.h/2-th/2)),cx=Math.max(2,Math.min(W-tw-2,R.x+R.w/2-tw/2));var C={r:[R.x+R.w+g,cy],l:[R.x-g-tw,cy],b:[cx,R.y+R.h+g],t:[cx,R.y-g-th]};var order=[el.dataset.p||'r','r','b','t','l'];var best=null;
+function ok(c){if(c[0]<2||c[1]<2||c[0]+tw>W-2||c[1]+th>Hh-2)return false;for(var i=0;i<used.length;i++){var u=used[i];if(c[0]<u[0]+u[2]&&c[0]+tw>u[0]&&c[1]<u[1]+u[3]&&c[1]+th>u[1])return false}return true}
+for(var i=0;i<order.length;i++){var c=C[order[i]];if(ok(c)){best=c;break}}
+if(!best){var c=C[order[0]];best=[Math.max(2,Math.min(W-tw-2,c[0])),Math.max(2,Math.min(Hh-th-2,c[1]))]}
+t.style.left=best[0]+'px';t.style.top=best[1]+'px';used.push([best[0],best[1],tw,th])})}
+function fit(){[].forEach.call(document.querySelectorAll('.shot'),function(s){var st=s.firstElementChild;st.style.transform='scale('+(s.clientWidth/380)+')';if(!st.dataset.pl){place(st);st.dataset.pl=1}})}
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){[].forEach.call(document.querySelectorAll('.stage'),function(st){place(st)})})}fit();upd();</script><script>(function(){var K='nx_rk_items',KO='nx_rk_opt',L=[],O={sns:[],g:''};try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}try{O=JSON.parse(localStorage.getItem(KO)||'{"sns":[],"g":""}')}catch(e){}
+function sv(){try{localStorage.setItem(K,JSON.stringify(L));localStorage.setItem(KO,JSON.stringify(O))}catch(e){}}
+function E(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var MEDIA={'Threads':'Threads：1つ200文字くらい、最後にリンク','Instagram':'Instagram：キャプション＋ハッシュタグ5〜10個。キャプションのリンクは押せないので「プロフィールのリンクから」と書く。画像も作る','X':'X：140文字以内、最後にリンク','ブログ':'ブログ：見出しつきで800文字くらいの紹介記事。楽天の「画像とテキスト」リンクを貼る場所も書く','note':'note：見出しつきの紹介記事（1000文字くらい）。最初に「【PR】」'};
+var sb=document.getElementById('rksns'),g=document.getElementById('rkg');g.value=O.g||'';
+[].forEach.call(sb.children,function(b){b.classList.toggle('on',O.sns.indexOf(b.textContent)>=0);b.onclick=function(){var t=b.textContent,i=O.sns.indexOf(t);if(i>=0)O.sns.splice(i,1);else O.sns.push(t);b.classList.toggle('on');sv();draw()}});
+g.addEventListener('input',function(){O.g=g.value;sv();draw()});
+function P(){var sns=O.sns.length?O.sns:['Threads'],gen=(O.g||'').trim();
+return '楽天アフィリエイトの「リサーチの仕組み」を作ってください。初心者なので、私が自分でやる操作は、ターミナルに打つ1行をそのまま教えてください。\n・作る場所：このフォルダの中に rakuten-auto フォルダ\n'+
+(L.length?'・私が紹介したい商品（まず research/my_products.csv に保存。列：商品名,リンク,おすすめポイント）：\n'+L.map(function(x,i){return '  '+(i+1)+'. '+x[0]+'｜'+x[1]+'｜'+x[2]}).join('\n')+'\n':'')+
+'・さがしたいジャンル：'+(gen||'私が紹介したい商品に近いジャンル（わからなければ、メモ.txt から読み取って、作る前に確かめて）')+'\n'+
+'・投稿する場所：'+sns.join('・')+'\n'+
+'・楽天ウェブサービスのAPI（商品検索・ランキング）を使う。アプリIDとアフィリエイトIDは .env（GitHubで動かすときは Secrets）から読む。コードやチャットには書かない。入れる1行だけ教えて\n'+
+'・商品さがし（自動）：上のジャンルと、私の商品に近いものから、売れている・レビューが多い・評価が高い商品を毎日10個えらんで research/products.csv にためる（商品名・価格・レビュー数・評価・アフィリエイトリンク・えらんだ理由）。前にえらんだ商品はくり返さない\n'+
+'・市場リサーチ（表示だけ）：ジャンルごとの売れ筋の変化、値段の帯、よく出てくる言葉、季節やセールの予定を market.html にまとめて表示する。ここから自動で何かを決めたり、投稿したりはしない\n'+
+'・投稿文（下書きだけ）：私の商品と、えらんだ商品ごとに、投稿する場所に合わせて3パターン drafts/ に作る。おすすめポイントは私の言葉を活かす\n'+sns.map(function(k){return '  '+MEDIA[k]}).join('\n')+'\n'+
+'・文の最初に「#PR」。「必ず」「絶対」「最安」「治る」は使わない。使っていない物を使ったように書かない。楽天の規約の範囲で\n・投稿はしない。私が OK した下書きだけを、あとで出す\n・見た目は黒い背景にオレンジ、スマホでも見やすく\n・できたら1回動かして、market.html と下書きの一覧を見せて'}
+function draw(){document.getElementById('rkn').textContent=L.length+'個';
+document.getElementById('rkl').innerHTML=L.map(function(x,i){return '<li><b>'+(i+1)+'. '+E(x[0])+'</b><small>'+E(x[1])+'</small>'+E(x[2])+'<span class="rkb"><button type="button" data-e="'+i+'">直す</button><button type="button" data-i="'+i+'">消す</button></span></li>'}).join('');
+document.getElementById('rkp').textContent=P()}
+var ED=-1,rk1=document.getElementById('rk1'),rk2=document.getElementById('rk2'),rk3=document.getElementById('rk3');
+function mode(){var b=document.getElementById('rkadd');b.textContent=ED<0?'＋ 追加':'✓ 直した内容で登録';b.style.background=ED<0?'':'#2a8a4a'}
+document.getElementById('rkl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-e')){ED=+b.getAttribute('data-e');var x=L[ED];rk1.value=x[0];rk2.value=x[1];rk3.value=x[2]==='（なし）'?'':x[2];mode();rk1.focus();return}L.splice(+b.getAttribute('data-i'),1);if(ED>=0){ED=-1;mode()}sv();draw()});
+document.getElementById('rkadd').addEventListener('click',function(){var a=rk1.value.trim(),u=rk2.value.trim(),c=rk3.value.trim(),er=document.getElementById('rke');
+if(!a||!u){er.textContent='商品名とリンクを入れてね';return}if(!/^https?:\/\//.test(u)){er.textContent='リンクは https:// で始まるURLを貼ってね';return}
+er.textContent='';if(ED>=0){L[ED]=[a,u,c||'（なし）'];ED=-1;mode()}else L.push([a,u,c||'（なし）']);sv();rk1.value=rk2.value=rk3.value='';draw()});
+draw()})();</script><script src="course.js"></script></body></html>

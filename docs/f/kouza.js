@@ -16,7 +16,7 @@ var NXF = {
   a5: []
 };
 var NX_PID = '', nxMeUse = false, nxMeS4 = false;
-var NX_ONLY_OWN = ['s8', 'a1'];
+var NX_ONLY_OWN = ['s8', 'a1', 'a5', 'a6', 'a9']; /* 応用9〜11はページの中に入力欄があるので、設定の欄は出さない */
 var NX_PH = { do: ['□朝の時短□', '□今日のテーマ□', '□AIで時短する方法□', '□自分のジャンルや目的□', '□AIの使い方を短い動画で発信して、フォロワーを増やす□'], chara: ['□短く、ていねい□', '□やさしくて前向き□'] };
 /* このSTEPで頼み文に使う共通項目だけ出す（STEP4はCLAUDE.mdに書くので全部） */
 function nxCom() {
