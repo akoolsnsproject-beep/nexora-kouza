@@ -1,6 +1,6 @@
 /* NEXORA講座（サブスク版・基本編のみ）：チェック・クリア・ロック・困った */
 (function () {
-  var LINE_URL = 'https://line.me/R/ti/p/%40082qsidw';
+  var LINE_URL = 'https://line.me/R/ti/p/%40982rpclz';
   var ORDER = ['s1','s2','s3','s4','s5'];
   var m = location.pathname.match(/step(\d)-(win|mac)\.html/);
   var ma = location.pathname.match(/\/a(\d)\.html/);
