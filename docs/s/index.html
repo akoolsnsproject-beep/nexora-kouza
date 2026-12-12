@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude自動化講座（サブスク版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしい先輩が横で見てくれる、夜の作業部屋
+   IDEA: 光るオレンジの道のり（13の駅）を一歩ずつ進む
+   PICTURE: 進み具合の大きな数字とバー、次の一歩の大きなカード
+   COLOUR/TYPE: 黒地に光るオレンジ、白い文字／M PLUS 1p
+   LAYOUT: 1列。次にやること → 道のり → 通知 → （オーナーだけ）管理 */
+:root{color-scheme:dark;--bg:#0a0807;--card:#15110d;--line:#3a2c1d;--ink:#f4efe9;--mute:#a89a8c;--or:#ff8a24;--or2:#ffb066}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS 1p","Hiragino Sans",sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 110px}
+.top{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fff 0 36%,transparent 37%),linear-gradient(135deg,#ffb04a,#ff5a00);display:grid;place-items:center;font-weight:900;color:#ff6a00;box-shadow:0 0 22px rgba(255,122,18,.55)}
+.top h1{font-size:22px;line-height:1.2;margin:0}.top p{margin:0;color:var(--mute);font-size:13px}
+.pcard{margin:14px 0 14px;padding:20px;border-radius:22px;background:linear-gradient(160deg,#241307,#0d0906 70%);border:1.5px solid #5a3415;box-shadow:0 0 40px rgba(255,122,18,.18)}
+.big{display:flex;align-items:baseline;gap:8px}.big b{font-size:clamp(44px,12vw,64px);line-height:1;color:var(--or);text-shadow:0 0 24px rgba(255,138,36,.6)}.big span{color:var(--mute);font-weight:800}
+.bar{height:12px;border-radius:99px;background:#2a1d12;margin:12px 0 16px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb04a,#ff5a00);box-shadow:0 0 14px #ff7a12;transition:width .6s}
+.nextc{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#1d140b;border:1.5px solid var(--or);text-decoration:none;color:var(--ink)}
+.nextc img{width:76px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.nextc small{display:block;color:var(--or2);font-weight:800;font-size:12.5px}.nextc strong{display:block;font-size:17px;line-height:1.35}
+.nextc em{margin-left:auto;font-style:normal;background:linear-gradient(135deg,#ffb04a,#ff5a00);color:#fff;font-weight:900;border-radius:12px;padding:10px 12px;white-space:nowrap}
+.os{display:flex;gap:8px;margin:14px 0 4px;align-items:center;flex-wrap:wrap}.os span{color:var(--mute);font-size:13px;font-weight:700}
+.os button{min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.osn{margin:10px 0 0;font-size:12px;color:var(--mute)}.osn u{cursor:pointer}
+.os button.on{background:var(--or);border-color:var(--or);color:#111}
+h2{font-size:18px;margin:26px 0 10px}
+.list{display:grid;gap:8px}
+.it{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;color:var(--ink)}
+.it img{width:64px;height:54px;object-fit:cover;border-radius:9px;flex:none}
+.it .n{font-size:12px;color:var(--or2);font-weight:800}.it .ti{font-weight:800;line-height:1.35}
+.it .st{margin-left:auto;font-size:12.5px;font-weight:800;white-space:nowrap;padding:6px 10px;border-radius:99px}
+.it.done .st{background:#1f2e16;color:#9be07a}.it.now{border:2px solid var(--or);background:linear-gradient(135deg,#2a1708,#1a120c);box-shadow:0 0 16px rgba(255,138,36,.3)}.it.now .ti{color:#fff;font-weight:900}.it.now .st{background:var(--or);color:#111}
+.it.lock{opacity:.45;pointer-events:none}.it.lock .st{background:#2a2a2a;color:#999}
+.card{margin-top:10px;padding:16px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.card p{margin:0 0 10px;color:#d8cfc6;font-size:14.5px}
+.row{display:flex;gap:8px}.row input{flex:1;min-height:46px;border-radius:12px;border:1.5px solid #555;background:#0b0b0d;color:#fff;padding:0 12px;font:inherit;font-size:16px}
+.btn{min-height:46px;padding:0 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffb04a,#ff5a00);color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.msg{font-size:13px;color:var(--or2);min-height:1.2em;margin-top:6px}
+.note{color:var(--mute);font-size:13px}
+.sos{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;background:#e5322d;color:#fff;border:3px solid #fff;border-radius:40px;padding:12px 18px;font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 0 18px rgba(229,50,45,.6)}
+/* オーナー用 */
+.lks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.lg{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px}.lgt{font-size:12.5px;color:var(--or2);font-weight:800;margin-bottom:6px}.lnk{display:flex;flex-direction:column;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink);min-height:44px}.lnk:hover{background:#1d140b}.lnk b{font-size:15px}.lnk span{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 4px 2px 10px}.chips span{font-size:12px;color:var(--mute)}.chips a{font-size:12.5px;font-weight:800;color:var(--or2);text-decoration:none;border:1px solid #5a3415;border-radius:99px;padding:5px 10px;min-height:32px;display:inline-flex;align-items:center}.chips a:hover{background:#1d140b}.row-now .chips{padding-bottom:6px}
+.rules{display:flex;gap:12px;align-items:center;margin:16px 0 0;padding:12px;border-radius:16px;background:#141015;border:1.5px dashed var(--or);text-decoration:none;color:var(--ink)}.rules img{width:72px;height:60px;object-fit:cover;border-radius:10px;flex:none}.rules small{display:block;color:var(--or2);font-weight:800;font-size:12.5px}.rules strong{display:block;font-size:17px;line-height:1.35}.rules span{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:2px}
+#admin{display:none;margin-top:34px;padding-top:8px;border-top:2px dashed #5a3415}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.tabs button.on{background:var(--or);color:#111;border-color:var(--or)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px}.kpi b{display:block;font-size:26px;color:var(--or)}.kpi span{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #2c241c;vertical-align:top}th{color:var(--or2);font-size:12.5px;white-space:nowrap}
+td .cp{border:1px solid var(--line);background:#1d140b;color:var(--or2);border-radius:8px;padding:3px 8px;font:inherit;font-size:12px;cursor:pointer;margin-left:6px}
+td .tg{min-height:34px;border-radius:99px;border:1.5px solid var(--or);background:none;color:var(--or2);font:inherit;font-weight:800;padding:0 10px;cursor:pointer;white-space:nowrap}td .tg.on{background:#1f2e16;border-color:#3d6b2a;color:#9be07a}
+.warn{color:#ff8f7a;font-weight:800}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.nextc em{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #2c241c}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+.hdr{position:relative;height:240px;overflow:hidden;margin:-22px -16px 0}.hdr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}.hdr:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,8,7,0) 40%,var(--bg))}.hdr .ht{position:absolute;left:18px;bottom:8px;z-index:2}.hdr .ht h1{font-size:22px;margin:0;line-height:1.3}.hdr .ht p{margin:0;font-size:12px;color:#ffb066;font-weight:800}.prow{display:flex;gap:16px;align-items:center}.ring{flex:0 0 84px;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#2a2a30}.ring div{width:66px;height:66px;border-radius:50%;background:#140f0b;display:grid;place-items:center;font-weight:900;font-size:20px}.psub{font-size:12px;color:var(--mute);margin-top:4px}.pcard .osn{margin-top:12px}.links{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.links a{font-size:12.5px;font-weight:800;border:1px solid #5a3415;color:#ffb066;border-radius:99px;padding:8px 13px;text-decoration:none}
+.hdr{height:300px}.hdr img#hdrimg,.hdr video{object-position:50% 30%}.hdr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}.hdr video.on{opacity:1}.hdr .ht .tst{display:flex;align-items:center;gap:7px;color:#e8e2dc;font-size:12px;font-weight:700;margin-bottom:4px}.hdr .ht .tst i{width:7px;height:7px;border-radius:50%;background:#5de08a;box-shadow:0 0 8px #5de08a}
+.it .im{position:relative;flex:none;width:72px;height:58px;border-radius:9px;overflow:hidden}.it .im img{width:100%;height:100%;border-radius:0}.it .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;pointer-events:none}.it .im video.on{opacity:1}
+@media(min-width:700px){.it .im{width:110px;height:88px}}</style>
+<script>/* NEXORA アニメーション：ふわっと表示・ロボットふわふわ・次のボタンが光る（動きを減らす設定の人は止める） */
+(function () {
+  try {
+    if (window.__nxAnim) return; window.__nxAnim = 1;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var st = document.createElement('style');
+    st.textContent =
+      '@keyframes nxFloat{0%,100%{transform:translateY(0) scale(1.04)}50%{transform:translateY(-6px) scale(1.04)}}' +
+      '@keyframes nxGlow{0%,100%{box-shadow:0 0 10px rgba(255,122,18,.35)}50%{box-shadow:0 0 26px rgba(255,122,18,.85),0 0 46px rgba(255,90,0,.35)}}' +
+      '.nx-in{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.nx-in.nx-on{opacity:1;transform:none}' +
+      '.hero:has(>img){overflow:hidden;position:relative}.nx-float{animation:nxFloat 4.5s ease-in-out infinite}' +
+      '.nx-fx{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;mix-blend-mode:screen}' +
+      '.nx-fx i{position:absolute;bottom:-6px;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px rgba(255,150,40,.9);opacity:0;animation:nxRise linear infinite}' +
+      '.nx-fx i.s{width:2px;height:2px;box-shadow:0 0 5px 1px rgba(255,190,90,.9)}' +
+      '.nx-fx b{position:absolute;top:-20%;bottom:-20%;width:38%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,210,150,.16),transparent);transform:skewX(-18deg);animation:nxShine 7s ease-in-out infinite}' +
+      '.nx-fx em{position:absolute;left:12%;top:8%;width:55%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,130,30,.22),transparent);animation:nxPulse 3.6s ease-in-out infinite}' +
+      '@keyframes nxRise{0%{transform:translateY(0);opacity:0}12%{opacity:1}80%{opacity:.8}100%{transform:translateY(-190px) translateX(14px);opacity:0}}' +
+      '@keyframes nxShine{0%,55%{left:-50%}85%,100%{left:120%}}' +
+      '@keyframes nxPulse{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}' +
+      '.go,.nextb,.fin.on .b,.nx-glow{animation:nxGlow 2.2s ease-in-out infinite}' +
+      '@media (prefers-reduced-motion:reduce){.nx-in{opacity:1;transform:none;transition:none}.nx-fx{display:none}.nx-float,.go,.nextb,.fin.on .b,.nx-glow{animation:none}}';
+    document.head.appendChild(st);
+    function fx() {
+      [].forEach.call(document.querySelectorAll('.hero'), function (h) {
+        if (h.querySelector('.nx-fx') || !h.querySelector(':scope>img')) return;
+        var d = document.createElement('div'); d.className = 'nx-fx'; var html = '<em></em><b></b>';
+        for (var k = 0; k < 16; k++) {
+          var l = (Math.random() * 96).toFixed(1), du = (4 + Math.random() * 4).toFixed(1), de = (-Math.random() * 8).toFixed(1), b0 = (Math.random() * 45).toFixed(0);
+          html += '<i class="' + (k % 3 ? 's' : '') + '" style="left:' + l + '%;bottom:' + b0 + '%;animation-duration:' + du + 's;animation-delay:' + de + 's"></i>';
+        }
+        d.innerHTML = html; h.appendChild(d);
+      });
+    }
+    if (!reduce) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fx); else fx(); }
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('nx-on'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    function scan() {
+      [].forEach.call(document.querySelectorAll('.sec,.card,.it,.next,.prog,.goal,.fin,.help,.col1,.can,.row-ok,.row-now,.row-lock,.row-done'), function (el) {
+        if (el.classList.contains('nx-in') || el.closest('.pg:not(.on)')) return;
+        var r = el.getBoundingClientRect();
+        el.classList.add('nx-in');
+        if (r.top < innerHeight) { requestAnimationFrame(function () { el.classList.add('nx-on'); }); } else io.observe(el);
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
+    window.nxAnimScan = scan;
+    document.addEventListener('click', function () { setTimeout(scan, 60); }, true);
+  } catch (e) {}
+})();
+/* 数字とメーターが伸びる：nxCount(要素, 目標, 終わったら) */
+function nxCount(el, to, step) {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !to) { step && step(to, 1); return; }
+  var t0 = null, d = 1100;
+  function f(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); step && step(Math.round(to * e), e); if (p < 1) requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero hdr"><img id="hdrimg" src="../img/top/robo.jpg" alt=""><video id="hdrv" muted loop playsinline preload="auto"></video><div class="ht"><div class="tst" id="tst"></div><p id="badge">NEXORA サブスク</p><h1>Claude自動化講座</h1></div></div>
+<script>(function(){var S={morning:'ロボ、今日の投稿を準備中。',day:'ロボ、Threads に投稿中。',evening:'ロボ、今日の数字を分析中。',night:'ロボが寝ている間も、AIが動画を編集中。'},cur='';function slot(h){return h>=5&&h<10?'morning':h>=10&&h<16?'day':h>=16&&h<19?'evening':'night'}function tick(){var d=new Date(),h=d.getHours(),k=slot(h),im=document.getElementById('hdrimg'),v=document.getElementById('hdrv');if(!cur){cur=1;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.src='../img/top/robo.mp4';v.onplaying=function(){v.classList.add('on')};var p=v.play();if(p&&p.catch)p.catch(function(){})}}document.getElementById('tst').innerHTML='<i></i>'+(h<12?'AM '+h:'PM '+(h-12||12))+':'+('0'+d.getMinutes()).slice(-2)+'　'+S[k]}tick();setInterval(tick,30000)})()</script>
+
+  <section class="pcard">
+    <div class="prow"><div class="ring" id="ring"><div id="cnt">0</div></div><div><b id="pt" style="font-size:16px"></b><div class="psub" id="ps"></div></div></div>
+    <div class="msg" id="lmsg">読みこみ中…</div>
+  </section>
+
+  <h2>講座　STEP1〜5</h2>
+  <div class="list" id="steps"></div>
+<div class="links"><a href="rules.html">📕 はじめに読むルール（いつでも開けます）</a><a href="prompts.html">📋 プロンプト集（コピペで使える）</a></div>
+<a class="sos" href="https://line.me/R/ti/p/%40082qsidw" target="_blank" rel="noopener">🆘 困った</a>
+
+<script>
+{
+const LK={"s1": [["Python", "https://www.python.org/downloads/"], ["VS Code", "https://code.visualstudio.com/download"], ["GitHub登録", "https://github.com/signup"], ["Claude", "https://claude.ai/new"]], "s2": [["Claude 新しいチャット", "https://claude.ai/new"]], "s3": [["Claude 新しいチャット", "https://claude.ai/new"]], "s4": [["Claude プロジェクト", "https://claude.ai/projects"]], "s5": [["Meta for Developers", "https://developers.facebook.com/apps"], ["GitHub 新規作成", "https://github.com/new"], ["ntfy", "https://ntfy.sh/"]], "s6": [["Facebookページ作成", "https://www.facebook.com/pages/create"], ["Meta for Developers", "https://developers.facebook.com/apps"], ["GitHub 新規作成", "https://github.com/new"]], "s7": [["Claude 新しいチャット", "https://claude.ai/new"]], "s8": [["Ollama", "https://ollama.com/download"], ["VOICEVOX", "https://voicevox.hiroshiba.jp/"], ["Claude Code", "https://code.claude.com"]], "a1": [["楽天アフィリエイト", "https://affiliate.rakuten.co.jp/"], ["楽天ROOM", "https://room.rakuten.co.jp/"]], "a2": [["CapCut", "https://www.capcut.com/"]], "a3": [["Canva", "https://www.canva.com/"]], "a4": [["Claude プロジェクト", "https://claude.ai/projects"]]};
+const ITEMS=[
+ ['s1','STEP1','準備'],['s2','STEP2','AIにプログラムを書いてもらう'],['s3','STEP3','伝わる頼み方'],['s4','STEP4','自分用メモを作る'],['s5','STEP5','楽天アフィリエイトを自動化する'],];
+const uaOs=(/Macintosh/.test(navigator.userAgent)&&!('ontouchend' in document))?'mac':(/Windows/.test(navigator.userAgent)?'win':null);
+let prog={done:{}},ref=null,db=null,user=null,os=uaOs||'win';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CI={s1:'STEP1',s2:'STEP2',s3:'STEP3',s4:'STEP4',s5:'A5'};
+const img=k=>CI[k]?'../img/c/'+CI[k]+'.jpg':(k==='a4'?'../img/x5.jpg':'../img/x'+k.slice(1)+'.jpg');
+const vid=k=>CI[k]?'../img/c/'+CI[k]+'.mp4':'';
+const href=k=>k[0]==='s'?'step'+k.slice(1)+'-'+os+'.html':k+'.html';
+const md=d=>d?d.slice(5).replace('-','/'):'';
+function draw(){
+  const done=prog.done||{};let n=0,nextK=null;
+  const rows=ITEMS.map((it,i)=>{const k=it[0],ok=!!done[k],open=true/*鍵を一時的に外している*/;if(ok)n++;else if(open&&!nextK)nextK=k;
+    const cls=ok?'done':(k===nextK?'now':''),st=ok?'✅ '+md(done[k]):(k===nextK?'▶ 次はここ':'');
+    const lk='';
+    return [k,`<div class="row-${cls}"><a class="it ${cls}${cls==='now'?' nx-glow':''}" href="${href(k)}"><span class="im"><img src="${img(k)}" alt="">${vid(k)?`<video data-src="${vid(k)}" muted loop playsinline preload="none"></video>`:''}</span><div><div class="n">${it[1]}</div><div class="ti">${it[2]}</div></div><span class="st">${st}</span></a>${lk}</div>`]});
+  $('steps').innerHTML=rows.map(r=>r[1]).join('');
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('#steps .it').forEach(a=>{const v=a.querySelector('video');if(!v)return;a.addEventListener('mouseenter',()=>{if(!v.src)v.src=v.dataset.src;v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{});v.classList.add('on')});a.addEventListener('mouseleave',()=>{v.classList.remove('on');v.pause()})});
+  const T=ITEMS.length,setR=(v,e)=>{$('cnt').textContent=v+'/'+T;$('ring').style.background='conic-gradient(#ff7a12 0 '+(n/T*100*e)+'%,#2a2a30 0)'};if(n&&!window.__nxc){window.__nxc=1;nxCount(null,n,setR)}else setR(n,1);
+  $('pt').textContent=n===T?'コンプリート！🎉':(n===0?'さあ、はじめよう！':'あと'+(T-n)+'個でコンプリート！');const nx=ITEMS.find(x=>x[0]===nextK);$('ps').textContent=nx?(n===0?'まずは STEP1 からスタート':'この調子！次は '+nx[1]+' です'):'ぜんぶクリアしました';
+  $('badge').textContent='NEXORA サブスク｜'+(os==='win'?'Windows':'Mac');
+}
+document.querySelectorAll('.os button').forEach(b=>b.onclick=async()=>{os=b.dataset.os;draw();if(ref&&prog.os!==os){prog={...prog,os};try{await ref.set(prog)}catch(e){}}});
+draw();
+
+(async()=>{
+  const t=setTimeout(()=>{$('lmsg').textContent='記録を読みこめません。claude.ai にログインして開いてね'},10000);
+  try{
+    const c=window.claude;if(!c||!c.use){/* claude.ai の外では、このパソコンに記録 */ref={get:async function(){var v=null;try{v=JSON.parse(localStorage.getItem('nx_sub_prog')||'null')}catch(e){}return{exists:!!v,data:function(){return v}}},set:async function(p){localStorage.setItem('nx_sub_prog',JSON.stringify(p))}};const s=await ref.get();clearTimeout(t);if(s.exists){prog=s.data();os=prog.os||uaOs||'win'}$('lmsg').textContent='';draw();return}
+    db=await c.use('db');user=await c.use('user');
+    if(!db||!user){$('lmsg').textContent='claude.ai にログインして開くと、進み具合が記録されます';clearTimeout(t);return}
+    const uid=await user.id();ref=db.doc('progress/'+uid);
+    const snap=await ref.get();clearTimeout(t);
+    if(snap.exists){prog=snap.data();os=prog.os||uaOs||'win';if(!prog.os&&uaOs){prog={...prog,os};try{ref&&ref.set(prog)}catch(e){}}}
+    $('lmsg').textContent='';draw();
+    try{const me=await user.me();if(me&&me.email&&(prog.email!==me.email||prog.name!==me.name)){prog={...prog,email:me.email,name:me.name||'',done:prog.done||{}};await ref.set(prog)}}catch(e){}
+  }catch(e){clearTimeout(t);$('lmsg').textContent='記録を読みこめませんでした。開き直してね'}
+})();
+}
+</script>
+</body>
+</html>
