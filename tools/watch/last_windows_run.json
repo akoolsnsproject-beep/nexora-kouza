@@ -1,12 +1,14 @@
 {
- "date": "2026-12-03 12:49",
+ "date": "2026-12-09 12:49",
  "changed": [
-  "vscode 1.149.0"
+  "python 3.14.11",
+  "vscode 1.149.1"
  ],
  "alerts": [],
  "log": [
-  "python: latest=3.14.10 seen=3.14.10",
-  "vscode: latest=1.149.0 seen=1.148.0",
+  "python: latest=3.14.11 seen=3.14.10",
+  "  saved W_PY_INST",
+  "vscode: latest=1.149.1 seen=1.149.0",
   "  saved W_VS1",
   "  saved W_VS3",
   "  saved W_VS4",
