@@ -1,16 +1,16 @@
 {
- "date": "2026-12-03 12:49",
+ "date": "2026-12-26 12:48",
  "changed": [
-  "vscode 1.149.0"
+  "python 3.14.11"
  ],
- "alerts": [],
+ "alerts": [
+  "vscode のインストーラー画面を自動で撮れませんでした（画面の作りが変わった可能性）。"
+ ],
  "log": [
-  "python: latest=3.14.10 seen=3.14.10",
-  "vscode: latest=1.149.0 seen=1.148.0",
-  "  saved W_VS1",
-  "  saved W_VS3",
-  "  saved W_VS4",
-  "  saved W_VS5",
+  "python: latest=3.14.11 seen=3.14.10",
+  "  saved W_PY_INST",
+  "vscode: latest=1.151.1 seen=1.149.0",
+  "vscode capture failed:\nTraceback (most recent call last):\n  File \"C:\\Users\\りく\\nexora-kouza\\tools\\win\\capture_installers.py\", line 344, in main\n    r = cap(url, ver)\n  File \"C:\\Users\\りく\\nexora-kouza\\tools\\win\\capture_installers.py\", line 208, in cap_vscode\n    agree.select() if hasattr(agree, 'select') else agree.click_input()\n                                                    ^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'click_input'\n",
   "voicevox: latest=0.26.3 seen=0.26.3"
  ]
 }
